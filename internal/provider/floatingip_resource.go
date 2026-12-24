@@ -6,9 +6,7 @@ package provider
 import (
 	"context"
 	"fmt"
-	"strings"
 
-	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
@@ -149,10 +147,13 @@ func (r *floatingIPResource) Read(ctx context.Context, req resource.ReadRequest,
 		}
 	}
 
-	if floatingIP.GetFloatingIP.Msg != nil {
-
-		state.IP = types.StringValue(floatingIP.GetFloatingIP.Msg.Ip)
+	// the API answers without content for a floating IP that is gone
+	if floatingIP.GetFloatingIP == nil || floatingIP.GetFloatingIP.Msg == nil {
+		resp.State.RemoveResource(ctx)
+		return
 	}
+
+	state.IP = types.StringValue(floatingIP.GetFloatingIP.Msg.Ip)
 
 	// Set refreshed state
 	diags = resp.State.Set(ctx, state)
@@ -194,17 +195,5 @@ func (r *floatingIPResource) Delete(ctx context.Context, req resource.DeleteRequ
 }
 
 func (r *floatingIPResource) ImportState(ctx context.Context, req resource.ImportStateRequest, resp *resource.ImportStateResponse) {
-	idParts := strings.Split(req.ID, ":")
-
-	if len(idParts) != 2 {
-		resp.Diagnostics.AddError(
-			"Invalid import ID",
-			fmt.Sprintf("Expected format 'id:projectId', got '%s'", req.ID),
-		)
-		return
-	}
-
-	// Set each ID to the respective attributes in state
-	resp.Diagnostics.Append(resp.State.SetAttribute(ctx, path.Root("id"), idParts[0])...)
-	resp.Diagnostics.Append(resp.State.SetAttribute(ctx, path.Root("project_id"), idParts[1])...)
+	importByID(ctx, "id", req, resp)
 }

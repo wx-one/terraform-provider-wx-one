@@ -144,9 +144,10 @@ mutation createNetwork(
       id
       name
       subnets {
-        cidr
         id
         name
+        ipVersion
+        cidr
       }
     }
   }
@@ -288,6 +289,7 @@ query getInstance($id: UUID!, $projectId: UUID!) {
       status
       availabilityZone
       flavorId
+      properties
     }
   }
 }
@@ -334,6 +336,14 @@ mutation setSecurityGroup(
       name
       rules {
         id
+        name
+        description
+        direction
+        etherType
+        priority
+        protocol
+        cidr
+        action
       }
     }
   }
@@ -358,6 +368,14 @@ mutation createSecurityGroup(
       name
       rules {
         id
+        name
+        description
+        direction
+        etherType
+        priority
+        protocol
+        cidr
+        action
       }
     }
   }
@@ -387,5 +405,13 @@ mutation detachSecurityGroup($id: UUID!, $projectId: UUID!) {
   deleteSecurityGroupAssociation(id: $id, projectId: $projectId) {
     code
     err
+  }
+}
+
+mutation deleteSecurityGroup($id: UUID!, $projectId: UUID!) {
+  deleteSecurityGroup(id: $id, projectId: $projectId) {
+    code
+    err
+    msg
   }
 }

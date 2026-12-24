@@ -7,11 +7,9 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	"strings"
 	"time"
 
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
-	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
@@ -342,9 +340,28 @@ func (r *instanceResource) Read(ctx context.Context, req resource.ReadRequest, r
 		}
 	}
 
-	state.Name = types.StringValue(instance.GetInstance.Msg.Name)
-	state.AvailabilityZone = types.StringValue((string(*instance.GetInstance.Msg.AvailabilityZone)))
-	state.Status = types.StringValue(string(instance.GetInstance.Msg.Status))
+	if instance.GetInstance == nil || instance.GetInstance.Msg == nil {
+		resp.Diagnostics.AddError(
+			"Error Reading WX-ONE",
+			"Could not read WX-ONE instance ID "+state.ID.ValueString()+": the API returned no instance",
+		)
+		return
+	}
+
+	msg := instance.GetInstance.Msg
+	state.Name = types.StringValue(msg.Name)
+	if msg.AvailabilityZone != nil {
+		state.AvailabilityZone = types.StringValue(string(*msg.AvailabilityZone))
+	}
+	state.Status = types.StringValue(string(msg.Status))
+
+	if err := fillImportedInstance(&state, msg.FlavorId, msg.Properties); err != nil {
+		resp.Diagnostics.AddError(
+			"Error Reading WX-ONE",
+			"Could not read the properties of WX-ONE instance ID "+state.ID.ValueString()+": "+err.Error(),
+		)
+		return
+	}
 
 	// Set refreshed state
 	diags = resp.State.Set(ctx, state)
@@ -396,8 +413,11 @@ func (r *instanceResource) Delete(ctx context.Context, req resource.DeleteReques
 		return
 	}
 
-	// Delete existing instance
+	// Delete existing instance, one that is gone already is fine
 	_, err := deleteInstance(ctx, r.wxOneClients.graphqlClient, state.ID.ValueString(), state.ProjectID.ValueString())
+	if isNotFoundError(err) {
+		return
+	}
 	if err != nil {
 		resp.Diagnostics.AddError(
 			"Error Deleting WX-ONE Instance",
@@ -406,34 +426,113 @@ func (r *instanceResource) Delete(ctx context.Context, req resource.DeleteReques
 		return
 	}
 
-	// we have to fetch and wait for deletion here
-	for {
+	err = waitForDeletion(ctx, instanceDeletion, func(ctx context.Context) error {
 		_, err := getInstance(ctx, r.wxOneClients.graphqlClient, state.ID.ValueString(), state.ProjectID.ValueString())
-		if err != nil {
-			if strings.Contains(err.Error(), "getInstance Not found") {
-				break
-			} else {
-				tflog.Info(ctx, "there was an unexpected err "+err.Error())
-			}
-		}
-
-		tflog.Info(ctx, "Waiting for instance deletion...")
-		time.Sleep(6 * time.Second)
-	}
-}
-
-func (r *instanceResource) ImportState(ctx context.Context, req resource.ImportStateRequest, resp *resource.ImportStateResponse) {
-	idParts := strings.Split(req.ID, ":")
-
-	if len(idParts) != 2 {
+		return err
+	})
+	if err != nil {
 		resp.Diagnostics.AddError(
-			"Invalid import ID",
-			fmt.Sprintf("Expected format 'id:projectId', got '%s'", req.ID),
+			"Error Deleting WX-ONE Instance",
+			"The deletion of instance ID "+state.ID.ValueString()+" was started, but it could not be confirmed: "+err.Error(),
 		)
 		return
 	}
+}
 
-	// Set each ID to the respective attributes in state
-	resp.Diagnostics.Append(resp.State.SetAttribute(ctx, path.Root("id"), idParts[0])...)
-	resp.Diagnostics.Append(resp.State.SetAttribute(ctx, path.Root("project_id"), idParts[1])...)
+// deletionWait says how long and how often to look whether something is gone.
+type deletionWait struct {
+	interval time.Duration
+	timeout  time.Duration
+	// maxErrors is the number of failed requests in a row that ends the wait.
+	maxErrors int
+}
+
+var instanceDeletion = deletionWait{interval: 6 * time.Second, timeout: 10 * time.Minute, maxErrors: 5}
+
+// waitForDeletion asks with get until it reports that the object is not found.
+func waitForDeletion(ctx context.Context, wait deletionWait, get func(context.Context) error) error {
+	timeoutCtx, cancel := context.WithTimeout(ctx, wait.timeout)
+	defer cancel()
+
+	var lastErr error
+	failed := 0
+
+	for {
+		err := get(timeoutCtx)
+
+		switch {
+		case isNotFoundError(err):
+			return nil
+		case timeoutCtx.Err() != nil:
+			// the end of the wait itself, handled below
+		case err != nil:
+			lastErr = err
+			failed++
+			tflog.Warn(ctx, "Could not check the deletion", map[string]any{"error": err.Error(), "attempt": failed})
+			if failed >= wait.maxErrors {
+				return fmt.Errorf("%d requests in a row failed, the last one with: %w", failed, err)
+			}
+		default:
+			lastErr = nil
+			failed = 0
+			tflog.Info(ctx, "Waiting for the deletion...")
+		}
+
+		select {
+		case <-timeoutCtx.Done():
+			if ctx.Err() != nil {
+				return ctx.Err()
+			}
+			if lastErr != nil {
+				return fmt.Errorf("still not deleted after %s, the last request failed with: %w", wait.timeout, lastErr)
+			}
+			return fmt.Errorf("still not deleted after %s", wait.timeout)
+		case <-time.After(wait.interval):
+		}
+	}
+}
+
+// fillImportedInstance fills what an import leaves empty. Values that are in
+// the state already stay as they are: an instance can not be updated, so a
+// difference could not be applied.
+func fillImportedInstance(state *instanceResourceModel, flavorID *string, raw *json.RawMessage) error {
+	if state.FlavorID.IsNull() {
+		state.FlavorID = types.StringPointerValue(flavorID)
+	}
+
+	if raw == nil || !state.NetworkID.IsNull() && !state.ImageID.IsNull() && state.SSHKeys != nil {
+		return nil
+	}
+
+	var properties struct {
+		NetworkID *string `json:"networkId"`
+		Image     *struct {
+			ID *string `json:"id"`
+		} `json:"image"`
+		SSHKeys []struct {
+			ID string `json:"id"`
+		} `json:"sshKeys"`
+	}
+	if err := json.Unmarshal(*raw, &properties); err != nil {
+		return err
+	}
+
+	if state.NetworkID.IsNull() {
+		state.NetworkID = types.StringPointerValue(properties.NetworkID)
+	}
+	if state.ImageID.IsNull() && properties.Image != nil {
+		state.ImageID = types.StringPointerValue(properties.Image.ID)
+	}
+	if state.SSHKeys == nil {
+		state.SSHKeys = []types.String{}
+		for _, key := range properties.SSHKeys {
+			state.SSHKeys = append(state.SSHKeys, types.StringValue(key.ID))
+		}
+	}
+
+	return nil
+}
+
+func (r *instanceResource) ImportState(ctx context.Context, req resource.ImportStateRequest, resp *resource.ImportStateResponse) {
+	importByID(ctx, "id", req, resp)
 }

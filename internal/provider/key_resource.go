@@ -171,7 +171,8 @@ func (r *keyResource) Read(ctx context.Context, req resource.ReadRequest, resp *
 
 	var projectID *string
 
-	if state.ProjectWide.ValueBool() == true {
+	// after an import it is not known yet whose key it is
+	if state.ProjectWide.IsNull() || state.ProjectWide.ValueBool() {
 		projectID = state.ProjectID.ValueStringPointer()
 	}
 
@@ -251,15 +252,16 @@ func (r *keyResource) Delete(ctx context.Context, req resource.DeleteRequest, re
 func (r *keyResource) ImportState(ctx context.Context, req resource.ImportStateRequest, resp *resource.ImportStateResponse) {
 	idParts := strings.Split(req.ID, ":")
 
-	if len(idParts) != 2 {
+	if len(idParts) != 2 || idParts[0] == "" {
 		resp.Diagnostics.AddError(
 			"Invalid import ID",
-			fmt.Sprintf("Expected format 'id:projectId', got '%s'", req.ID),
+			fmt.Sprintf("Expected format 'id:projectId', or 'id:' for a key of the user, got '%s'", req.ID),
 		)
 		return
 	}
 
-	// Set each ID to the respective attributes in state
 	resp.Diagnostics.Append(resp.State.SetAttribute(ctx, path.Root("id"), idParts[0])...)
-	resp.Diagnostics.Append(resp.State.SetAttribute(ctx, path.Root("project_id"), idParts[1])...)
+	if idParts[1] != "" {
+		resp.Diagnostics.Append(resp.State.SetAttribute(ctx, path.Root("project_id"), idParts[1])...)
+	}
 }

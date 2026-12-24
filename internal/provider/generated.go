@@ -551,6 +551,18 @@ func (v *__deleteNetworkInput) GetId() string { return v.Id }
 // GetProjectId returns __deleteNetworkInput.ProjectId, and is useful for accessing the field via an interface.
 func (v *__deleteNetworkInput) GetProjectId() string { return v.ProjectId }
 
+// __deleteSecurityGroupInput is used internally by genqlient
+type __deleteSecurityGroupInput struct {
+	Id        string `json:"id"`
+	ProjectId string `json:"projectId"`
+}
+
+// GetId returns __deleteSecurityGroupInput.Id, and is useful for accessing the field via an interface.
+func (v *__deleteSecurityGroupInput) GetId() string { return v.Id }
+
+// GetProjectId returns __deleteSecurityGroupInput.ProjectId, and is useful for accessing the field via an interface.
+func (v *__deleteSecurityGroupInput) GetProjectId() string { return v.ProjectId }
+
 // __detachSecurityGroupInput is used internally by genqlient
 type __detachSecurityGroupInput struct {
 	Id        string `json:"id"`
@@ -1020,17 +1032,14 @@ func (v *createNetworkCreateNetworkW1NetworkResponseMsgW1Network) GetSubnets() [
 //
 // Subnet
 type createNetworkCreateNetworkW1NetworkResponseMsgW1NetworkSubnetsSubnet struct {
-	// CIDR
-	Cidr string `json:"cidr"`
 	// ID
 	Id string `json:"id"`
 	// Name
 	Name string `json:"name"`
-}
-
-// GetCidr returns createNetworkCreateNetworkW1NetworkResponseMsgW1NetworkSubnetsSubnet.Cidr, and is useful for accessing the field via an interface.
-func (v *createNetworkCreateNetworkW1NetworkResponseMsgW1NetworkSubnetsSubnet) GetCidr() string {
-	return v.Cidr
+	// IP Version
+	IpVersion *string `json:"ipVersion"`
+	// CIDR
+	Cidr string `json:"cidr"`
 }
 
 // GetId returns createNetworkCreateNetworkW1NetworkResponseMsgW1NetworkSubnetsSubnet.Id, and is useful for accessing the field via an interface.
@@ -1041,6 +1050,16 @@ func (v *createNetworkCreateNetworkW1NetworkResponseMsgW1NetworkSubnetsSubnet) G
 // GetName returns createNetworkCreateNetworkW1NetworkResponseMsgW1NetworkSubnetsSubnet.Name, and is useful for accessing the field via an interface.
 func (v *createNetworkCreateNetworkW1NetworkResponseMsgW1NetworkSubnetsSubnet) GetName() string {
 	return v.Name
+}
+
+// GetIpVersion returns createNetworkCreateNetworkW1NetworkResponseMsgW1NetworkSubnetsSubnet.IpVersion, and is useful for accessing the field via an interface.
+func (v *createNetworkCreateNetworkW1NetworkResponseMsgW1NetworkSubnetsSubnet) GetIpVersion() *string {
+	return v.IpVersion
+}
+
+// GetCidr returns createNetworkCreateNetworkW1NetworkResponseMsgW1NetworkSubnetsSubnet.Cidr, and is useful for accessing the field via an interface.
+func (v *createNetworkCreateNetworkW1NetworkResponseMsgW1NetworkSubnetsSubnet) GetCidr() string {
+	return v.Cidr
 }
 
 // createNetworkResponse is returned by createNetwork on success.
@@ -1115,11 +1134,67 @@ func (v *createSecurityGroupCreateSecurityGroupW1SecurityGroupResponseMsgW1Secur
 type createSecurityGroupCreateSecurityGroupW1SecurityGroupResponseMsgW1SecurityGroupRulesW1SecurityGroupRule struct {
 	// ID
 	Id string `json:"id"`
+	// Name
+	Name *string `json:"name"`
+	// Description
+	Description *string `json:"description"`
+	// Direction (Ingress/Egress)
+	Direction SecurityGroupRuleDirection `json:"direction"`
+	// Ethernet Type
+	EtherType EtherType `json:"etherType"`
+	// Priority
+	Priority int `json:"priority"`
+	// Protocol
+	Protocol Protocol `json:"protocol"`
+	// IP/CIDR
+	Cidr string `json:"cidr"`
+	// action
+	Action *SecurityGroupRuleAction `json:"action"`
 }
 
 // GetId returns createSecurityGroupCreateSecurityGroupW1SecurityGroupResponseMsgW1SecurityGroupRulesW1SecurityGroupRule.Id, and is useful for accessing the field via an interface.
 func (v *createSecurityGroupCreateSecurityGroupW1SecurityGroupResponseMsgW1SecurityGroupRulesW1SecurityGroupRule) GetId() string {
 	return v.Id
+}
+
+// GetName returns createSecurityGroupCreateSecurityGroupW1SecurityGroupResponseMsgW1SecurityGroupRulesW1SecurityGroupRule.Name, and is useful for accessing the field via an interface.
+func (v *createSecurityGroupCreateSecurityGroupW1SecurityGroupResponseMsgW1SecurityGroupRulesW1SecurityGroupRule) GetName() *string {
+	return v.Name
+}
+
+// GetDescription returns createSecurityGroupCreateSecurityGroupW1SecurityGroupResponseMsgW1SecurityGroupRulesW1SecurityGroupRule.Description, and is useful for accessing the field via an interface.
+func (v *createSecurityGroupCreateSecurityGroupW1SecurityGroupResponseMsgW1SecurityGroupRulesW1SecurityGroupRule) GetDescription() *string {
+	return v.Description
+}
+
+// GetDirection returns createSecurityGroupCreateSecurityGroupW1SecurityGroupResponseMsgW1SecurityGroupRulesW1SecurityGroupRule.Direction, and is useful for accessing the field via an interface.
+func (v *createSecurityGroupCreateSecurityGroupW1SecurityGroupResponseMsgW1SecurityGroupRulesW1SecurityGroupRule) GetDirection() SecurityGroupRuleDirection {
+	return v.Direction
+}
+
+// GetEtherType returns createSecurityGroupCreateSecurityGroupW1SecurityGroupResponseMsgW1SecurityGroupRulesW1SecurityGroupRule.EtherType, and is useful for accessing the field via an interface.
+func (v *createSecurityGroupCreateSecurityGroupW1SecurityGroupResponseMsgW1SecurityGroupRulesW1SecurityGroupRule) GetEtherType() EtherType {
+	return v.EtherType
+}
+
+// GetPriority returns createSecurityGroupCreateSecurityGroupW1SecurityGroupResponseMsgW1SecurityGroupRulesW1SecurityGroupRule.Priority, and is useful for accessing the field via an interface.
+func (v *createSecurityGroupCreateSecurityGroupW1SecurityGroupResponseMsgW1SecurityGroupRulesW1SecurityGroupRule) GetPriority() int {
+	return v.Priority
+}
+
+// GetProtocol returns createSecurityGroupCreateSecurityGroupW1SecurityGroupResponseMsgW1SecurityGroupRulesW1SecurityGroupRule.Protocol, and is useful for accessing the field via an interface.
+func (v *createSecurityGroupCreateSecurityGroupW1SecurityGroupResponseMsgW1SecurityGroupRulesW1SecurityGroupRule) GetProtocol() Protocol {
+	return v.Protocol
+}
+
+// GetCidr returns createSecurityGroupCreateSecurityGroupW1SecurityGroupResponseMsgW1SecurityGroupRulesW1SecurityGroupRule.Cidr, and is useful for accessing the field via an interface.
+func (v *createSecurityGroupCreateSecurityGroupW1SecurityGroupResponseMsgW1SecurityGroupRulesW1SecurityGroupRule) GetCidr() string {
+	return v.Cidr
+}
+
+// GetAction returns createSecurityGroupCreateSecurityGroupW1SecurityGroupResponseMsgW1SecurityGroupRulesW1SecurityGroupRule.Action, and is useful for accessing the field via an interface.
+func (v *createSecurityGroupCreateSecurityGroupW1SecurityGroupResponseMsgW1SecurityGroupRulesW1SecurityGroupRule) GetAction() *SecurityGroupRuleAction {
+	return v.Action
 }
 
 // createSecurityGroupResponse is returned by createSecurityGroup on success.
@@ -1300,6 +1375,39 @@ type deleteNetworkResponse struct {
 // GetDeleteNetwork returns deleteNetworkResponse.DeleteNetwork, and is useful for accessing the field via an interface.
 func (v *deleteNetworkResponse) GetDeleteNetwork() *deleteNetworkDeleteNetworkResponse {
 	return v.DeleteNetwork
+}
+
+// deleteSecurityGroupDeleteSecurityGroupResponse includes the requested fields of the GraphQL type Response.
+// The GraphQL type's documentation follows.
+//
+// Response
+type deleteSecurityGroupDeleteSecurityGroupResponse struct {
+	// Return Code
+	Code int `json:"code"`
+	// Error Message
+	Err *string `json:"err"`
+	// Success Message
+	Msg *string `json:"msg"`
+}
+
+// GetCode returns deleteSecurityGroupDeleteSecurityGroupResponse.Code, and is useful for accessing the field via an interface.
+func (v *deleteSecurityGroupDeleteSecurityGroupResponse) GetCode() int { return v.Code }
+
+// GetErr returns deleteSecurityGroupDeleteSecurityGroupResponse.Err, and is useful for accessing the field via an interface.
+func (v *deleteSecurityGroupDeleteSecurityGroupResponse) GetErr() *string { return v.Err }
+
+// GetMsg returns deleteSecurityGroupDeleteSecurityGroupResponse.Msg, and is useful for accessing the field via an interface.
+func (v *deleteSecurityGroupDeleteSecurityGroupResponse) GetMsg() *string { return v.Msg }
+
+// deleteSecurityGroupResponse is returned by deleteSecurityGroup on success.
+type deleteSecurityGroupResponse struct {
+	// Delete Security Group
+	DeleteSecurityGroup *deleteSecurityGroupDeleteSecurityGroupResponse `json:"deleteSecurityGroup"`
+}
+
+// GetDeleteSecurityGroup returns deleteSecurityGroupResponse.DeleteSecurityGroup, and is useful for accessing the field via an interface.
+func (v *deleteSecurityGroupResponse) GetDeleteSecurityGroup() *deleteSecurityGroupDeleteSecurityGroupResponse {
+	return v.DeleteSecurityGroup
 }
 
 // detachSecurityGroupDeleteSecurityGroupAssociationResponse includes the requested fields of the GraphQL type Response.
@@ -1818,6 +1926,8 @@ type getInstanceGetInstanceW1InstanceResponseMsgW1Instance struct {
 	AvailabilityZone *AvailabilityZone `json:"availabilityZone"`
 	// ID of flavor
 	FlavorId *string `json:"flavorId"`
+	// Additional Properties of Instance
+	Properties *json.RawMessage `json:"properties"`
 }
 
 // GetId returns getInstanceGetInstanceW1InstanceResponseMsgW1Instance.Id, and is useful for accessing the field via an interface.
@@ -1839,6 +1949,11 @@ func (v *getInstanceGetInstanceW1InstanceResponseMsgW1Instance) GetAvailabilityZ
 // GetFlavorId returns getInstanceGetInstanceW1InstanceResponseMsgW1Instance.FlavorId, and is useful for accessing the field via an interface.
 func (v *getInstanceGetInstanceW1InstanceResponseMsgW1Instance) GetFlavorId() *string {
 	return v.FlavorId
+}
+
+// GetProperties returns getInstanceGetInstanceW1InstanceResponseMsgW1Instance.Properties, and is useful for accessing the field via an interface.
+func (v *getInstanceGetInstanceW1InstanceResponseMsgW1Instance) GetProperties() *json.RawMessage {
+	return v.Properties
 }
 
 // getInstanceResponse is returned by getInstance on success.
@@ -2110,11 +2225,67 @@ func (v *setSecurityGroupSetSecurityGroupW1SecurityGroupResponseMsgW1SecurityGro
 type setSecurityGroupSetSecurityGroupW1SecurityGroupResponseMsgW1SecurityGroupRulesW1SecurityGroupRule struct {
 	// ID
 	Id string `json:"id"`
+	// Name
+	Name *string `json:"name"`
+	// Description
+	Description *string `json:"description"`
+	// Direction (Ingress/Egress)
+	Direction SecurityGroupRuleDirection `json:"direction"`
+	// Ethernet Type
+	EtherType EtherType `json:"etherType"`
+	// Priority
+	Priority int `json:"priority"`
+	// Protocol
+	Protocol Protocol `json:"protocol"`
+	// IP/CIDR
+	Cidr string `json:"cidr"`
+	// action
+	Action *SecurityGroupRuleAction `json:"action"`
 }
 
 // GetId returns setSecurityGroupSetSecurityGroupW1SecurityGroupResponseMsgW1SecurityGroupRulesW1SecurityGroupRule.Id, and is useful for accessing the field via an interface.
 func (v *setSecurityGroupSetSecurityGroupW1SecurityGroupResponseMsgW1SecurityGroupRulesW1SecurityGroupRule) GetId() string {
 	return v.Id
+}
+
+// GetName returns setSecurityGroupSetSecurityGroupW1SecurityGroupResponseMsgW1SecurityGroupRulesW1SecurityGroupRule.Name, and is useful for accessing the field via an interface.
+func (v *setSecurityGroupSetSecurityGroupW1SecurityGroupResponseMsgW1SecurityGroupRulesW1SecurityGroupRule) GetName() *string {
+	return v.Name
+}
+
+// GetDescription returns setSecurityGroupSetSecurityGroupW1SecurityGroupResponseMsgW1SecurityGroupRulesW1SecurityGroupRule.Description, and is useful for accessing the field via an interface.
+func (v *setSecurityGroupSetSecurityGroupW1SecurityGroupResponseMsgW1SecurityGroupRulesW1SecurityGroupRule) GetDescription() *string {
+	return v.Description
+}
+
+// GetDirection returns setSecurityGroupSetSecurityGroupW1SecurityGroupResponseMsgW1SecurityGroupRulesW1SecurityGroupRule.Direction, and is useful for accessing the field via an interface.
+func (v *setSecurityGroupSetSecurityGroupW1SecurityGroupResponseMsgW1SecurityGroupRulesW1SecurityGroupRule) GetDirection() SecurityGroupRuleDirection {
+	return v.Direction
+}
+
+// GetEtherType returns setSecurityGroupSetSecurityGroupW1SecurityGroupResponseMsgW1SecurityGroupRulesW1SecurityGroupRule.EtherType, and is useful for accessing the field via an interface.
+func (v *setSecurityGroupSetSecurityGroupW1SecurityGroupResponseMsgW1SecurityGroupRulesW1SecurityGroupRule) GetEtherType() EtherType {
+	return v.EtherType
+}
+
+// GetPriority returns setSecurityGroupSetSecurityGroupW1SecurityGroupResponseMsgW1SecurityGroupRulesW1SecurityGroupRule.Priority, and is useful for accessing the field via an interface.
+func (v *setSecurityGroupSetSecurityGroupW1SecurityGroupResponseMsgW1SecurityGroupRulesW1SecurityGroupRule) GetPriority() int {
+	return v.Priority
+}
+
+// GetProtocol returns setSecurityGroupSetSecurityGroupW1SecurityGroupResponseMsgW1SecurityGroupRulesW1SecurityGroupRule.Protocol, and is useful for accessing the field via an interface.
+func (v *setSecurityGroupSetSecurityGroupW1SecurityGroupResponseMsgW1SecurityGroupRulesW1SecurityGroupRule) GetProtocol() Protocol {
+	return v.Protocol
+}
+
+// GetCidr returns setSecurityGroupSetSecurityGroupW1SecurityGroupResponseMsgW1SecurityGroupRulesW1SecurityGroupRule.Cidr, and is useful for accessing the field via an interface.
+func (v *setSecurityGroupSetSecurityGroupW1SecurityGroupResponseMsgW1SecurityGroupRulesW1SecurityGroupRule) GetCidr() string {
+	return v.Cidr
+}
+
+// GetAction returns setSecurityGroupSetSecurityGroupW1SecurityGroupResponseMsgW1SecurityGroupRulesW1SecurityGroupRule.Action, and is useful for accessing the field via an interface.
+func (v *setSecurityGroupSetSecurityGroupW1SecurityGroupResponseMsgW1SecurityGroupRulesW1SecurityGroupRule) GetAction() *SecurityGroupRuleAction {
+	return v.Action
 }
 
 // updateKeyResponse is returned by updateKey on success.
@@ -2446,9 +2617,10 @@ mutation createNetwork ($name: String!, $availabilityZone: AvailabilityZone, $pr
 			id
 			name
 			subnets {
-				cidr
 				id
 				name
+				ipVersion
+				cidr
 			}
 		}
 	}
@@ -2497,6 +2669,14 @@ mutation createSecurityGroup ($name: String!, $projectId: UUID!, $description: S
 			name
 			rules {
 				id
+				name
+				description
+				direction
+				etherType
+				priority
+				protocol
+				cidr
+				action
 			}
 		}
 	}
@@ -2715,6 +2895,44 @@ func deleteNetwork(
 	}
 
 	data_ = &deleteNetworkResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The mutation executed by deleteSecurityGroup.
+const deleteSecurityGroup_Operation = `
+mutation deleteSecurityGroup ($id: UUID!, $projectId: UUID!) {
+	deleteSecurityGroup(id: $id, projectId: $projectId) {
+		code
+		err
+		msg
+	}
+}
+`
+
+func deleteSecurityGroup(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	id string,
+	projectId string,
+) (data_ *deleteSecurityGroupResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "deleteSecurityGroup",
+		Query:  deleteSecurityGroup_Operation,
+		Variables: &__deleteSecurityGroupInput{
+			Id:        id,
+			ProjectId: projectId,
+		},
+	}
+
+	data_ = &deleteSecurityGroupResponse{}
 	resp_ := &graphql.Response{Data: data_}
 
 	err_ = client_.MakeRequest(
@@ -2975,6 +3193,7 @@ query getInstance ($id: UUID!, $projectId: UUID!) {
 			status
 			availabilityZone
 			flavorId
+			properties
 		}
 	}
 }
@@ -3145,6 +3364,14 @@ mutation setSecurityGroup ($id: UUID!, $name: String!, $projectId: UUID!, $descr
 			name
 			rules {
 				id
+				name
+				description
+				direction
+				etherType
+				priority
+				protocol
+				cidr
+				action
 			}
 		}
 	}
