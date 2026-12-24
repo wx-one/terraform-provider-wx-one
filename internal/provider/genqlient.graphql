@@ -590,3 +590,219 @@ mutation deleteDomainZoneRRset(
     }
   }
 }
+
+query getLoadBalancer($id: UUID!, $projectId: UUID!) {
+  getLoadBalancer(id: $id, projectId: $projectId) {
+    code
+    err
+    msg {
+      id
+      name
+      frontendIPs {
+        id
+        floatingIPId
+      }
+      backends {
+        id
+        members {
+          vmId
+          weight
+          disabled
+        }
+        healthCheck {
+          id
+          protocol
+          port
+          path
+          expect
+          intervalMs
+          timeoutMs
+          rise
+          fall
+        }
+      }
+      rules {
+        id
+        frontendPort
+      }
+    }
+  }
+}
+
+mutation createLoadBalancer(
+  $projectId: UUID!
+  $name: String!
+  $floatingIPId: UUID!
+  $ports: [Int!]!
+  $members: [LoadBalancerMemberInput!]!
+  $healthCheck: LoadBalancerHealthCheckInput!
+) {
+  createLoadBalancer(
+    projectId: $projectId
+    name: $name
+    floatingIPId: $floatingIPId
+    ports: $ports
+    members: $members
+    healthCheck: $healthCheck
+  ) {
+    code
+    err
+    msg {
+      id
+    }
+  }
+}
+
+mutation deleteLoadBalancer($id: UUID!, $projectId: UUID!) {
+  deleteLoadBalancer(id: $id, projectId: $projectId) {
+    code
+    err
+    msg
+  }
+}
+
+mutation addVmsToLoadBalancerBackend(
+  $projectId: UUID!
+  $backendId: UUID!
+  $vms: [UUID!]!
+) {
+  addVmsToLoadBalancerBackend(
+    projectId: $projectId
+    loadBalancerBackendId: $backendId
+    vms: $vms
+  ) {
+    code
+    err
+    msg
+  }
+}
+
+mutation removeVmsFromLoadBalancerBackend(
+  $projectId: UUID!
+  $backendId: UUID!
+  $vms: [UUID!]!
+) {
+  removeVmsFromLoadBalancerBackend(
+    projectId: $projectId
+    loadBalancerBackendId: $backendId
+    vms: $vms
+  ) {
+    code
+    err
+    msg
+  }
+}
+
+mutation updateLoadBalancerBackendMember(
+  $projectId: UUID!
+  $backendId: UUID!
+  $vmId: UUID!
+  $weight: Int!
+  $disabled: Boolean!
+) {
+  updateLoadBalancerBackendMember(
+    projectId: $projectId
+    loadBalancerBackendId: $backendId
+    vmId: $vmId
+    weight: $weight
+    disabled: $disabled
+  ) {
+    code
+    err
+    msg {
+      vmId
+    }
+  }
+}
+
+mutation createLoadBalancerRule(
+  $projectId: UUID!
+  $frontendIPId: UUID!
+  $backendId: UUID!
+  $port: Int!
+) {
+  createLoadBalancerRule(
+    projectId: $projectId
+    loadBalancerFrontendIPId: $frontendIPId
+    loadBalancerBackendId: $backendId
+    frontendPort: $port
+  ) {
+    code
+    err
+    msg {
+      id
+    }
+  }
+}
+
+mutation deleteLoadBalancerRule($id: UUID!, $projectId: UUID!) {
+  deleteLoadBalancerRule(id: $id, projectId: $projectId) {
+    code
+    err
+    msg
+  }
+}
+
+mutation createLoadBalancerHealthCheck(
+  $projectId: UUID!
+  $backendId: UUID!
+  $protocol: HealthCheckProtocol!
+  $port: Int!
+  $path: String
+  $expect: Int
+  $intervalMs: Int
+  $timeoutMs: Int
+  $rise: Int
+  $fall: Int
+) {
+  createLoadBalancerHealthCheck(
+    projectId: $projectId
+    loadBalancerBackendId: $backendId
+    protocol: $protocol
+    port: $port
+    path: $path
+    expect: $expect
+    intervalMs: $intervalMs
+    timeoutMs: $timeoutMs
+    rise: $rise
+    fall: $fall
+  ) {
+    code
+    err
+    msg {
+      id
+    }
+  }
+}
+
+mutation updateLoadBalancerHealthCheck(
+  $id: UUID!
+  $projectId: UUID!
+  $protocol: HealthCheckProtocol!
+  $port: Int!
+  $path: String
+  $expect: Int
+  $intervalMs: Int
+  $timeoutMs: Int
+  $rise: Int
+  $fall: Int
+) {
+  updateLoadBalancerHealthCheck(
+    id: $id
+    projectId: $projectId
+    protocol: $protocol
+    port: $port
+    path: $path
+    expect: $expect
+    intervalMs: $intervalMs
+    timeoutMs: $timeoutMs
+    rise: $rise
+    fall: $fall
+  ) {
+    code
+    err
+    msg {
+      id
+    }
+  }
+}

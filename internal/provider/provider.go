@@ -333,5 +333,6 @@ func (p *wxOneProvider) Resources(_ context.Context) []func() resource.Resource 
 		NewFloatingIPGroupResource,
 		NewDNSZoneResource,
 		NewDNSRecordResource,
+		NewLoadBalancerResource,
 	}
 }
