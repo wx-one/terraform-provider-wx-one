@@ -806,3 +806,208 @@ mutation updateLoadBalancerHealthCheck(
     }
   }
 }
+
+query getVolume($id: UUID!, $projectId: UUID!) {
+  getVolume(id: $id, projectId: $projectId) {
+    code
+    err
+    msg {
+      id
+      name
+      size
+      volumeType
+      device
+    }
+  }
+}
+
+mutation createVolume(
+  $projectId: UUID!
+  $name: String!
+  $size: Int!
+  $volumeType: W1VolumeType!
+) {
+  createVolume(
+    projectId: $projectId
+    name: $name
+    size: $size
+    volumeType: $volumeType
+  ) {
+    code
+    err
+    msg {
+      id
+    }
+  }
+}
+
+mutation extendVolume($id: UUID!, $projectId: UUID!, $size: Int!) {
+  extendVolume(id: $id, projectId: $projectId, size: $size) {
+    code
+    err
+  }
+}
+
+mutation deleteVolume($id: UUID!, $projectId: UUID!) {
+  deleteVolume(id: $id, projectId: $projectId) {
+    code
+    err
+    msg
+  }
+}
+
+query getVolumeAttachment($id: UUID!, $projectId: UUID!) {
+  getVolumeAttachment(id: $id, projectId: $projectId) {
+    code
+    err
+    msg {
+      id
+    }
+  }
+}
+
+mutation attachVolumeToInstance(
+  $id: UUID!
+  $projectId: UUID!
+  $instanceId: UUID!
+  $device: String!
+) {
+  attachVolumeToInstance(
+    id: $id
+    projectId: $projectId
+    instanceId: $instanceId
+    device: $device
+  ) {
+    code
+    err
+    msg
+  }
+}
+
+mutation detachVolumeFromInstance(
+  $id: UUID!
+  $projectId: UUID!
+  $instanceId: UUID!
+) {
+  detachVolumeFromInstance(
+    id: $id
+    projectId: $projectId
+    instanceId: $instanceId
+  ) {
+    code
+    err
+    msg
+  }
+}
+
+query getInstanceNetworks($projectId: UUID!, $instanceId: UUID!) {
+  getInstanceNetworks(projectId: $projectId, instanceId: $instanceId) {
+    code
+    err
+    msg {
+      id
+      networkId
+      addresses
+      vlan
+      guestConfig
+    }
+  }
+}
+
+mutation attachInstanceNetwork(
+  $projectId: UUID!
+  $instanceId: UUID!
+  $networkId: UUID!
+) {
+  attachInstanceNetwork(
+    projectId: $projectId
+    instanceId: $instanceId
+    networkId: $networkId
+  ) {
+    code
+    err
+    msg {
+      id
+    }
+  }
+}
+
+mutation detachInstanceNetwork($id: UUID!, $projectId: UUID!) {
+  detachInstanceNetwork(id: $id, projectId: $projectId) {
+    code
+    err
+    msg
+  }
+}
+
+query getInstanceAllowedSources($projectId: UUID!, $instanceId: UUID!) {
+  getInstanceAllowedSources(projectId: $projectId, instanceId: $instanceId) {
+    code
+    err
+    msg {
+      nics {
+        nicId
+        allowedSources {
+          cidr
+        }
+      }
+    }
+  }
+}
+
+mutation setInstanceAllowedSources(
+  $projectId: UUID!
+  $instanceId: UUID!
+  $allowedSources: [String!]!
+) {
+  setInstanceAllowedSources(
+    projectId: $projectId
+    instanceId: $instanceId
+    allowedSources: $allowedSources
+  ) {
+    code
+    err
+  }
+}
+
+mutation allocateFloatingIPv6($projectId: UUID!) {
+  allocateFloatingIPv6(projectId: $projectId) {
+    code
+    err
+    msg {
+      id
+      ip
+    }
+  }
+}
+
+mutation releaseFloatingIPv6($id: UUID!, $projectId: UUID!) {
+  releaseFloatingIPv6(id: $id, projectId: $projectId) {
+    code
+    err
+    msg
+  }
+}
+
+mutation attachFloatingIPv6(
+  $id: UUID!
+  $projectId: UUID!
+  $instanceId: UUID!
+) {
+  attachFloatingIPv6(
+    id: $id
+    projectId: $projectId
+    instanceId: $instanceId
+  ) {
+    code
+    err
+  }
+}
+
+mutation detachFloatingIPv6($id: UUID!, $projectId: UUID!) {
+  detachFloatingIPv6(id: $id, projectId: $projectId) {
+    code
+    err
+    msg
+  }
+}
