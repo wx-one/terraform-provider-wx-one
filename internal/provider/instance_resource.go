@@ -184,9 +184,9 @@ type userDataModel struct {
 }
 
 type sevOptionModel struct {
-	DhCert       types.String `tfsdk:"dhCert"`
+	DhCert       types.String `tfsdk:"dh_cert"`
 	Session      types.String `tfsdk:"session"`
-	KernelHashes types.String `tfsdk:"kernelHashes"`
+	KernelHashes types.String `tfsdk:"kernel_hashes"`
 }
 
 type additionalModel struct {
@@ -238,6 +238,46 @@ func (r *instanceResource) Configure(_ context.Context, req resource.ConfigureRe
 	r.wxOneClients = wxOneClients
 }
 
+// additionalInput is the API input of the additional block. What is not set in
+// the configuration is left out of the request: the API refuses an empty
+// sevType, it is no value of its enum.
+func additionalInput(m *additionalModel) *InstanceAdditionalInput {
+	if m == nil {
+		return nil
+	}
+
+	additional := &InstanceAdditionalInput{
+		VTPM: m.VTPM.ValueBoolPointer(),
+		Uefi: m.Uefi.ValueBoolPointer(),
+	}
+
+	if v := m.SevType.ValueString(); v != "" {
+		sevType := W1SevType(v)
+		additional.SevType = &sevType
+	}
+
+	if m.SevOptions != nil {
+		additional.SevOptions = &SevOptionsInput{
+			DhCert:       m.SevOptions.DhCert.ValueStringPointer(),
+			Session:      m.SevOptions.Session.ValueStringPointer(),
+			KernelHashes: m.SevOptions.KernelHashes.ValueStringPointer(),
+		}
+	}
+
+	if m.UserData != nil {
+		additional.UserData = &UserDataInput{
+			Content: json.RawMessage([]byte(m.UserData.Content.ValueString())),
+		}
+
+		if v := m.UserData.Mode.ValueString(); v != "" {
+			mode := W1UserDataMode(v)
+			additional.UserData.Mode = &mode
+		}
+	}
+
+	return additional
+}
+
 // Create creates the resource and sets the initial Terraform state.
 func (r *instanceResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
 	// Retrieve values from plan
@@ -253,38 +293,7 @@ func (r *instanceResource) Create(ctx context.Context, req resource.CreateReques
 		sshKeysInput[i] = item.ValueString()
 	}
 
-	var additional *InstanceAdditionalInput
-	var sevOptions *SevOptionsInput
-	var userData *UserDataInput
-
-	if plan.Additional != nil {
-
-		if plan.Additional.SevOptions != nil {
-			sevOptions = &SevOptionsInput{}
-			sevOptions.DhCert = plan.Additional.SevOptions.DhCert.ValueStringPointer()
-			sevOptions.Session = plan.Additional.SevOptions.Session.ValueStringPointer()
-			sevOptions.KernelHashes = plan.Additional.SevOptions.KernelHashes.ValueStringPointer()
-		}
-
-		if plan.Additional.UserData != nil {
-			userData = &UserDataInput{}
-			raw := json.RawMessage([]byte(plan.Additional.UserData.Content.ValueString()))
-			userData.Content = raw
-
-			if !plan.Additional.UserData.Mode.IsNull() && !plan.Additional.UserData.Mode.IsUnknown() {
-				userData.Mode = (*W1UserDataMode)(plan.Additional.UserData.Mode.ValueStringPointer())
-			}
-		}
-
-		sevType := W1SevType(plan.Additional.SevType.ValueString())
-		additional = &InstanceAdditionalInput{}
-		additional.SevType = &sevType
-		additional.VTPM = plan.Additional.VTPM.ValueBoolPointer()
-		additional.Uefi = plan.Additional.Uefi.ValueBoolPointer()
-
-		additional.SevOptions = sevOptions
-		additional.UserData = userData
-	}
+	additional := additionalInput(plan.Additional)
 
 	// Create new instance
 	instance, err := createInstance(ctx, r.wxOneClients.graphqlClient, plan.NetworkID.ValueString(), plan.FlavorID.ValueString(), plan.ImageID.ValueString(), plan.ProjectID.ValueString(), plan.Name.ValueString(), sshKeysInput, AvailabilityZone(plan.AvailabilityZone.ValueString()), false, additional)
