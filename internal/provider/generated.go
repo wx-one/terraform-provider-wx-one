@@ -10,20 +10,13 @@ import (
 	"github.com/Khan/genqlient/graphql"
 )
 
-// Availability Zone
 type AvailabilityZone string
 
 const (
-	// Internal zone for customer workloads
 	AvailabilityZoneWxDus1 AvailabilityZone = "wx_dus_1"
-	// Internal zone for customer workloads
 	AvailabilityZoneWxDus2 AvailabilityZone = "wx_dus_2"
-	// Internal zone for customer workloads
 	AvailabilityZoneWxDus3 AvailabilityZone = "wx_dus_3"
-	// Public zone
-	AvailabilityZoneWxDus AvailabilityZone = "wx_dus"
-	// Unknown zone
-	AvailabilityZoneUnknown AvailabilityZone = "UNKNOWN"
+	AvailabilityZoneWxDus  AvailabilityZone = "wx_dus"
 )
 
 var AllAvailabilityZone = []AvailabilityZone{
@@ -31,16 +24,12 @@ var AllAvailabilityZone = []AvailabilityZone{
 	AvailabilityZoneWxDus2,
 	AvailabilityZoneWxDus3,
 	AvailabilityZoneWxDus,
-	AvailabilityZoneUnknown,
 }
 
-// Ethernet Type
 type EtherType string
 
 const (
-	// IP version 4
 	EtherTypeIpv4 EtherType = "IPv4"
-	// IP version 6
 	EtherTypeIpv6 EtherType = "IPv6"
 )
 
@@ -49,12 +38,9 @@ var AllEtherType = []EtherType{
 	EtherTypeIpv6,
 }
 
-// Floating Group Vm Input
 type FloatingGroupVmInput struct {
-	// Priority of vm (will be relevant later)
-	Priority int `json:"priority"`
-	// Id of vm
-	Vm string `json:"vm"`
+	Priority int    `json:"priority"`
+	Vm       string `json:"vm"`
 }
 
 // GetPriority returns FloatingGroupVmInput.Priority, and is useful for accessing the field via an interface.
@@ -63,18 +49,12 @@ func (v *FloatingGroupVmInput) GetPriority() int { return v.Priority }
 // GetVm returns FloatingGroupVmInput.Vm, and is useful for accessing the field via an interface.
 func (v *FloatingGroupVmInput) GetVm() string { return v.Vm }
 
-// Instance Additional Options
 type InstanceAdditionalInput struct {
-	// provision VM with vTPM, ignored if not supported by VM type
-	VTPM *bool `json:"vTPM,omitempty"`
-	// use uefi bios, ignored if not supported by VM type
-	Uefi *bool `json:"uefi,omitempty"`
-	// specify the SEV type, ignored if not supported by VM type
-	SevType *W1SevType `json:"sevType,omitempty"`
-	// sevOptions
+	VTPM       *bool            `json:"vTPM,omitempty"`
+	Uefi       *bool            `json:"uefi,omitempty"`
+	SevType    *W1SevType       `json:"sevType,omitempty"`
 	SevOptions *SevOptionsInput `json:"sevOptions,omitempty"`
-	// userData
-	UserData *UserDataInput `json:"userData,omitempty"`
+	UserData   *UserDataInput   `json:"userData,omitempty"`
 }
 
 // GetVTPM returns InstanceAdditionalInput.VTPM, and is useful for accessing the field via an interface.
@@ -92,32 +72,20 @@ func (v *InstanceAdditionalInput) GetSevOptions() *SevOptionsInput { return v.Se
 // GetUserData returns InstanceAdditionalInput.UserData, and is useful for accessing the field via an interface.
 func (v *InstanceAdditionalInput) GetUserData() *UserDataInput { return v.UserData }
 
-// Status of an instance
 type InstanceStatus string
 
 const (
-	// Instance is running
-	InstanceStatusRunning InstanceStatus = "RUNNING"
-	// Instance is created
-	InstanceStatusBuild InstanceStatus = "BUILD"
-	// Instance is stopped
-	InstanceStatusStopped InstanceStatus = "STOPPED"
-	// Instance was deleted
-	InstanceStatusDeleted InstanceStatus = "DELETED"
-	// Instance has an error state
-	InstanceStatusError InstanceStatus = "ERROR"
-	// Instance is rebooting
-	InstanceStatusReboot InstanceStatus = "REBOOT"
-	// Instance is getting rebuilded
-	InstanceStatusRebuild InstanceStatus = "REBUILD"
-	// Instance is shut off
-	InstanceStatusShutoff InstanceStatus = "SHUTOFF"
-	// Instance is suspended
+	InstanceStatusRunning   InstanceStatus = "RUNNING"
+	InstanceStatusBuild     InstanceStatus = "BUILD"
+	InstanceStatusStopped   InstanceStatus = "STOPPED"
+	InstanceStatusDeleted   InstanceStatus = "DELETED"
+	InstanceStatusError     InstanceStatus = "ERROR"
+	InstanceStatusReboot    InstanceStatus = "REBOOT"
+	InstanceStatusRebuild   InstanceStatus = "REBUILD"
+	InstanceStatusShutoff   InstanceStatus = "SHUTOFF"
 	InstanceStatusSuspended InstanceStatus = "SUSPENDED"
-	// Instance status is updating
-	InstanceStatusUpdating InstanceStatus = "UPDATING"
-	// Instance status is not known
-	InstanceStatusUnknown InstanceStatus = "UNKNOWN"
+	InstanceStatusUpdating  InstanceStatus = "UPDATING"
+	InstanceStatusUnknown   InstanceStatus = "UNKNOWN"
 )
 
 var AllInstanceStatus = []InstanceStatus{
@@ -134,20 +102,26 @@ var AllInstanceStatus = []InstanceStatus{
 	InstanceStatusUnknown,
 }
 
-// Protocol
+type IpVersion string
+
+const (
+	IpVersionIpv4 IpVersion = "IPv4"
+	IpVersionIpv6 IpVersion = "IPv6"
+)
+
+var AllIpVersion = []IpVersion{
+	IpVersionIpv4,
+	IpVersionIpv6,
+}
+
 type Protocol string
 
 const (
-	// TCP
-	ProtocolTcp Protocol = "tcp"
-	// UDP
-	ProtocolUdp Protocol = "udp"
-	// ICMP
+	ProtocolTcp  Protocol = "tcp"
+	ProtocolUdp  Protocol = "udp"
 	ProtocolIcmp Protocol = "icmp"
-	// use protocol int
-	ProtocolInt Protocol = "int"
-	// any
-	ProtocolAny Protocol = "any"
+	ProtocolInt  Protocol = "int"
+	ProtocolAny  Protocol = "any"
 )
 
 var AllProtocol = []Protocol{
@@ -158,15 +132,11 @@ var AllProtocol = []Protocol{
 	ProtocolAny,
 }
 
-// Security Group Rule Action
 type SecurityGroupRuleAction string
 
 const (
-	// accept
 	SecurityGroupRuleActionAccept SecurityGroupRuleAction = "accept"
-	// drop
-	SecurityGroupRuleActionDrop SecurityGroupRuleAction = "drop"
-	// reject
+	SecurityGroupRuleActionDrop   SecurityGroupRuleAction = "drop"
 	SecurityGroupRuleActionReject SecurityGroupRuleAction = "reject"
 )
 
@@ -176,14 +146,11 @@ var AllSecurityGroupRuleAction = []SecurityGroupRuleAction{
 	SecurityGroupRuleActionReject,
 }
 
-// Security Group Rule Direction
 type SecurityGroupRuleDirection string
 
 const (
-	// Ingress Traffic
 	SecurityGroupRuleDirectionIngress SecurityGroupRuleDirection = "ingress"
-	// Egress Traffic
-	SecurityGroupRuleDirectionEgress SecurityGroupRuleDirection = "egress"
+	SecurityGroupRuleDirectionEgress  SecurityGroupRuleDirection = "egress"
 )
 
 var AllSecurityGroupRuleDirection = []SecurityGroupRuleDirection{
@@ -191,13 +158,9 @@ var AllSecurityGroupRuleDirection = []SecurityGroupRuleDirection{
 	SecurityGroupRuleDirectionEgress,
 }
 
-// Sev Options Input
 type SevOptionsInput struct {
-	// dhCert must be set together with session
-	DhCert *string `json:"dhCert,omitempty"`
-	// session
-	Session *string `json:"session,omitempty"`
-	// kernelHashes
+	DhCert       *string `json:"dhCert,omitempty"`
+	Session      *string `json:"session,omitempty"`
 	KernelHashes *string `json:"kernelHashes,omitempty"`
 }
 
@@ -210,14 +173,10 @@ func (v *SevOptionsInput) GetSession() *string { return v.Session }
 // GetKernelHashes returns SevOptionsInput.KernelHashes, and is useful for accessing the field via an interface.
 func (v *SevOptionsInput) GetKernelHashes() *string { return v.KernelHashes }
 
-// Subnet Input
 type SubnetInput struct {
-	// Name
-	Name string `json:"name"`
-	// IP Version
-	IpVersion string `json:"ipVersion"`
-	// CIDR
-	Cidr *string `json:"cidr,omitempty"`
+	Name      string  `json:"name"`
+	IpVersion string  `json:"ipVersion"`
+	Cidr      *string `json:"cidr,omitempty"`
 }
 
 // GetName returns SubnetInput.Name, and is useful for accessing the field via an interface.
@@ -229,12 +188,9 @@ func (v *SubnetInput) GetIpVersion() string { return v.IpVersion }
 // GetCidr returns SubnetInput.Cidr, and is useful for accessing the field via an interface.
 func (v *SubnetInput) GetCidr() *string { return v.Cidr }
 
-// UserDataInput
 type UserDataInput struct {
-	// content
 	Content json.RawMessage `json:"content"`
-	// mode, either deepmerge (default) or override
-	Mode *W1UserDataMode `json:"mode,omitempty"`
+	Mode    *W1UserDataMode `json:"mode,omitempty"`
 }
 
 // GetContent returns UserDataInput.Content, and is useful for accessing the field via an interface.
@@ -243,28 +199,17 @@ func (v *UserDataInput) GetContent() json.RawMessage { return v.Content }
 // GetMode returns UserDataInput.Mode, and is useful for accessing the field via an interface.
 func (v *UserDataInput) GetMode() *W1UserDataMode { return v.Mode }
 
-// Security Group Input
 type W1SecurityGroupRuleInput struct {
-	// Name
-	Name string `json:"name"`
-	// Description
-	Description string `json:"description"`
-	// Direction (Ingress/Egress)
-	Direction SecurityGroupRuleDirection `json:"direction"`
-	// Ethernet Type
-	EtherType EtherType `json:"etherType"`
-	// Priority
-	Priority int `json:"priority"`
-	// Port List, either single, all, comma separated or a range 1:256
-	Ports string `json:"ports"`
-	// Protocol
-	Protocol Protocol `json:"protocol"`
-	// protocol Integer alternative
-	ProtocolInt *int `json:"protocolInt,omitempty"`
-	// IP/CIDR
-	Cidr string `json:"cidr"`
-	// action
-	Action *SecurityGroupRuleAction `json:"action,omitempty"`
+	Name        string                     `json:"name"`
+	Description string                     `json:"description"`
+	Direction   SecurityGroupRuleDirection `json:"direction"`
+	EtherType   EtherType                  `json:"etherType"`
+	Priority    int                        `json:"priority"`
+	Ports       string                     `json:"ports"`
+	Protocol    Protocol                   `json:"protocol"`
+	ProtocolInt *int                       `json:"protocolInt,omitempty"`
+	Cidr        string                     `json:"cidr"`
+	Action      *SecurityGroupRuleAction   `json:"action,omitempty"`
 }
 
 // GetName returns W1SecurityGroupRuleInput.Name, and is useful for accessing the field via an interface.
@@ -297,17 +242,12 @@ func (v *W1SecurityGroupRuleInput) GetCidr() string { return v.Cidr }
 // GetAction returns W1SecurityGroupRuleInput.Action, and is useful for accessing the field via an interface.
 func (v *W1SecurityGroupRuleInput) GetAction() *SecurityGroupRuleAction { return v.Action }
 
-// Volume Type
 type W1SevType string
 
 const (
-	// SEV
-	W1SevTypeSev W1SevType = "sev"
-	// SEV ES
-	W1SevTypeSevEs W1SevType = "sev_es"
-	// SEV SNP
-	W1SevTypeSevSnp W1SevType = "sev_snp"
-	// SEV SNP with ephemeral SVSM vTPM, can be combined with a normal vTPM
+	W1SevTypeSev        W1SevType = "sev"
+	W1SevTypeSevEs      W1SevType = "sev_es"
+	W1SevTypeSevSnp     W1SevType = "sev_snp"
 	W1SevTypeSevSnpVtpm W1SevType = "sev_snp_vtpm"
 )
 
@@ -318,20 +258,29 @@ var AllW1SevType = []W1SevType{
 	W1SevTypeSevSnpVtpm,
 }
 
-// UserDataMode
 type W1UserDataMode string
 
 const (
-	// deepmerge
 	W1UserDataModeDeepmerge W1UserDataMode = "deepmerge"
-	// override
-	W1UserDataModeOverride W1UserDataMode = "override"
+	W1UserDataModeOverride  W1UserDataMode = "override"
 )
 
 var AllW1UserDataMode = []W1UserDataMode{
 	W1UserDataModeDeepmerge,
 	W1UserDataModeOverride,
 }
+
+// __addIPv6ToNetworkInput is used internally by genqlient
+type __addIPv6ToNetworkInput struct {
+	NetworkId string `json:"networkId"`
+	ProjectId string `json:"projectId"`
+}
+
+// GetNetworkId returns __addIPv6ToNetworkInput.NetworkId, and is useful for accessing the field via an interface.
+func (v *__addIPv6ToNetworkInput) GetNetworkId() string { return v.NetworkId }
+
+// GetProjectId returns __addIPv6ToNetworkInput.ProjectId, and is useful for accessing the field via an interface.
+func (v *__addIPv6ToNetworkInput) GetProjectId() string { return v.ProjectId }
 
 // __assignSecurityGroupInput is used internally by genqlient
 type __assignSecurityGroupInput struct {
@@ -447,6 +396,9 @@ type __createNetworkInput struct {
 	AvailabilityZone *AvailabilityZone `json:"availabilityZone,omitempty"`
 	ProjectId        *string           `json:"projectId,omitempty"`
 	Subnets          []*SubnetInput    `json:"subnets,omitempty"`
+	Ipv6             *bool             `json:"ipv6,omitempty"`
+	Ipv6Inbound      *bool             `json:"ipv6Inbound,omitempty"`
+	StrictSources    *bool             `json:"strictSources,omitempty"`
 }
 
 // GetName returns __createNetworkInput.Name, and is useful for accessing the field via an interface.
@@ -460,6 +412,15 @@ func (v *__createNetworkInput) GetProjectId() *string { return v.ProjectId }
 
 // GetSubnets returns __createNetworkInput.Subnets, and is useful for accessing the field via an interface.
 func (v *__createNetworkInput) GetSubnets() []*SubnetInput { return v.Subnets }
+
+// GetIpv6 returns __createNetworkInput.Ipv6, and is useful for accessing the field via an interface.
+func (v *__createNetworkInput) GetIpv6() *bool { return v.Ipv6 }
+
+// GetIpv6Inbound returns __createNetworkInput.Ipv6Inbound, and is useful for accessing the field via an interface.
+func (v *__createNetworkInput) GetIpv6Inbound() *bool { return v.Ipv6Inbound }
+
+// GetStrictSources returns __createNetworkInput.StrictSources, and is useful for accessing the field via an interface.
+func (v *__createNetworkInput) GetStrictSources() *bool { return v.StrictSources }
 
 // __createSecurityGroupInput is used internally by genqlient
 type __createSecurityGroupInput struct {
@@ -659,6 +620,38 @@ func (v *__getNetworkInput) GetId() string { return v.Id }
 // GetProjectId returns __getNetworkInput.ProjectId, and is useful for accessing the field via an interface.
 func (v *__getNetworkInput) GetProjectId() string { return v.ProjectId }
 
+// __setNetworkIPv6InboundInput is used internally by genqlient
+type __setNetworkIPv6InboundInput struct {
+	NetworkId string `json:"networkId"`
+	ProjectId string `json:"projectId"`
+	Allow     bool   `json:"allow"`
+}
+
+// GetNetworkId returns __setNetworkIPv6InboundInput.NetworkId, and is useful for accessing the field via an interface.
+func (v *__setNetworkIPv6InboundInput) GetNetworkId() string { return v.NetworkId }
+
+// GetProjectId returns __setNetworkIPv6InboundInput.ProjectId, and is useful for accessing the field via an interface.
+func (v *__setNetworkIPv6InboundInput) GetProjectId() string { return v.ProjectId }
+
+// GetAllow returns __setNetworkIPv6InboundInput.Allow, and is useful for accessing the field via an interface.
+func (v *__setNetworkIPv6InboundInput) GetAllow() bool { return v.Allow }
+
+// __setNetworkStrictSourcesInput is used internally by genqlient
+type __setNetworkStrictSourcesInput struct {
+	NetworkId string `json:"networkId"`
+	ProjectId string `json:"projectId"`
+	Strict    bool   `json:"strict"`
+}
+
+// GetNetworkId returns __setNetworkStrictSourcesInput.NetworkId, and is useful for accessing the field via an interface.
+func (v *__setNetworkStrictSourcesInput) GetNetworkId() string { return v.NetworkId }
+
+// GetProjectId returns __setNetworkStrictSourcesInput.ProjectId, and is useful for accessing the field via an interface.
+func (v *__setNetworkStrictSourcesInput) GetProjectId() string { return v.ProjectId }
+
+// GetStrict returns __setNetworkStrictSourcesInput.Strict, and is useful for accessing the field via an interface.
+func (v *__setNetworkStrictSourcesInput) GetStrict() bool { return v.Strict }
+
 // __setSecurityGroupInput is used internally by genqlient
 type __setSecurityGroupInput struct {
 	Id          string                      `json:"id"`
@@ -715,17 +708,47 @@ func (v *__updateNetworkInput) GetProjectId() *string { return v.ProjectId }
 // GetName returns __updateNetworkInput.Name, and is useful for accessing the field via an interface.
 func (v *__updateNetworkInput) GetName() string { return v.Name }
 
+// addIPv6ToNetworkAddIPv6ToNetworkW1NetworkResponse includes the requested fields of the GraphQL type W1NetworkResponse.
+type addIPv6ToNetworkAddIPv6ToNetworkW1NetworkResponse struct {
+	Code int                                                            `json:"code"`
+	Err  *string                                                        `json:"err"`
+	Msg  *addIPv6ToNetworkAddIPv6ToNetworkW1NetworkResponseMsgW1Network `json:"msg"`
+}
+
+// GetCode returns addIPv6ToNetworkAddIPv6ToNetworkW1NetworkResponse.Code, and is useful for accessing the field via an interface.
+func (v *addIPv6ToNetworkAddIPv6ToNetworkW1NetworkResponse) GetCode() int { return v.Code }
+
+// GetErr returns addIPv6ToNetworkAddIPv6ToNetworkW1NetworkResponse.Err, and is useful for accessing the field via an interface.
+func (v *addIPv6ToNetworkAddIPv6ToNetworkW1NetworkResponse) GetErr() *string { return v.Err }
+
+// GetMsg returns addIPv6ToNetworkAddIPv6ToNetworkW1NetworkResponse.Msg, and is useful for accessing the field via an interface.
+func (v *addIPv6ToNetworkAddIPv6ToNetworkW1NetworkResponse) GetMsg() *addIPv6ToNetworkAddIPv6ToNetworkW1NetworkResponseMsgW1Network {
+	return v.Msg
+}
+
+// addIPv6ToNetworkAddIPv6ToNetworkW1NetworkResponseMsgW1Network includes the requested fields of the GraphQL type W1Network.
+type addIPv6ToNetworkAddIPv6ToNetworkW1NetworkResponseMsgW1Network struct {
+	Id string `json:"id"`
+}
+
+// GetId returns addIPv6ToNetworkAddIPv6ToNetworkW1NetworkResponseMsgW1Network.Id, and is useful for accessing the field via an interface.
+func (v *addIPv6ToNetworkAddIPv6ToNetworkW1NetworkResponseMsgW1Network) GetId() string { return v.Id }
+
+// addIPv6ToNetworkResponse is returned by addIPv6ToNetwork on success.
+type addIPv6ToNetworkResponse struct {
+	AddIPv6ToNetwork *addIPv6ToNetworkAddIPv6ToNetworkW1NetworkResponse `json:"addIPv6ToNetwork"`
+}
+
+// GetAddIPv6ToNetwork returns addIPv6ToNetworkResponse.AddIPv6ToNetwork, and is useful for accessing the field via an interface.
+func (v *addIPv6ToNetworkResponse) GetAddIPv6ToNetwork() *addIPv6ToNetworkAddIPv6ToNetworkW1NetworkResponse {
+	return v.AddIPv6ToNetwork
+}
+
 // assignSecurityGroupCreateSecurityGroupAssociationW1SecurityGroupAssociationResponse includes the requested fields of the GraphQL type W1SecurityGroupAssociationResponse.
-// The GraphQL type's documentation follows.
-//
-// Security Group Association Response
 type assignSecurityGroupCreateSecurityGroupAssociationW1SecurityGroupAssociationResponse struct {
-	// Return Code
-	Code int `json:"code"`
-	// Error Message
-	Err *string `json:"err"`
-	// Success Message
-	Msg *assignSecurityGroupCreateSecurityGroupAssociationW1SecurityGroupAssociationResponseMsgW1SecurityGroupAssociation `json:"msg"`
+	Code int                                                                                                               `json:"code"`
+	Err  *string                                                                                                           `json:"err"`
+	Msg  *assignSecurityGroupCreateSecurityGroupAssociationW1SecurityGroupAssociationResponseMsgW1SecurityGroupAssociation `json:"msg"`
 }
 
 // GetCode returns assignSecurityGroupCreateSecurityGroupAssociationW1SecurityGroupAssociationResponse.Code, and is useful for accessing the field via an interface.
@@ -744,11 +767,7 @@ func (v *assignSecurityGroupCreateSecurityGroupAssociationW1SecurityGroupAssocia
 }
 
 // assignSecurityGroupCreateSecurityGroupAssociationW1SecurityGroupAssociationResponseMsgW1SecurityGroupAssociation includes the requested fields of the GraphQL type W1SecurityGroupAssociation.
-// The GraphQL type's documentation follows.
-//
-// Security Group Association
 type assignSecurityGroupCreateSecurityGroupAssociationW1SecurityGroupAssociationResponseMsgW1SecurityGroupAssociation struct {
-	// ID
 	Id string `json:"id"`
 }
 
@@ -759,7 +778,6 @@ func (v *assignSecurityGroupCreateSecurityGroupAssociationW1SecurityGroupAssocia
 
 // assignSecurityGroupResponse is returned by assignSecurityGroup on success.
 type assignSecurityGroupResponse struct {
-	// Create Security Group Association
 	CreateSecurityGroupAssociation *assignSecurityGroupCreateSecurityGroupAssociationW1SecurityGroupAssociationResponse `json:"createSecurityGroupAssociation"`
 }
 
@@ -769,16 +787,10 @@ func (v *assignSecurityGroupResponse) GetCreateSecurityGroupAssociation() *assig
 }
 
 // createFloatingGroupCreateFloatingGroupFloatingGroupResponse includes the requested fields of the GraphQL type FloatingGroupResponse.
-// The GraphQL type's documentation follows.
-//
-// Floating Group Response
 type createFloatingGroupCreateFloatingGroupFloatingGroupResponse struct {
-	// Return Code
-	Code int `json:"code"`
-	// Error Message
-	Err *string `json:"err"`
-	// Success Message
-	Msg []*createFloatingGroupCreateFloatingGroupFloatingGroupResponseMsgFloatingGroupMember `json:"msg"`
+	Code int                                                                                  `json:"code"`
+	Err  *string                                                                              `json:"err"`
+	Msg  []*createFloatingGroupCreateFloatingGroupFloatingGroupResponseMsgFloatingGroupMember `json:"msg"`
 }
 
 // GetCode returns createFloatingGroupCreateFloatingGroupFloatingGroupResponse.Code, and is useful for accessing the field via an interface.
@@ -793,13 +805,8 @@ func (v *createFloatingGroupCreateFloatingGroupFloatingGroupResponse) GetMsg() [
 }
 
 // createFloatingGroupCreateFloatingGroupFloatingGroupResponseMsgFloatingGroupMember includes the requested fields of the GraphQL type FloatingGroupMember.
-// The GraphQL type's documentation follows.
-//
-// Floating Group
 type createFloatingGroupCreateFloatingGroupFloatingGroupResponseMsgFloatingGroupMember struct {
-	// ID
-	Id string `json:"id"`
-	// ID of vm
+	Id   string `json:"id"`
 	VmId string `json:"vmId"`
 }
 
@@ -815,7 +822,6 @@ func (v *createFloatingGroupCreateFloatingGroupFloatingGroupResponseMsgFloatingG
 
 // createFloatingGroupResponse is returned by createFloatingGroup on success.
 type createFloatingGroupResponse struct {
-	// Create Floating Group
 	CreateFloatingGroup *createFloatingGroupCreateFloatingGroupFloatingGroupResponse `json:"createFloatingGroup"`
 }
 
@@ -825,16 +831,10 @@ func (v *createFloatingGroupResponse) GetCreateFloatingGroup() *createFloatingGr
 }
 
 // createFloatingIPCreateFloatingIPFloatingIPResponse includes the requested fields of the GraphQL type FloatingIPResponse.
-// The GraphQL type's documentation follows.
-//
-// Floating IP Response
 type createFloatingIPCreateFloatingIPFloatingIPResponse struct {
-	// Return Code
-	Code int `json:"code"`
-	// Error Message
-	Err *string `json:"err"`
-	// Success Message
-	Msg *createFloatingIPCreateFloatingIPFloatingIPResponseMsgW1FloatingIP `json:"msg"`
+	Code int                                                                `json:"code"`
+	Err  *string                                                            `json:"err"`
+	Msg  *createFloatingIPCreateFloatingIPFloatingIPResponseMsgW1FloatingIP `json:"msg"`
 }
 
 // GetCode returns createFloatingIPCreateFloatingIPFloatingIPResponse.Code, and is useful for accessing the field via an interface.
@@ -849,13 +849,8 @@ func (v *createFloatingIPCreateFloatingIPFloatingIPResponse) GetMsg() *createFlo
 }
 
 // createFloatingIPCreateFloatingIPFloatingIPResponseMsgW1FloatingIP includes the requested fields of the GraphQL type W1FloatingIP.
-// The GraphQL type's documentation follows.
-//
-// Floating IP
 type createFloatingIPCreateFloatingIPFloatingIPResponseMsgW1FloatingIP struct {
-	// ID
 	Id string `json:"id"`
-	// Public IP
 	Ip string `json:"ip"`
 }
 
@@ -871,7 +866,6 @@ func (v *createFloatingIPCreateFloatingIPFloatingIPResponseMsgW1FloatingIP) GetI
 
 // createFloatingIPResponse is returned by createFloatingIP on success.
 type createFloatingIPResponse struct {
-	// Create Floating IP
 	CreateFloatingIP *createFloatingIPCreateFloatingIPFloatingIPResponse `json:"createFloatingIP"`
 }
 
@@ -881,16 +875,10 @@ func (v *createFloatingIPResponse) GetCreateFloatingIP() *createFloatingIPCreate
 }
 
 // createInstanceCreateInstanceW1InstanceResponse includes the requested fields of the GraphQL type W1InstanceResponse.
-// The GraphQL type's documentation follows.
-//
-// Instance Response
 type createInstanceCreateInstanceW1InstanceResponse struct {
-	// Return Code
-	Code int `json:"code"`
-	// Error Message
-	Err *string `json:"err"`
-	// Success Message
-	Msg *createInstanceCreateInstanceW1InstanceResponseMsgW1Instance `json:"msg"`
+	Code int                                                          `json:"code"`
+	Err  *string                                                      `json:"err"`
+	Msg  *createInstanceCreateInstanceW1InstanceResponseMsgW1Instance `json:"msg"`
 }
 
 // GetCode returns createInstanceCreateInstanceW1InstanceResponse.Code, and is useful for accessing the field via an interface.
@@ -905,13 +893,8 @@ func (v *createInstanceCreateInstanceW1InstanceResponse) GetMsg() *createInstanc
 }
 
 // createInstanceCreateInstanceW1InstanceResponseMsgW1Instance includes the requested fields of the GraphQL type W1Instance.
-// The GraphQL type's documentation follows.
-//
-// Instance
 type createInstanceCreateInstanceW1InstanceResponseMsgW1Instance struct {
-	// ID
-	Id string `json:"id"`
-	// Status of Instance
+	Id     string         `json:"id"`
 	Status InstanceStatus `json:"status"`
 }
 
@@ -925,7 +908,6 @@ func (v *createInstanceCreateInstanceW1InstanceResponseMsgW1Instance) GetStatus(
 
 // createInstanceResponse is returned by createInstance on success.
 type createInstanceResponse struct {
-	// Create Instance
 	CreateInstance *createInstanceCreateInstanceW1InstanceResponse `json:"createInstance"`
 }
 
@@ -935,16 +917,10 @@ func (v *createInstanceResponse) GetCreateInstance() *createInstanceCreateInstan
 }
 
 // createKeyCreateKeyW1KeyResponse includes the requested fields of the GraphQL type W1KeyResponse.
-// The GraphQL type's documentation follows.
-//
-// Key Response
 type createKeyCreateKeyW1KeyResponse struct {
-	// Return Code
-	Code int `json:"code"`
-	// Error Message
-	Err *string `json:"err"`
-	// Success Message
-	Msg *createKeyCreateKeyW1KeyResponseMsgW1Key `json:"msg"`
+	Code int                                      `json:"code"`
+	Err  *string                                  `json:"err"`
+	Msg  *createKeyCreateKeyW1KeyResponseMsgW1Key `json:"msg"`
 }
 
 // GetCode returns createKeyCreateKeyW1KeyResponse.Code, and is useful for accessing the field via an interface.
@@ -959,11 +935,7 @@ func (v *createKeyCreateKeyW1KeyResponse) GetMsg() *createKeyCreateKeyW1KeyRespo
 }
 
 // createKeyCreateKeyW1KeyResponseMsgW1Key includes the requested fields of the GraphQL type W1Key.
-// The GraphQL type's documentation follows.
-//
-// SSH Key
 type createKeyCreateKeyW1KeyResponseMsgW1Key struct {
-	// ID
 	Id string `json:"id"`
 }
 
@@ -972,7 +944,6 @@ func (v *createKeyCreateKeyW1KeyResponseMsgW1Key) GetId() string { return v.Id }
 
 // createKeyResponse is returned by createKey on success.
 type createKeyResponse struct {
-	// Create Key
 	CreateKey *createKeyCreateKeyW1KeyResponse `json:"createKey"`
 }
 
@@ -980,16 +951,10 @@ type createKeyResponse struct {
 func (v *createKeyResponse) GetCreateKey() *createKeyCreateKeyW1KeyResponse { return v.CreateKey }
 
 // createNetworkCreateNetworkW1NetworkResponse includes the requested fields of the GraphQL type W1NetworkResponse.
-// The GraphQL type's documentation follows.
-//
-// Network Response
 type createNetworkCreateNetworkW1NetworkResponse struct {
-	// Return Code
-	Code int `json:"code"`
-	// Error Message
-	Err *string `json:"err"`
-	// Success Message
-	Msg *createNetworkCreateNetworkW1NetworkResponseMsgW1Network `json:"msg"`
+	Code int                                                      `json:"code"`
+	Err  *string                                                  `json:"err"`
+	Msg  *createNetworkCreateNetworkW1NetworkResponseMsgW1Network `json:"msg"`
 }
 
 // GetCode returns createNetworkCreateNetworkW1NetworkResponse.Code, and is useful for accessing the field via an interface.
@@ -1004,16 +969,12 @@ func (v *createNetworkCreateNetworkW1NetworkResponse) GetMsg() *createNetworkCre
 }
 
 // createNetworkCreateNetworkW1NetworkResponseMsgW1Network includes the requested fields of the GraphQL type W1Network.
-// The GraphQL type's documentation follows.
-//
-// Network
 type createNetworkCreateNetworkW1NetworkResponseMsgW1Network struct {
-	// ID
-	Id string `json:"id"`
-	// Name
-	Name string `json:"name"`
-	// Subnets
-	Subnets []*createNetworkCreateNetworkW1NetworkResponseMsgW1NetworkSubnetsSubnet `json:"subnets"`
+	Id            string                                                                  `json:"id"`
+	Name          string                                                                  `json:"name"`
+	Ipv6Inbound   *bool                                                                   `json:"ipv6Inbound"`
+	StrictSources *bool                                                                   `json:"strictSources"`
+	Subnets       []*createNetworkCreateNetworkW1NetworkResponseMsgW1NetworkSubnetsSubnet `json:"subnets"`
 }
 
 // GetId returns createNetworkCreateNetworkW1NetworkResponseMsgW1Network.Id, and is useful for accessing the field via an interface.
@@ -1022,24 +983,27 @@ func (v *createNetworkCreateNetworkW1NetworkResponseMsgW1Network) GetId() string
 // GetName returns createNetworkCreateNetworkW1NetworkResponseMsgW1Network.Name, and is useful for accessing the field via an interface.
 func (v *createNetworkCreateNetworkW1NetworkResponseMsgW1Network) GetName() string { return v.Name }
 
+// GetIpv6Inbound returns createNetworkCreateNetworkW1NetworkResponseMsgW1Network.Ipv6Inbound, and is useful for accessing the field via an interface.
+func (v *createNetworkCreateNetworkW1NetworkResponseMsgW1Network) GetIpv6Inbound() *bool {
+	return v.Ipv6Inbound
+}
+
+// GetStrictSources returns createNetworkCreateNetworkW1NetworkResponseMsgW1Network.StrictSources, and is useful for accessing the field via an interface.
+func (v *createNetworkCreateNetworkW1NetworkResponseMsgW1Network) GetStrictSources() *bool {
+	return v.StrictSources
+}
+
 // GetSubnets returns createNetworkCreateNetworkW1NetworkResponseMsgW1Network.Subnets, and is useful for accessing the field via an interface.
 func (v *createNetworkCreateNetworkW1NetworkResponseMsgW1Network) GetSubnets() []*createNetworkCreateNetworkW1NetworkResponseMsgW1NetworkSubnetsSubnet {
 	return v.Subnets
 }
 
 // createNetworkCreateNetworkW1NetworkResponseMsgW1NetworkSubnetsSubnet includes the requested fields of the GraphQL type Subnet.
-// The GraphQL type's documentation follows.
-//
-// Subnet
 type createNetworkCreateNetworkW1NetworkResponseMsgW1NetworkSubnetsSubnet struct {
-	// ID
-	Id string `json:"id"`
-	// Name
-	Name string `json:"name"`
-	// IP Version
-	IpVersion *string `json:"ipVersion"`
-	// CIDR
-	Cidr string `json:"cidr"`
+	Id        string     `json:"id"`
+	Name      string     `json:"name"`
+	IpVersion *IpVersion `json:"ipVersion"`
+	Cidr      string     `json:"cidr"`
 }
 
 // GetId returns createNetworkCreateNetworkW1NetworkResponseMsgW1NetworkSubnetsSubnet.Id, and is useful for accessing the field via an interface.
@@ -1053,7 +1017,7 @@ func (v *createNetworkCreateNetworkW1NetworkResponseMsgW1NetworkSubnetsSubnet) G
 }
 
 // GetIpVersion returns createNetworkCreateNetworkW1NetworkResponseMsgW1NetworkSubnetsSubnet.IpVersion, and is useful for accessing the field via an interface.
-func (v *createNetworkCreateNetworkW1NetworkResponseMsgW1NetworkSubnetsSubnet) GetIpVersion() *string {
+func (v *createNetworkCreateNetworkW1NetworkResponseMsgW1NetworkSubnetsSubnet) GetIpVersion() *IpVersion {
 	return v.IpVersion
 }
 
@@ -1064,7 +1028,6 @@ func (v *createNetworkCreateNetworkW1NetworkResponseMsgW1NetworkSubnetsSubnet) G
 
 // createNetworkResponse is returned by createNetwork on success.
 type createNetworkResponse struct {
-	// Create Network
 	CreateNetwork *createNetworkCreateNetworkW1NetworkResponse `json:"createNetwork"`
 }
 
@@ -1074,16 +1037,10 @@ func (v *createNetworkResponse) GetCreateNetwork() *createNetworkCreateNetworkW1
 }
 
 // createSecurityGroupCreateSecurityGroupW1SecurityGroupResponse includes the requested fields of the GraphQL type W1SecurityGroupResponse.
-// The GraphQL type's documentation follows.
-//
-// Security Group Response
 type createSecurityGroupCreateSecurityGroupW1SecurityGroupResponse struct {
-	// Return Code
-	Code int `json:"code"`
-	// Error Message
-	Err *string `json:"err"`
-	// Success Message
-	Msg *createSecurityGroupCreateSecurityGroupW1SecurityGroupResponseMsgW1SecurityGroup `json:"msg"`
+	Code int                                                                              `json:"code"`
+	Err  *string                                                                          `json:"err"`
+	Msg  *createSecurityGroupCreateSecurityGroupW1SecurityGroupResponseMsgW1SecurityGroup `json:"msg"`
 }
 
 // GetCode returns createSecurityGroupCreateSecurityGroupW1SecurityGroupResponse.Code, and is useful for accessing the field via an interface.
@@ -1100,15 +1057,9 @@ func (v *createSecurityGroupCreateSecurityGroupW1SecurityGroupResponse) GetMsg()
 }
 
 // createSecurityGroupCreateSecurityGroupW1SecurityGroupResponseMsgW1SecurityGroup includes the requested fields of the GraphQL type W1SecurityGroup.
-// The GraphQL type's documentation follows.
-//
-// Security Group
 type createSecurityGroupCreateSecurityGroupW1SecurityGroupResponseMsgW1SecurityGroup struct {
-	// ID
-	Id string `json:"id"`
-	// Name
-	Name string `json:"name"`
-	// Rules for Security Group
+	Id    string                                                                                                     `json:"id"`
+	Name  string                                                                                                     `json:"name"`
 	Rules []*createSecurityGroupCreateSecurityGroupW1SecurityGroupResponseMsgW1SecurityGroupRulesW1SecurityGroupRule `json:"rules"`
 }
 
@@ -1128,28 +1079,16 @@ func (v *createSecurityGroupCreateSecurityGroupW1SecurityGroupResponseMsgW1Secur
 }
 
 // createSecurityGroupCreateSecurityGroupW1SecurityGroupResponseMsgW1SecurityGroupRulesW1SecurityGroupRule includes the requested fields of the GraphQL type W1SecurityGroupRule.
-// The GraphQL type's documentation follows.
-//
-// Security Group Rule
 type createSecurityGroupCreateSecurityGroupW1SecurityGroupResponseMsgW1SecurityGroupRulesW1SecurityGroupRule struct {
-	// ID
-	Id string `json:"id"`
-	// Name
-	Name *string `json:"name"`
-	// Description
-	Description *string `json:"description"`
-	// Direction (Ingress/Egress)
-	Direction SecurityGroupRuleDirection `json:"direction"`
-	// Ethernet Type
-	EtherType EtherType `json:"etherType"`
-	// Priority
-	Priority int `json:"priority"`
-	// Protocol
-	Protocol Protocol `json:"protocol"`
-	// IP/CIDR
-	Cidr string `json:"cidr"`
-	// action
-	Action *SecurityGroupRuleAction `json:"action"`
+	Id          string                     `json:"id"`
+	Name        *string                    `json:"name"`
+	Description *string                    `json:"description"`
+	Direction   SecurityGroupRuleDirection `json:"direction"`
+	EtherType   EtherType                  `json:"etherType"`
+	Priority    int                        `json:"priority"`
+	Protocol    Protocol                   `json:"protocol"`
+	Cidr        string                     `json:"cidr"`
+	Action      *SecurityGroupRuleAction   `json:"action"`
 }
 
 // GetId returns createSecurityGroupCreateSecurityGroupW1SecurityGroupResponseMsgW1SecurityGroupRulesW1SecurityGroupRule.Id, and is useful for accessing the field via an interface.
@@ -1199,7 +1138,6 @@ func (v *createSecurityGroupCreateSecurityGroupW1SecurityGroupResponseMsgW1Secur
 
 // createSecurityGroupResponse is returned by createSecurityGroup on success.
 type createSecurityGroupResponse struct {
-	// Create Security Group
 	CreateSecurityGroup *createSecurityGroupCreateSecurityGroupW1SecurityGroupResponse `json:"createSecurityGroup"`
 }
 
@@ -1209,16 +1147,10 @@ func (v *createSecurityGroupResponse) GetCreateSecurityGroup() *createSecurityGr
 }
 
 // deleteFloatingGroupByFloatingIpIdAndInstanceIdDeleteFloatingGroupByFloatingIpIdAndInstanceIdResponse includes the requested fields of the GraphQL type Response.
-// The GraphQL type's documentation follows.
-//
-// Response
 type deleteFloatingGroupByFloatingIpIdAndInstanceIdDeleteFloatingGroupByFloatingIpIdAndInstanceIdResponse struct {
-	// Error Message
-	Err *string `json:"err"`
-	// Return Code
-	Code int `json:"code"`
-	// Success Message
-	Msg *string `json:"msg"`
+	Err  *string `json:"err"`
+	Code int     `json:"code"`
+	Msg  *string `json:"msg"`
 }
 
 // GetErr returns deleteFloatingGroupByFloatingIpIdAndInstanceIdDeleteFloatingGroupByFloatingIpIdAndInstanceIdResponse.Err, and is useful for accessing the field via an interface.
@@ -1238,7 +1170,6 @@ func (v *deleteFloatingGroupByFloatingIpIdAndInstanceIdDeleteFloatingGroupByFloa
 
 // deleteFloatingGroupByFloatingIpIdAndInstanceIdResponse is returned by deleteFloatingGroupByFloatingIpIdAndInstanceId on success.
 type deleteFloatingGroupByFloatingIpIdAndInstanceIdResponse struct {
-	// Delete Floating Group by Ip and Instance ID
 	DeleteFloatingGroupByFloatingIpIdAndInstanceId *deleteFloatingGroupByFloatingIpIdAndInstanceIdDeleteFloatingGroupByFloatingIpIdAndInstanceIdResponse `json:"deleteFloatingGroupByFloatingIpIdAndInstanceId"`
 }
 
@@ -1248,16 +1179,10 @@ func (v *deleteFloatingGroupByFloatingIpIdAndInstanceIdResponse) GetDeleteFloati
 }
 
 // deleteFloatingIPDeleteFloatingIPResponse includes the requested fields of the GraphQL type Response.
-// The GraphQL type's documentation follows.
-//
-// Response
 type deleteFloatingIPDeleteFloatingIPResponse struct {
-	// Return Code
-	Code int `json:"code"`
-	// Error Message
-	Err *string `json:"err"`
-	// Success Message
-	Msg *string `json:"msg"`
+	Code int     `json:"code"`
+	Err  *string `json:"err"`
+	Msg  *string `json:"msg"`
 }
 
 // GetCode returns deleteFloatingIPDeleteFloatingIPResponse.Code, and is useful for accessing the field via an interface.
@@ -1271,7 +1196,6 @@ func (v *deleteFloatingIPDeleteFloatingIPResponse) GetMsg() *string { return v.M
 
 // deleteFloatingIPResponse is returned by deleteFloatingIP on success.
 type deleteFloatingIPResponse struct {
-	// Delete Floating IP
 	DeleteFloatingIP *deleteFloatingIPDeleteFloatingIPResponse `json:"deleteFloatingIP"`
 }
 
@@ -1281,16 +1205,10 @@ func (v *deleteFloatingIPResponse) GetDeleteFloatingIP() *deleteFloatingIPDelete
 }
 
 // deleteInstanceDeleteInstanceResponse includes the requested fields of the GraphQL type Response.
-// The GraphQL type's documentation follows.
-//
-// Response
 type deleteInstanceDeleteInstanceResponse struct {
-	// Return Code
-	Code int `json:"code"`
-	// Error Message
-	Err *string `json:"err"`
-	// Success Message
-	Msg *string `json:"msg"`
+	Code int     `json:"code"`
+	Err  *string `json:"err"`
+	Msg  *string `json:"msg"`
 }
 
 // GetCode returns deleteInstanceDeleteInstanceResponse.Code, and is useful for accessing the field via an interface.
@@ -1304,7 +1222,6 @@ func (v *deleteInstanceDeleteInstanceResponse) GetMsg() *string { return v.Msg }
 
 // deleteInstanceResponse is returned by deleteInstance on success.
 type deleteInstanceResponse struct {
-	// Delete Instance
 	DeleteInstance *deleteInstanceDeleteInstanceResponse `json:"deleteInstance"`
 }
 
@@ -1314,16 +1231,10 @@ func (v *deleteInstanceResponse) GetDeleteInstance() *deleteInstanceDeleteInstan
 }
 
 // deleteKeyDeleteKeyResponse includes the requested fields of the GraphQL type Response.
-// The GraphQL type's documentation follows.
-//
-// Response
 type deleteKeyDeleteKeyResponse struct {
-	// Return Code
-	Code int `json:"code"`
-	// Error Message
-	Err *string `json:"err"`
-	// Success Message
-	Msg *string `json:"msg"`
+	Code int     `json:"code"`
+	Err  *string `json:"err"`
+	Msg  *string `json:"msg"`
 }
 
 // GetCode returns deleteKeyDeleteKeyResponse.Code, and is useful for accessing the field via an interface.
@@ -1337,7 +1248,6 @@ func (v *deleteKeyDeleteKeyResponse) GetMsg() *string { return v.Msg }
 
 // deleteKeyResponse is returned by deleteKey on success.
 type deleteKeyResponse struct {
-	// Delete Key
 	DeleteKey *deleteKeyDeleteKeyResponse `json:"deleteKey"`
 }
 
@@ -1345,16 +1255,10 @@ type deleteKeyResponse struct {
 func (v *deleteKeyResponse) GetDeleteKey() *deleteKeyDeleteKeyResponse { return v.DeleteKey }
 
 // deleteNetworkDeleteNetworkResponse includes the requested fields of the GraphQL type Response.
-// The GraphQL type's documentation follows.
-//
-// Response
 type deleteNetworkDeleteNetworkResponse struct {
-	// Return Code
-	Code int `json:"code"`
-	// Error Message
-	Err *string `json:"err"`
-	// Success Message
-	Msg *string `json:"msg"`
+	Code int     `json:"code"`
+	Err  *string `json:"err"`
+	Msg  *string `json:"msg"`
 }
 
 // GetCode returns deleteNetworkDeleteNetworkResponse.Code, and is useful for accessing the field via an interface.
@@ -1368,7 +1272,6 @@ func (v *deleteNetworkDeleteNetworkResponse) GetMsg() *string { return v.Msg }
 
 // deleteNetworkResponse is returned by deleteNetwork on success.
 type deleteNetworkResponse struct {
-	// Delete Network
 	DeleteNetwork *deleteNetworkDeleteNetworkResponse `json:"deleteNetwork"`
 }
 
@@ -1378,16 +1281,10 @@ func (v *deleteNetworkResponse) GetDeleteNetwork() *deleteNetworkDeleteNetworkRe
 }
 
 // deleteSecurityGroupDeleteSecurityGroupResponse includes the requested fields of the GraphQL type Response.
-// The GraphQL type's documentation follows.
-//
-// Response
 type deleteSecurityGroupDeleteSecurityGroupResponse struct {
-	// Return Code
-	Code int `json:"code"`
-	// Error Message
-	Err *string `json:"err"`
-	// Success Message
-	Msg *string `json:"msg"`
+	Code int     `json:"code"`
+	Err  *string `json:"err"`
+	Msg  *string `json:"msg"`
 }
 
 // GetCode returns deleteSecurityGroupDeleteSecurityGroupResponse.Code, and is useful for accessing the field via an interface.
@@ -1401,7 +1298,6 @@ func (v *deleteSecurityGroupDeleteSecurityGroupResponse) GetMsg() *string { retu
 
 // deleteSecurityGroupResponse is returned by deleteSecurityGroup on success.
 type deleteSecurityGroupResponse struct {
-	// Delete Security Group
 	DeleteSecurityGroup *deleteSecurityGroupDeleteSecurityGroupResponse `json:"deleteSecurityGroup"`
 }
 
@@ -1411,14 +1307,9 @@ func (v *deleteSecurityGroupResponse) GetDeleteSecurityGroup() *deleteSecurityGr
 }
 
 // detachSecurityGroupDeleteSecurityGroupAssociationResponse includes the requested fields of the GraphQL type Response.
-// The GraphQL type's documentation follows.
-//
-// Response
 type detachSecurityGroupDeleteSecurityGroupAssociationResponse struct {
-	// Return Code
-	Code int `json:"code"`
-	// Error Message
-	Err *string `json:"err"`
+	Code int     `json:"code"`
+	Err  *string `json:"err"`
 }
 
 // GetCode returns detachSecurityGroupDeleteSecurityGroupAssociationResponse.Code, and is useful for accessing the field via an interface.
@@ -1429,7 +1320,6 @@ func (v *detachSecurityGroupDeleteSecurityGroupAssociationResponse) GetErr() *st
 
 // detachSecurityGroupResponse is returned by detachSecurityGroup on success.
 type detachSecurityGroupResponse struct {
-	// Delete Security Group Association
 	DeleteSecurityGroupAssociation *detachSecurityGroupDeleteSecurityGroupAssociationResponse `json:"deleteSecurityGroupAssociation"`
 }
 
@@ -1439,16 +1329,10 @@ func (v *detachSecurityGroupResponse) GetDeleteSecurityGroupAssociation() *detac
 }
 
 // getDefaultProjectGetDefaultProjectProjectResponse includes the requested fields of the GraphQL type ProjectResponse.
-// The GraphQL type's documentation follows.
-//
-// ProjectResponse
 type getDefaultProjectGetDefaultProjectProjectResponse struct {
-	// Return Code
-	Code int `json:"code"`
-	// Error Message
-	Err *string `json:"err"`
-	// Success Message
-	Msg *getDefaultProjectGetDefaultProjectProjectResponseMsgProject `json:"msg"`
+	Code int                                                          `json:"code"`
+	Err  *string                                                      `json:"err"`
+	Msg  *getDefaultProjectGetDefaultProjectProjectResponseMsgProject `json:"msg"`
 }
 
 // GetCode returns getDefaultProjectGetDefaultProjectProjectResponse.Code, and is useful for accessing the field via an interface.
@@ -1463,13 +1347,8 @@ func (v *getDefaultProjectGetDefaultProjectProjectResponse) GetMsg() *getDefault
 }
 
 // getDefaultProjectGetDefaultProjectProjectResponseMsgProject includes the requested fields of the GraphQL type Project.
-// The GraphQL type's documentation follows.
-//
-// Project
 type getDefaultProjectGetDefaultProjectProjectResponseMsgProject struct {
-	// ID
-	Id string `json:"id"`
-	// Name
+	Id   string  `json:"id"`
 	Name *string `json:"name"`
 }
 
@@ -1483,7 +1362,6 @@ func (v *getDefaultProjectGetDefaultProjectProjectResponseMsgProject) GetName() 
 
 // getDefaultProjectResponse is returned by getDefaultProject on success.
 type getDefaultProjectResponse struct {
-	// Get Default Project
 	GetDefaultProject *getDefaultProjectGetDefaultProjectProjectResponse `json:"getDefaultProject"`
 }
 
@@ -1493,16 +1371,10 @@ func (v *getDefaultProjectResponse) GetGetDefaultProject() *getDefaultProjectGet
 }
 
 // getFlavorByNameGetFlavorByNameFlavorResponse includes the requested fields of the GraphQL type FlavorResponse.
-// The GraphQL type's documentation follows.
-//
-// Flavor Response
 type getFlavorByNameGetFlavorByNameFlavorResponse struct {
-	// Return Code
-	Code int `json:"code"`
-	// Error Message
-	Err *string `json:"err"`
-	// Success Message
-	Msg *getFlavorByNameGetFlavorByNameFlavorResponseMsgFlavor `json:"msg"`
+	Code int                                                    `json:"code"`
+	Err  *string                                                `json:"err"`
+	Msg  *getFlavorByNameGetFlavorByNameFlavorResponseMsgFlavor `json:"msg"`
 }
 
 // GetCode returns getFlavorByNameGetFlavorByNameFlavorResponse.Code, and is useful for accessing the field via an interface.
@@ -1517,11 +1389,7 @@ func (v *getFlavorByNameGetFlavorByNameFlavorResponse) GetMsg() *getFlavorByName
 }
 
 // getFlavorByNameGetFlavorByNameFlavorResponseMsgFlavor includes the requested fields of the GraphQL type Flavor.
-// The GraphQL type's documentation follows.
-//
-// Flavor
 type getFlavorByNameGetFlavorByNameFlavorResponseMsgFlavor struct {
-	// ID
 	Id string `json:"id"`
 }
 
@@ -1530,7 +1398,6 @@ func (v *getFlavorByNameGetFlavorByNameFlavorResponseMsgFlavor) GetId() string {
 
 // getFlavorByNameResponse is returned by getFlavorByName on success.
 type getFlavorByNameResponse struct {
-	// Get Flavor By Name
 	GetFlavorByName *getFlavorByNameGetFlavorByNameFlavorResponse `json:"getFlavorByName"`
 }
 
@@ -1540,16 +1407,10 @@ func (v *getFlavorByNameResponse) GetGetFlavorByName() *getFlavorByNameGetFlavor
 }
 
 // getFloatingIPAttachmentGetFloatingIPAttachmentFloatingIPAttachmentResponse includes the requested fields of the GraphQL type FloatingIPAttachmentResponse.
-// The GraphQL type's documentation follows.
-//
-// Floating IP Attachment Response
 type getFloatingIPAttachmentGetFloatingIPAttachmentFloatingIPAttachmentResponse struct {
-	// Return Code
-	Code int `json:"code"`
-	// Error Message
-	Err *string `json:"err"`
-	// Success Message
-	Msg *getFloatingIPAttachmentGetFloatingIPAttachmentFloatingIPAttachmentResponseMsgFloatingIPAttachment `json:"-"`
+	Code int                                                                                                `json:"code"`
+	Err  *string                                                                                            `json:"err"`
+	Msg  *getFloatingIPAttachmentGetFloatingIPAttachmentFloatingIPAttachmentResponseMsgFloatingIPAttachment `json:"-"`
 }
 
 // GetCode returns getFloatingIPAttachmentGetFloatingIPAttachmentFloatingIPAttachmentResponse.Code, and is useful for accessing the field via an interface.
@@ -1644,9 +1505,6 @@ func (v *getFloatingIPAttachmentGetFloatingIPAttachmentFloatingIPAttachmentRespo
 // getFloatingIPAttachmentGetFloatingIPAttachmentFloatingIPAttachmentResponseMsgFloatingIPAttachment is implemented by the following types:
 // getFloatingIPAttachmentGetFloatingIPAttachmentFloatingIPAttachmentResponseMsgFloatingIPInstanceAttachment
 // getFloatingIPAttachmentGetFloatingIPAttachmentFloatingIPAttachmentResponseMsgLoadBalancerFrontendIP
-// The GraphQL type's documentation follows.
-//
-// Floating IP Attachment can be either an vm or loadbalancer frontend ip
 type getFloatingIPAttachmentGetFloatingIPAttachmentFloatingIPAttachmentResponseMsgFloatingIPAttachment interface {
 	implementsGraphQLInterfacegetFloatingIPAttachmentGetFloatingIPAttachmentFloatingIPAttachmentResponseMsgFloatingIPAttachment()
 	// GetTypename returns the receiver's concrete GraphQL type-name (see interface doc for possible values).
@@ -1716,12 +1574,8 @@ func __marshalgetFloatingIPAttachmentGetFloatingIPAttachmentFloatingIPAttachment
 }
 
 // getFloatingIPAttachmentGetFloatingIPAttachmentFloatingIPAttachmentResponseMsgFloatingIPInstanceAttachment includes the requested fields of the GraphQL type FloatingIPInstanceAttachment.
-// The GraphQL type's documentation follows.
-//
-// Floating IP Instance Attachment
 type getFloatingIPAttachmentGetFloatingIPAttachmentFloatingIPAttachmentResponseMsgFloatingIPInstanceAttachment struct {
-	Typename *string `json:"__typename"`
-	// Nat to VMs private IP
+	Typename          *string                                                                                                                           `json:"__typename"`
 	NatToVmsPrivateIp *bool                                                                                                                             `json:"natToVmsPrivateIp"`
 	Vms               []*getFloatingIPAttachmentGetFloatingIPAttachmentFloatingIPAttachmentResponseMsgFloatingIPInstanceAttachmentVmsFloatingIPInstance `json:"vms"`
 }
@@ -1743,9 +1597,7 @@ func (v *getFloatingIPAttachmentGetFloatingIPAttachmentFloatingIPAttachmentRespo
 
 // getFloatingIPAttachmentGetFloatingIPAttachmentFloatingIPAttachmentResponseMsgFloatingIPInstanceAttachmentVmsFloatingIPInstance includes the requested fields of the GraphQL type FloatingIPInstance.
 type getFloatingIPAttachmentGetFloatingIPAttachmentFloatingIPAttachmentResponseMsgFloatingIPInstanceAttachmentVmsFloatingIPInstance struct {
-	// ID
-	Id string `json:"id"`
-	// Priority of vm (will be relevant later)
+	Id       string `json:"id"`
 	Priority int    `json:"priority"`
 	VmId     string `json:"vmId"`
 }
@@ -1766,9 +1618,6 @@ func (v *getFloatingIPAttachmentGetFloatingIPAttachmentFloatingIPAttachmentRespo
 }
 
 // getFloatingIPAttachmentGetFloatingIPAttachmentFloatingIPAttachmentResponseMsgLoadBalancerFrontendIP includes the requested fields of the GraphQL type LoadBalancerFrontendIP.
-// The GraphQL type's documentation follows.
-//
-// Loadbalancer Frontend IP
 type getFloatingIPAttachmentGetFloatingIPAttachmentFloatingIPAttachmentResponseMsgLoadBalancerFrontendIP struct {
 	Typename *string `json:"__typename"`
 }
@@ -1780,7 +1629,6 @@ func (v *getFloatingIPAttachmentGetFloatingIPAttachmentFloatingIPAttachmentRespo
 
 // getFloatingIPAttachmentResponse is returned by getFloatingIPAttachment on success.
 type getFloatingIPAttachmentResponse struct {
-	// Get Floating IP Attachment
 	GetFloatingIPAttachment *getFloatingIPAttachmentGetFloatingIPAttachmentFloatingIPAttachmentResponse `json:"getFloatingIPAttachment"`
 }
 
@@ -1790,16 +1638,10 @@ func (v *getFloatingIPAttachmentResponse) GetGetFloatingIPAttachment() *getFloat
 }
 
 // getFloatingIPGetFloatingIPFloatingIPResponse includes the requested fields of the GraphQL type FloatingIPResponse.
-// The GraphQL type's documentation follows.
-//
-// Floating IP Response
 type getFloatingIPGetFloatingIPFloatingIPResponse struct {
-	// Return Code
-	Code int `json:"code"`
-	// Error Message
-	Err *string `json:"err"`
-	// Success Message
-	Msg *getFloatingIPGetFloatingIPFloatingIPResponseMsgW1FloatingIP `json:"msg"`
+	Code int                                                          `json:"code"`
+	Err  *string                                                      `json:"err"`
+	Msg  *getFloatingIPGetFloatingIPFloatingIPResponseMsgW1FloatingIP `json:"msg"`
 }
 
 // GetCode returns getFloatingIPGetFloatingIPFloatingIPResponse.Code, and is useful for accessing the field via an interface.
@@ -1814,11 +1656,7 @@ func (v *getFloatingIPGetFloatingIPFloatingIPResponse) GetMsg() *getFloatingIPGe
 }
 
 // getFloatingIPGetFloatingIPFloatingIPResponseMsgW1FloatingIP includes the requested fields of the GraphQL type W1FloatingIP.
-// The GraphQL type's documentation follows.
-//
-// Floating IP
 type getFloatingIPGetFloatingIPFloatingIPResponseMsgW1FloatingIP struct {
-	// Public IP
 	Ip string `json:"ip"`
 }
 
@@ -1836,16 +1674,10 @@ func (v *getFloatingIPResponse) GetGetFloatingIP() *getFloatingIPGetFloatingIPFl
 }
 
 // getImageListGetImageListW1ImageListResponse includes the requested fields of the GraphQL type W1ImageListResponse.
-// The GraphQL type's documentation follows.
-//
-// Image List Response
 type getImageListGetImageListW1ImageListResponse struct {
-	// Return Code
-	Code int `json:"code"`
-	// Error Message
-	Err *string `json:"err"`
-	// Success Message
-	Msg []*getImageListGetImageListW1ImageListResponseMsgW1Image `json:"msg"`
+	Code int                                                      `json:"code"`
+	Err  *string                                                  `json:"err"`
+	Msg  []*getImageListGetImageListW1ImageListResponseMsgW1Image `json:"msg"`
 }
 
 // GetCode returns getImageListGetImageListW1ImageListResponse.Code, and is useful for accessing the field via an interface.
@@ -1860,13 +1692,8 @@ func (v *getImageListGetImageListW1ImageListResponse) GetMsg() []*getImageListGe
 }
 
 // getImageListGetImageListW1ImageListResponseMsgW1Image includes the requested fields of the GraphQL type W1Image.
-// The GraphQL type's documentation follows.
-//
-// Image
 type getImageListGetImageListW1ImageListResponseMsgW1Image struct {
-	// ID
-	Id string `json:"id"`
-	// Name
+	Id   string  `json:"id"`
 	Name *string `json:"name"`
 }
 
@@ -1878,7 +1705,6 @@ func (v *getImageListGetImageListW1ImageListResponseMsgW1Image) GetName() *strin
 
 // getImageListResponse is returned by getImageList on success.
 type getImageListResponse struct {
-	// Get Image List
 	GetImageList *getImageListGetImageListW1ImageListResponse `json:"getImageList"`
 }
 
@@ -1888,16 +1714,10 @@ func (v *getImageListResponse) GetGetImageList() *getImageListGetImageListW1Imag
 }
 
 // getInstanceGetInstanceW1InstanceResponse includes the requested fields of the GraphQL type W1InstanceResponse.
-// The GraphQL type's documentation follows.
-//
-// Instance Response
 type getInstanceGetInstanceW1InstanceResponse struct {
-	// Return Code
-	Code int `json:"code"`
-	// Error Message
-	Err *string `json:"err"`
-	// Success Message
-	Msg *getInstanceGetInstanceW1InstanceResponseMsgW1Instance `json:"msg"`
+	Code int                                                    `json:"code"`
+	Err  *string                                                `json:"err"`
+	Msg  *getInstanceGetInstanceW1InstanceResponseMsgW1Instance `json:"msg"`
 }
 
 // GetCode returns getInstanceGetInstanceW1InstanceResponse.Code, and is useful for accessing the field via an interface.
@@ -1912,22 +1732,13 @@ func (v *getInstanceGetInstanceW1InstanceResponse) GetMsg() *getInstanceGetInsta
 }
 
 // getInstanceGetInstanceW1InstanceResponseMsgW1Instance includes the requested fields of the GraphQL type W1Instance.
-// The GraphQL type's documentation follows.
-//
-// Instance
 type getInstanceGetInstanceW1InstanceResponseMsgW1Instance struct {
-	// ID
-	Id string `json:"id"`
-	// Name
-	Name string `json:"name"`
-	// Status of Instance
-	Status InstanceStatus `json:"status"`
-	// Availability Zone
+	Id               string            `json:"id"`
+	Name             string            `json:"name"`
+	Status           InstanceStatus    `json:"status"`
 	AvailabilityZone *AvailabilityZone `json:"availabilityZone"`
-	// ID of flavor
-	FlavorId *string `json:"flavorId"`
-	// Additional Properties of Instance
-	Properties *json.RawMessage `json:"properties"`
+	FlavorId         *string           `json:"flavorId"`
+	Properties       *json.RawMessage  `json:"properties"`
 }
 
 // GetId returns getInstanceGetInstanceW1InstanceResponseMsgW1Instance.Id, and is useful for accessing the field via an interface.
@@ -1958,7 +1769,6 @@ func (v *getInstanceGetInstanceW1InstanceResponseMsgW1Instance) GetProperties() 
 
 // getInstanceResponse is returned by getInstance on success.
 type getInstanceResponse struct {
-	// Get Instance
 	GetInstance *getInstanceGetInstanceW1InstanceResponse `json:"getInstance"`
 }
 
@@ -1968,16 +1778,10 @@ func (v *getInstanceResponse) GetGetInstance() *getInstanceGetInstanceW1Instance
 }
 
 // getKeyGetKeyW1KeyResponse includes the requested fields of the GraphQL type W1KeyResponse.
-// The GraphQL type's documentation follows.
-//
-// Key Response
 type getKeyGetKeyW1KeyResponse struct {
-	// Return Code
-	Code int `json:"code"`
-	// Error Message
-	Err *string `json:"err"`
-	// Success Message
-	Msg *getKeyGetKeyW1KeyResponseMsgW1Key `json:"msg"`
+	Code int                                `json:"code"`
+	Err  *string                            `json:"err"`
+	Msg  *getKeyGetKeyW1KeyResponseMsgW1Key `json:"msg"`
 }
 
 // GetCode returns getKeyGetKeyW1KeyResponse.Code, and is useful for accessing the field via an interface.
@@ -1990,18 +1794,11 @@ func (v *getKeyGetKeyW1KeyResponse) GetErr() *string { return v.Err }
 func (v *getKeyGetKeyW1KeyResponse) GetMsg() *getKeyGetKeyW1KeyResponseMsgW1Key { return v.Msg }
 
 // getKeyGetKeyW1KeyResponseMsgW1Key includes the requested fields of the GraphQL type W1Key.
-// The GraphQL type's documentation follows.
-//
-// SSH Key
 type getKeyGetKeyW1KeyResponseMsgW1Key struct {
-	// ID
-	Id string `json:"id"`
-	// Name
-	Name string `json:"name"`
-	// Public Key
-	PublicKey string `json:"publicKey"`
-	// Can this key be used for the complete project or only the user
-	ProjectWide bool `json:"projectWide"`
+	Id          string `json:"id"`
+	Name        string `json:"name"`
+	PublicKey   string `json:"publicKey"`
+	ProjectWide bool   `json:"projectWide"`
 }
 
 // GetId returns getKeyGetKeyW1KeyResponseMsgW1Key.Id, and is useful for accessing the field via an interface.
@@ -2018,7 +1815,6 @@ func (v *getKeyGetKeyW1KeyResponseMsgW1Key) GetProjectWide() bool { return v.Pro
 
 // getKeyResponse is returned by getKey on success.
 type getKeyResponse struct {
-	// Get Key
 	GetKey *getKeyGetKeyW1KeyResponse `json:"getKey"`
 }
 
@@ -2026,16 +1822,10 @@ type getKeyResponse struct {
 func (v *getKeyResponse) GetGetKey() *getKeyGetKeyW1KeyResponse { return v.GetKey }
 
 // getNetworkGetNetworkW1NetworkResponse includes the requested fields of the GraphQL type W1NetworkResponse.
-// The GraphQL type's documentation follows.
-//
-// Network Response
 type getNetworkGetNetworkW1NetworkResponse struct {
-	// Return Code
-	Code int `json:"code"`
-	// Error Message
-	Err *string `json:"err"`
-	// Success Message
-	Msg *getNetworkGetNetworkW1NetworkResponseMsgW1Network `json:"msg"`
+	Code int                                                `json:"code"`
+	Err  *string                                            `json:"err"`
+	Msg  *getNetworkGetNetworkW1NetworkResponseMsgW1Network `json:"msg"`
 }
 
 // GetCode returns getNetworkGetNetworkW1NetworkResponse.Code, and is useful for accessing the field via an interface.
@@ -2050,18 +1840,13 @@ func (v *getNetworkGetNetworkW1NetworkResponse) GetMsg() *getNetworkGetNetworkW1
 }
 
 // getNetworkGetNetworkW1NetworkResponseMsgW1Network includes the requested fields of the GraphQL type W1Network.
-// The GraphQL type's documentation follows.
-//
-// Network
 type getNetworkGetNetworkW1NetworkResponseMsgW1Network struct {
-	// ID
-	Id string `json:"id"`
-	// Name
-	Name string `json:"name"`
-	// Availability Zone
-	AvailabilityZone *AvailabilityZone `json:"availabilityZone"`
-	// Subnets
-	Subnets []*getNetworkGetNetworkW1NetworkResponseMsgW1NetworkSubnetsSubnet `json:"subnets"`
+	Id               string                                                            `json:"id"`
+	Name             string                                                            `json:"name"`
+	AvailabilityZone *AvailabilityZone                                                 `json:"availabilityZone"`
+	Ipv6Inbound      *bool                                                             `json:"ipv6Inbound"`
+	StrictSources    *bool                                                             `json:"strictSources"`
+	Subnets          []*getNetworkGetNetworkW1NetworkResponseMsgW1NetworkSubnetsSubnet `json:"subnets"`
 }
 
 // GetId returns getNetworkGetNetworkW1NetworkResponseMsgW1Network.Id, and is useful for accessing the field via an interface.
@@ -2075,24 +1860,27 @@ func (v *getNetworkGetNetworkW1NetworkResponseMsgW1Network) GetAvailabilityZone(
 	return v.AvailabilityZone
 }
 
+// GetIpv6Inbound returns getNetworkGetNetworkW1NetworkResponseMsgW1Network.Ipv6Inbound, and is useful for accessing the field via an interface.
+func (v *getNetworkGetNetworkW1NetworkResponseMsgW1Network) GetIpv6Inbound() *bool {
+	return v.Ipv6Inbound
+}
+
+// GetStrictSources returns getNetworkGetNetworkW1NetworkResponseMsgW1Network.StrictSources, and is useful for accessing the field via an interface.
+func (v *getNetworkGetNetworkW1NetworkResponseMsgW1Network) GetStrictSources() *bool {
+	return v.StrictSources
+}
+
 // GetSubnets returns getNetworkGetNetworkW1NetworkResponseMsgW1Network.Subnets, and is useful for accessing the field via an interface.
 func (v *getNetworkGetNetworkW1NetworkResponseMsgW1Network) GetSubnets() []*getNetworkGetNetworkW1NetworkResponseMsgW1NetworkSubnetsSubnet {
 	return v.Subnets
 }
 
 // getNetworkGetNetworkW1NetworkResponseMsgW1NetworkSubnetsSubnet includes the requested fields of the GraphQL type Subnet.
-// The GraphQL type's documentation follows.
-//
-// Subnet
 type getNetworkGetNetworkW1NetworkResponseMsgW1NetworkSubnetsSubnet struct {
-	// ID
-	Id string `json:"id"`
-	// Name
-	Name string `json:"name"`
-	// IP Version
-	IpVersion *string `json:"ipVersion"`
-	// CIDR
-	Cidr string `json:"cidr"`
+	Id        string     `json:"id"`
+	Name      string     `json:"name"`
+	IpVersion *IpVersion `json:"ipVersion"`
+	Cidr      string     `json:"cidr"`
 }
 
 // GetId returns getNetworkGetNetworkW1NetworkResponseMsgW1NetworkSubnetsSubnet.Id, and is useful for accessing the field via an interface.
@@ -2104,7 +1892,7 @@ func (v *getNetworkGetNetworkW1NetworkResponseMsgW1NetworkSubnetsSubnet) GetName
 }
 
 // GetIpVersion returns getNetworkGetNetworkW1NetworkResponseMsgW1NetworkSubnetsSubnet.IpVersion, and is useful for accessing the field via an interface.
-func (v *getNetworkGetNetworkW1NetworkResponseMsgW1NetworkSubnetsSubnet) GetIpVersion() *string {
+func (v *getNetworkGetNetworkW1NetworkResponseMsgW1NetworkSubnetsSubnet) GetIpVersion() *IpVersion {
 	return v.IpVersion
 }
 
@@ -2115,7 +1903,6 @@ func (v *getNetworkGetNetworkW1NetworkResponseMsgW1NetworkSubnetsSubnet) GetCidr
 
 // getNetworkResponse is returned by getNetwork on success.
 type getNetworkResponse struct {
-	// Get Network
 	GetNetwork *getNetworkGetNetworkW1NetworkResponse `json:"getNetwork"`
 }
 
@@ -2124,40 +1911,112 @@ func (v *getNetworkResponse) GetGetNetwork() *getNetworkGetNetworkW1NetworkRespo
 	return v.GetNetwork
 }
 
-// meMeUser includes the requested fields of the GraphQL type User.
-// The GraphQL type's documentation follows.
-//
-// User
-type meMeUser struct {
-	// ID
-	Id string `json:"id"`
-	// Name
+// meMeUserInformation includes the requested fields of the GraphQL type UserInformation.
+type meMeUserInformation struct {
+	Id       string `json:"id"`
 	Username string `json:"username"`
-	// Role
-	Role *int `json:"role"`
+	Role     *int   `json:"role"`
 }
 
-// GetId returns meMeUser.Id, and is useful for accessing the field via an interface.
-func (v *meMeUser) GetId() string { return v.Id }
+// GetId returns meMeUserInformation.Id, and is useful for accessing the field via an interface.
+func (v *meMeUserInformation) GetId() string { return v.Id }
 
-// GetUsername returns meMeUser.Username, and is useful for accessing the field via an interface.
-func (v *meMeUser) GetUsername() string { return v.Username }
+// GetUsername returns meMeUserInformation.Username, and is useful for accessing the field via an interface.
+func (v *meMeUserInformation) GetUsername() string { return v.Username }
 
-// GetRole returns meMeUser.Role, and is useful for accessing the field via an interface.
-func (v *meMeUser) GetRole() *int { return v.Role }
+// GetRole returns meMeUserInformation.Role, and is useful for accessing the field via an interface.
+func (v *meMeUserInformation) GetRole() *int { return v.Role }
 
 // meResponse is returned by me on success.
 type meResponse struct {
-	// Get information about me
-	Me *meMeUser `json:"me"`
+	Me *meMeUserInformation `json:"me"`
 }
 
 // GetMe returns meResponse.Me, and is useful for accessing the field via an interface.
-func (v *meResponse) GetMe() *meMeUser { return v.Me }
+func (v *meResponse) GetMe() *meMeUserInformation { return v.Me }
+
+// setNetworkIPv6InboundResponse is returned by setNetworkIPv6Inbound on success.
+type setNetworkIPv6InboundResponse struct {
+	SetNetworkIPv6Inbound *setNetworkIPv6InboundSetNetworkIPv6InboundW1NetworkResponse `json:"setNetworkIPv6Inbound"`
+}
+
+// GetSetNetworkIPv6Inbound returns setNetworkIPv6InboundResponse.SetNetworkIPv6Inbound, and is useful for accessing the field via an interface.
+func (v *setNetworkIPv6InboundResponse) GetSetNetworkIPv6Inbound() *setNetworkIPv6InboundSetNetworkIPv6InboundW1NetworkResponse {
+	return v.SetNetworkIPv6Inbound
+}
+
+// setNetworkIPv6InboundSetNetworkIPv6InboundW1NetworkResponse includes the requested fields of the GraphQL type W1NetworkResponse.
+type setNetworkIPv6InboundSetNetworkIPv6InboundW1NetworkResponse struct {
+	Code int                                                                      `json:"code"`
+	Err  *string                                                                  `json:"err"`
+	Msg  *setNetworkIPv6InboundSetNetworkIPv6InboundW1NetworkResponseMsgW1Network `json:"msg"`
+}
+
+// GetCode returns setNetworkIPv6InboundSetNetworkIPv6InboundW1NetworkResponse.Code, and is useful for accessing the field via an interface.
+func (v *setNetworkIPv6InboundSetNetworkIPv6InboundW1NetworkResponse) GetCode() int { return v.Code }
+
+// GetErr returns setNetworkIPv6InboundSetNetworkIPv6InboundW1NetworkResponse.Err, and is useful for accessing the field via an interface.
+func (v *setNetworkIPv6InboundSetNetworkIPv6InboundW1NetworkResponse) GetErr() *string { return v.Err }
+
+// GetMsg returns setNetworkIPv6InboundSetNetworkIPv6InboundW1NetworkResponse.Msg, and is useful for accessing the field via an interface.
+func (v *setNetworkIPv6InboundSetNetworkIPv6InboundW1NetworkResponse) GetMsg() *setNetworkIPv6InboundSetNetworkIPv6InboundW1NetworkResponseMsgW1Network {
+	return v.Msg
+}
+
+// setNetworkIPv6InboundSetNetworkIPv6InboundW1NetworkResponseMsgW1Network includes the requested fields of the GraphQL type W1Network.
+type setNetworkIPv6InboundSetNetworkIPv6InboundW1NetworkResponseMsgW1Network struct {
+	Id string `json:"id"`
+}
+
+// GetId returns setNetworkIPv6InboundSetNetworkIPv6InboundW1NetworkResponseMsgW1Network.Id, and is useful for accessing the field via an interface.
+func (v *setNetworkIPv6InboundSetNetworkIPv6InboundW1NetworkResponseMsgW1Network) GetId() string {
+	return v.Id
+}
+
+// setNetworkStrictSourcesResponse is returned by setNetworkStrictSources on success.
+type setNetworkStrictSourcesResponse struct {
+	SetNetworkStrictSources *setNetworkStrictSourcesSetNetworkStrictSourcesW1NetworkResponse `json:"setNetworkStrictSources"`
+}
+
+// GetSetNetworkStrictSources returns setNetworkStrictSourcesResponse.SetNetworkStrictSources, and is useful for accessing the field via an interface.
+func (v *setNetworkStrictSourcesResponse) GetSetNetworkStrictSources() *setNetworkStrictSourcesSetNetworkStrictSourcesW1NetworkResponse {
+	return v.SetNetworkStrictSources
+}
+
+// setNetworkStrictSourcesSetNetworkStrictSourcesW1NetworkResponse includes the requested fields of the GraphQL type W1NetworkResponse.
+type setNetworkStrictSourcesSetNetworkStrictSourcesW1NetworkResponse struct {
+	Code int                                                                          `json:"code"`
+	Err  *string                                                                      `json:"err"`
+	Msg  *setNetworkStrictSourcesSetNetworkStrictSourcesW1NetworkResponseMsgW1Network `json:"msg"`
+}
+
+// GetCode returns setNetworkStrictSourcesSetNetworkStrictSourcesW1NetworkResponse.Code, and is useful for accessing the field via an interface.
+func (v *setNetworkStrictSourcesSetNetworkStrictSourcesW1NetworkResponse) GetCode() int {
+	return v.Code
+}
+
+// GetErr returns setNetworkStrictSourcesSetNetworkStrictSourcesW1NetworkResponse.Err, and is useful for accessing the field via an interface.
+func (v *setNetworkStrictSourcesSetNetworkStrictSourcesW1NetworkResponse) GetErr() *string {
+	return v.Err
+}
+
+// GetMsg returns setNetworkStrictSourcesSetNetworkStrictSourcesW1NetworkResponse.Msg, and is useful for accessing the field via an interface.
+func (v *setNetworkStrictSourcesSetNetworkStrictSourcesW1NetworkResponse) GetMsg() *setNetworkStrictSourcesSetNetworkStrictSourcesW1NetworkResponseMsgW1Network {
+	return v.Msg
+}
+
+// setNetworkStrictSourcesSetNetworkStrictSourcesW1NetworkResponseMsgW1Network includes the requested fields of the GraphQL type W1Network.
+type setNetworkStrictSourcesSetNetworkStrictSourcesW1NetworkResponseMsgW1Network struct {
+	Id string `json:"id"`
+}
+
+// GetId returns setNetworkStrictSourcesSetNetworkStrictSourcesW1NetworkResponseMsgW1Network.Id, and is useful for accessing the field via an interface.
+func (v *setNetworkStrictSourcesSetNetworkStrictSourcesW1NetworkResponseMsgW1Network) GetId() string {
+	return v.Id
+}
 
 // setSecurityGroupResponse is returned by setSecurityGroup on success.
 type setSecurityGroupResponse struct {
-	// Update a Security Group
 	SetSecurityGroup *setSecurityGroupSetSecurityGroupW1SecurityGroupResponse `json:"setSecurityGroup"`
 }
 
@@ -2167,16 +2026,10 @@ func (v *setSecurityGroupResponse) GetSetSecurityGroup() *setSecurityGroupSetSec
 }
 
 // setSecurityGroupSetSecurityGroupW1SecurityGroupResponse includes the requested fields of the GraphQL type W1SecurityGroupResponse.
-// The GraphQL type's documentation follows.
-//
-// Security Group Response
 type setSecurityGroupSetSecurityGroupW1SecurityGroupResponse struct {
-	// Return Code
-	Code int `json:"code"`
-	// Error Message
-	Err *string `json:"err"`
-	// Success Message
-	Msg *setSecurityGroupSetSecurityGroupW1SecurityGroupResponseMsgW1SecurityGroup `json:"msg"`
+	Code int                                                                        `json:"code"`
+	Err  *string                                                                    `json:"err"`
+	Msg  *setSecurityGroupSetSecurityGroupW1SecurityGroupResponseMsgW1SecurityGroup `json:"msg"`
 }
 
 // GetCode returns setSecurityGroupSetSecurityGroupW1SecurityGroupResponse.Code, and is useful for accessing the field via an interface.
@@ -2191,15 +2044,9 @@ func (v *setSecurityGroupSetSecurityGroupW1SecurityGroupResponse) GetMsg() *setS
 }
 
 // setSecurityGroupSetSecurityGroupW1SecurityGroupResponseMsgW1SecurityGroup includes the requested fields of the GraphQL type W1SecurityGroup.
-// The GraphQL type's documentation follows.
-//
-// Security Group
 type setSecurityGroupSetSecurityGroupW1SecurityGroupResponseMsgW1SecurityGroup struct {
-	// ID
-	Id string `json:"id"`
-	// Name
-	Name string `json:"name"`
-	// Rules for Security Group
+	Id    string                                                                                               `json:"id"`
+	Name  string                                                                                               `json:"name"`
 	Rules []*setSecurityGroupSetSecurityGroupW1SecurityGroupResponseMsgW1SecurityGroupRulesW1SecurityGroupRule `json:"rules"`
 }
 
@@ -2219,28 +2066,16 @@ func (v *setSecurityGroupSetSecurityGroupW1SecurityGroupResponseMsgW1SecurityGro
 }
 
 // setSecurityGroupSetSecurityGroupW1SecurityGroupResponseMsgW1SecurityGroupRulesW1SecurityGroupRule includes the requested fields of the GraphQL type W1SecurityGroupRule.
-// The GraphQL type's documentation follows.
-//
-// Security Group Rule
 type setSecurityGroupSetSecurityGroupW1SecurityGroupResponseMsgW1SecurityGroupRulesW1SecurityGroupRule struct {
-	// ID
-	Id string `json:"id"`
-	// Name
-	Name *string `json:"name"`
-	// Description
-	Description *string `json:"description"`
-	// Direction (Ingress/Egress)
-	Direction SecurityGroupRuleDirection `json:"direction"`
-	// Ethernet Type
-	EtherType EtherType `json:"etherType"`
-	// Priority
-	Priority int `json:"priority"`
-	// Protocol
-	Protocol Protocol `json:"protocol"`
-	// IP/CIDR
-	Cidr string `json:"cidr"`
-	// action
-	Action *SecurityGroupRuleAction `json:"action"`
+	Id          string                     `json:"id"`
+	Name        *string                    `json:"name"`
+	Description *string                    `json:"description"`
+	Direction   SecurityGroupRuleDirection `json:"direction"`
+	EtherType   EtherType                  `json:"etherType"`
+	Priority    int                        `json:"priority"`
+	Protocol    Protocol                   `json:"protocol"`
+	Cidr        string                     `json:"cidr"`
+	Action      *SecurityGroupRuleAction   `json:"action"`
 }
 
 // GetId returns setSecurityGroupSetSecurityGroupW1SecurityGroupResponseMsgW1SecurityGroupRulesW1SecurityGroupRule.Id, and is useful for accessing the field via an interface.
@@ -2290,7 +2125,6 @@ func (v *setSecurityGroupSetSecurityGroupW1SecurityGroupResponseMsgW1SecurityGro
 
 // updateKeyResponse is returned by updateKey on success.
 type updateKeyResponse struct {
-	// Update Key
 	UpdateKey *updateKeyUpdateKeyW1KeyResponse `json:"updateKey"`
 }
 
@@ -2298,16 +2132,10 @@ type updateKeyResponse struct {
 func (v *updateKeyResponse) GetUpdateKey() *updateKeyUpdateKeyW1KeyResponse { return v.UpdateKey }
 
 // updateKeyUpdateKeyW1KeyResponse includes the requested fields of the GraphQL type W1KeyResponse.
-// The GraphQL type's documentation follows.
-//
-// Key Response
 type updateKeyUpdateKeyW1KeyResponse struct {
-	// Return Code
-	Code int `json:"code"`
-	// Error Message
-	Err *string `json:"err"`
-	// Success Message
-	Msg *updateKeyUpdateKeyW1KeyResponseMsgW1Key `json:"msg"`
+	Code int                                      `json:"code"`
+	Err  *string                                  `json:"err"`
+	Msg  *updateKeyUpdateKeyW1KeyResponseMsgW1Key `json:"msg"`
 }
 
 // GetCode returns updateKeyUpdateKeyW1KeyResponse.Code, and is useful for accessing the field via an interface.
@@ -2322,11 +2150,7 @@ func (v *updateKeyUpdateKeyW1KeyResponse) GetMsg() *updateKeyUpdateKeyW1KeyRespo
 }
 
 // updateKeyUpdateKeyW1KeyResponseMsgW1Key includes the requested fields of the GraphQL type W1Key.
-// The GraphQL type's documentation follows.
-//
-// SSH Key
 type updateKeyUpdateKeyW1KeyResponseMsgW1Key struct {
-	// ID
 	Id string `json:"id"`
 }
 
@@ -2335,7 +2159,6 @@ func (v *updateKeyUpdateKeyW1KeyResponseMsgW1Key) GetId() string { return v.Id }
 
 // updateNetworkResponse is returned by updateNetwork on success.
 type updateNetworkResponse struct {
-	// Update Network
 	UpdateNetwork *updateNetworkUpdateNetworkW1NetworkResponse `json:"updateNetwork"`
 }
 
@@ -2345,16 +2168,10 @@ func (v *updateNetworkResponse) GetUpdateNetwork() *updateNetworkUpdateNetworkW1
 }
 
 // updateNetworkUpdateNetworkW1NetworkResponse includes the requested fields of the GraphQL type W1NetworkResponse.
-// The GraphQL type's documentation follows.
-//
-// Network Response
 type updateNetworkUpdateNetworkW1NetworkResponse struct {
-	// Return Code
-	Code int `json:"code"`
-	// Error Message
-	Err *string `json:"err"`
-	// Success Message
-	Msg *updateNetworkUpdateNetworkW1NetworkResponseMsgW1Network `json:"msg"`
+	Code int                                                      `json:"code"`
+	Err  *string                                                  `json:"err"`
+	Msg  *updateNetworkUpdateNetworkW1NetworkResponseMsgW1Network `json:"msg"`
 }
 
 // GetCode returns updateNetworkUpdateNetworkW1NetworkResponse.Code, and is useful for accessing the field via an interface.
@@ -2369,16 +2186,52 @@ func (v *updateNetworkUpdateNetworkW1NetworkResponse) GetMsg() *updateNetworkUpd
 }
 
 // updateNetworkUpdateNetworkW1NetworkResponseMsgW1Network includes the requested fields of the GraphQL type W1Network.
-// The GraphQL type's documentation follows.
-//
-// Network
 type updateNetworkUpdateNetworkW1NetworkResponseMsgW1Network struct {
-	// ID
 	Id string `json:"id"`
 }
 
 // GetId returns updateNetworkUpdateNetworkW1NetworkResponseMsgW1Network.Id, and is useful for accessing the field via an interface.
 func (v *updateNetworkUpdateNetworkW1NetworkResponseMsgW1Network) GetId() string { return v.Id }
+
+// The mutation executed by addIPv6ToNetwork.
+const addIPv6ToNetwork_Operation = `
+mutation addIPv6ToNetwork ($networkId: UUID!, $projectId: UUID!) {
+	addIPv6ToNetwork(networkId: $networkId, projectId: $projectId) {
+		code
+		err
+		msg {
+			id
+		}
+	}
+}
+`
+
+func addIPv6ToNetwork(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	networkId string,
+	projectId string,
+) (data_ *addIPv6ToNetworkResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "addIPv6ToNetwork",
+		Query:  addIPv6ToNetwork_Operation,
+		Variables: &__addIPv6ToNetworkInput{
+			NetworkId: networkId,
+			ProjectId: projectId,
+		},
+	}
+
+	data_ = &addIPv6ToNetworkResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
 
 // The mutation executed by assignSecurityGroup.
 const assignSecurityGroup_Operation = `
@@ -2609,13 +2462,15 @@ func createKey(
 
 // The mutation executed by createNetwork.
 const createNetwork_Operation = `
-mutation createNetwork ($name: String!, $availabilityZone: AvailabilityZone, $projectId: UUID, $subnets: [SubnetInput]!) {
-	createNetwork(projectId: $projectId, name: $name, availabilityZone: $availabilityZone, subnets: $subnets) {
+mutation createNetwork ($name: String!, $availabilityZone: AvailabilityZone, $projectId: UUID, $subnets: [SubnetInput]!, $ipv6: Boolean, $ipv6Inbound: Boolean, $strictSources: Boolean) {
+	createNetwork(projectId: $projectId, name: $name, availabilityZone: $availabilityZone, subnets: $subnets, ipv6: $ipv6, ipv6Inbound: $ipv6Inbound, strictSources: $strictSources) {
 		code
 		err
 		msg {
 			id
 			name
+			ipv6Inbound
+			strictSources
 			subnets {
 				id
 				name
@@ -2634,6 +2489,9 @@ func createNetwork(
 	availabilityZone *AvailabilityZone,
 	projectId *string,
 	subnets []*SubnetInput,
+	ipv6 *bool,
+	ipv6Inbound *bool,
+	strictSources *bool,
 ) (data_ *createNetworkResponse, err_ error) {
 	req_ := &graphql.Request{
 		OpName: "createNetwork",
@@ -2643,6 +2501,9 @@ func createNetwork(
 			AvailabilityZone: availabilityZone,
 			ProjectId:        projectId,
 			Subnets:          subnets,
+			Ipv6:             ipv6,
+			Ipv6Inbound:      ipv6Inbound,
+			StrictSources:    strictSources,
 		},
 	}
 
@@ -3283,6 +3144,8 @@ query getNetwork ($id: UUID!, $projectId: UUID!) {
 			id
 			name
 			availabilityZone
+			ipv6Inbound
+			strictSources
 			subnets {
 				id
 				name
@@ -3342,6 +3205,90 @@ func me(
 	}
 
 	data_ = &meResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The mutation executed by setNetworkIPv6Inbound.
+const setNetworkIPv6Inbound_Operation = `
+mutation setNetworkIPv6Inbound ($networkId: UUID!, $projectId: UUID!, $allow: Boolean!) {
+	setNetworkIPv6Inbound(networkId: $networkId, projectId: $projectId, allow: $allow) {
+		code
+		err
+		msg {
+			id
+		}
+	}
+}
+`
+
+func setNetworkIPv6Inbound(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	networkId string,
+	projectId string,
+	allow bool,
+) (data_ *setNetworkIPv6InboundResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "setNetworkIPv6Inbound",
+		Query:  setNetworkIPv6Inbound_Operation,
+		Variables: &__setNetworkIPv6InboundInput{
+			NetworkId: networkId,
+			ProjectId: projectId,
+			Allow:     allow,
+		},
+	}
+
+	data_ = &setNetworkIPv6InboundResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The mutation executed by setNetworkStrictSources.
+const setNetworkStrictSources_Operation = `
+mutation setNetworkStrictSources ($networkId: UUID!, $projectId: UUID!, $strict: Boolean!) {
+	setNetworkStrictSources(networkId: $networkId, projectId: $projectId, strict: $strict) {
+		code
+		err
+		msg {
+			id
+		}
+	}
+}
+`
+
+func setNetworkStrictSources(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	networkId string,
+	projectId string,
+	strict bool,
+) (data_ *setNetworkStrictSourcesResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "setNetworkStrictSources",
+		Query:  setNetworkStrictSources_Operation,
+		Variables: &__setNetworkStrictSourcesInput{
+			NetworkId: networkId,
+			ProjectId: projectId,
+			Strict:    strict,
+		},
+	}
+
+	data_ = &setNetworkStrictSourcesResponse{}
 	resp_ := &graphql.Response{Data: data_}
 
 	err_ = client_.MakeRequest(

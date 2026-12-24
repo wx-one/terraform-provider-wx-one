@@ -154,6 +154,25 @@ func (f *fakeAPI) answer(operation string, v object) (any, *fakeError) {
 			return ok(n)
 		}
 		return nil, errNotFound
+	case "addIPv6ToNetwork", "setNetworkIPv6Inbound", "setNetworkStrictSources":
+		n := f.networks[v["networkId"].(string)]
+		if n == nil {
+			return nil, errNotFound
+		}
+		switch operation {
+		case "addIPv6ToNetwork":
+			for _, s := range n["subnets"].([]object) {
+				if s["ipVersion"] == "IPv6" {
+					return nil, &fakeError{Code: "CONFLICT", Message: "The network has IPv6 already"}
+				}
+			}
+			f.addIPv6(n)
+		case "setNetworkIPv6Inbound":
+			n["ipv6Inbound"] = v["allow"]
+		case "setNetworkStrictSources":
+			n["strictSources"] = v["strict"]
+		}
+		return ok(n)
 	case "deleteNetwork":
 		delete(f.networks, id)
 		return ok("Network successfully deleted")
@@ -264,6 +283,9 @@ func (f *fakeAPI) answer(operation string, v object) (any, *fakeError) {
 }
 
 func (f *fakeAPI) createNetwork(v object) (any, *fakeError) {
+	if v["ipv6Inbound"] == true && v["ipv6"] != true {
+		return nil, &fakeError{Message: "Bad Request"}
+	}
 	id := f.newID()
 	var subnets []object
 	for _, s := range v["subnets"].([]any) {
@@ -272,7 +294,13 @@ func (f *fakeAPI) createNetwork(v object) (any, *fakeError) {
 	}
 	// the API promises no order
 	slices.Reverse(subnets)
-	f.networks[id] = object{"id": id, "name": v["name"], "availabilityZone": v["availabilityZone"], "subnets": subnets}
+	f.networks[id] = object{
+		"id": id, "name": v["name"], "availabilityZone": v["availabilityZone"], "subnets": subnets,
+		"ipv6Inbound": v["ipv6Inbound"] == true, "strictSources": v["strictSources"] == true,
+	}
+	if v["ipv6"] == true {
+		f.addIPv6(f.networks[id])
+	}
 	return ok(f.networks[id])
 }
 
