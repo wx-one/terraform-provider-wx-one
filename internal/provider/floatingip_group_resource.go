@@ -6,9 +6,7 @@ package provider
 import (
 	"context"
 	"fmt"
-	"strings"
 
-	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/booldefault"
@@ -220,7 +218,7 @@ func (r *floatingIPGroupResource) Read(ctx context.Context, req resource.ReadReq
 	if *(*floatingIPAttachment.GetFloatingIPAttachment.Msg).GetTypename() != "FloatingIPInstanceAttachment" {
 		resp.Diagnostics.AddError(
 			"Error IP manipulated outside of terraform",
-			"Type is not FloatingIPInstanceAttachment, but "+*(*floatingIPAttachment.GetFloatingIPAttachment.Msg).GetTypename()+": "+err.Error(),
+			"Type is not FloatingIPInstanceAttachment, but "+*(*floatingIPAttachment.GetFloatingIPAttachment.Msg).GetTypename(),
 		)
 		return
 	}
@@ -230,7 +228,7 @@ func (r *floatingIPGroupResource) Read(ctx context.Context, req resource.ReadReq
 	if attachments.NatToVmsPrivateIp != nil {
 		state.Nat = types.BoolValue(*attachments.NatToVmsPrivateIp)
 	} else {
-		state.Nat = types.BoolNull()
+		state.Nat = types.BoolValue(false)
 	}
 
 	if len(attachments.Vms) > 0 {
@@ -285,17 +283,5 @@ func (r *floatingIPGroupResource) Delete(ctx context.Context, req resource.Delet
 }
 
 func (r *floatingIPGroupResource) ImportState(ctx context.Context, req resource.ImportStateRequest, resp *resource.ImportStateResponse) {
-	idParts := strings.Split(req.ID, ":")
-
-	if len(idParts) != 2 {
-		resp.Diagnostics.AddError(
-			"Invalid import ID",
-			fmt.Sprintf("Expected format 'id:projectId', got '%s'", req.ID),
-		)
-		return
-	}
-
-	// Set each ID to the respective attributes in state
-	resp.Diagnostics.Append(resp.State.SetAttribute(ctx, path.Root("id"), idParts[0])...)
-	resp.Diagnostics.Append(resp.State.SetAttribute(ctx, path.Root("project_id"), idParts[1])...)
+	importByID(ctx, "floatingip_id", req, resp)
 }

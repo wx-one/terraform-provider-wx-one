@@ -6,10 +6,10 @@ package provider
 import (
 	"context"
 	"fmt"
+	"slices"
 	"strings"
 
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
-	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
@@ -130,6 +130,51 @@ type subnetModel struct {
 	CIDR      types.String `tfsdk:"cidr"`
 }
 
+func newSubnetModel(id, name string, ipVersion *string, cidr string) subnetModel {
+	version := "IPv4"
+	if strings.Contains(cidr, ":") {
+		version = "IPv6"
+	} else if ipVersion != nil {
+		version = *ipVersion
+	}
+
+	return subnetModel{
+		ID:        types.StringValue(id),
+		Name:      types.StringValue(name),
+		IPVersion: types.StringValue(version),
+		CIDR:      types.StringValue(cidr),
+	}
+}
+
+// orderSubnets returns the subnets of the API in the order of the known ones:
+// the API returns them in no particular order, and a subnet at another place
+// of the list would replace the network. Subnets that are not known follow at
+// the end. The IPv6 subnet is left out, the platform assigns it and it is
+// never part of the configuration.
+func orderSubnets(known, subnets []subnetModel) []subnetModel {
+	rest := slices.DeleteFunc(slices.Clone(subnets), func(s subnetModel) bool {
+		return s.IPVersion.ValueString() == "IPv6"
+	})
+	ordered := make([]subnetModel, 0, len(rest))
+
+	for _, k := range known {
+		for _, same := range []func(subnetModel) bool{
+			func(s subnetModel) bool { return s.ID.Equal(k.ID) },
+			func(s subnetModel) bool { return s.Name.Equal(k.Name) && s.CIDR.Equal(k.CIDR) },
+			func(s subnetModel) bool { return s.CIDR.Equal(k.CIDR) },
+			func(s subnetModel) bool { return s.Name.Equal(k.Name) },
+		} {
+			if i := slices.IndexFunc(rest, same); i >= 0 {
+				ordered = append(ordered, rest[i])
+				rest = slices.Delete(rest, i, i+1)
+				break
+			}
+		}
+	}
+
+	return append(ordered, rest...)
+}
+
 // Configure adds the provider configured client to the resource.
 func (r *networkResource) Configure(_ context.Context, req resource.ConfigureRequest, resp *resource.ConfigureResponse) {
 	// Add a nil check when handling ProviderData because Terraform
@@ -181,11 +226,29 @@ func (r *networkResource) Create(ctx context.Context, req resource.CreateRequest
 		return
 	}
 
+	if network.CreateNetwork == nil || network.CreateNetwork.Msg == nil {
+		err := noContentError(0, nil)
+		if network.CreateNetwork != nil {
+			err = noContentError(network.CreateNetwork.Code, network.CreateNetwork.Err)
+		}
+		resp.Diagnostics.AddError(
+			"Error creating network",
+			"Could not create network: "+err.Error(),
+		)
+		return
+	}
+
 	// Map response body to schema and populate Computed attribute values
 	plan.ID = types.StringValue(network.CreateNetwork.Msg.Id)
 
-	for i, item := range network.CreateNetwork.Msg.Subnets {
-		plan.Subnets[i].ID = types.StringValue(item.Id)
+	created := make([]subnetModel, 0, len(network.CreateNetwork.Msg.Subnets))
+	for _, item := range network.CreateNetwork.Msg.Subnets {
+		created = append(created, newSubnetModel(item.Id, item.Name, item.IpVersion, item.Cidr))
+	}
+	for i, item := range orderSubnets(plan.Subnets, created) {
+		if i < len(plan.Subnets) {
+			plan.Subnets[i].ID = item.ID
+		}
 	}
 
 	// Set state to fully populated data
@@ -221,19 +284,25 @@ func (r *networkResource) Read(ctx context.Context, req resource.ReadRequest, re
 		}
 	}
 
-	state.Name = types.StringValue(network.GetNetwork.Msg.Name)
-	subnets := make([]subnetModel, len(network.GetNetwork.Msg.Subnets))
-
-	for i, subnet := range network.GetNetwork.Msg.Subnets {
-		subnets[i] = subnetModel{
-			ID:        types.StringValue(subnet.Id),
-			Name:      types.StringValue(subnet.Name),
-			IPVersion: types.StringValue(*subnet.IpVersion),
-			CIDR:      types.StringValue(subnet.Cidr),
-		}
+	if network.GetNetwork == nil || network.GetNetwork.Msg == nil {
+		resp.Diagnostics.AddError(
+			"Error Reading WX-ONE",
+			"Could not read WX-ONE network ID "+state.ID.ValueString()+": the API returned no network",
+		)
+		return
 	}
-	state.Subnets = subnets
-	state.AvailabilityZone = types.StringValue((string(*network.GetNetwork.Msg.AvailabilityZone)))
+
+	msg := network.GetNetwork.Msg
+	state.Name = types.StringValue(msg.Name)
+	if msg.AvailabilityZone != nil {
+		state.AvailabilityZone = types.StringValue(string(*msg.AvailabilityZone))
+	}
+
+	subnets := make([]subnetModel, 0, len(msg.Subnets))
+	for _, item := range msg.Subnets {
+		subnets = append(subnets, newSubnetModel(item.Id, item.Name, item.IpVersion, item.Cidr))
+	}
+	state.Subnets = orderSubnets(state.Subnets, subnets)
 
 	// Set refreshed state
 	diags = resp.State.Set(ctx, state)
@@ -291,17 +360,5 @@ func (r *networkResource) Delete(ctx context.Context, req resource.DeleteRequest
 }
 
 func (r *networkResource) ImportState(ctx context.Context, req resource.ImportStateRequest, resp *resource.ImportStateResponse) {
-	idParts := strings.Split(req.ID, ":")
-
-	if len(idParts) != 2 {
-		resp.Diagnostics.AddError(
-			"Invalid import ID",
-			fmt.Sprintf("Expected format 'id:projectId', got '%s'", req.ID),
-		)
-		return
-	}
-
-	// Set each ID to the respective attributes in state
-	resp.Diagnostics.Append(resp.State.SetAttribute(ctx, path.Root("id"), idParts[0])...)
-	resp.Diagnostics.Append(resp.State.SetAttribute(ctx, path.Root("project_id"), idParts[1])...)
+	importByID(ctx, "id", req, resp)
 }

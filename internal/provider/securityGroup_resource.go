@@ -6,10 +6,9 @@ package provider
 import (
 	"context"
 	"fmt"
-	"strings"
+	"slices"
 
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
-	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
@@ -43,7 +42,7 @@ func (r *securityGroupResource) Metadata(_ context.Context, req resource.Metadat
 // Schema defines the schema for the resource.
 func (r *securityGroupResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description: "Manages a securityGroup.",
+		Description: "Manages a securityGroup. The API can not return security groups, so changes made outside of Terraform are not detected.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
 				Description: "ID of the securityGroup in UUID format.",
@@ -71,12 +70,11 @@ func (r *securityGroupResource) Schema(_ context.Context, _ resource.SchemaReque
 				Required: true,
 				NestedObject: schema.NestedAttributeObject{
 					Attributes: map[string]schema.Attribute{
+						// every update gives all rules new IDs, so the known ones
+						// must not be planned
 						"id": schema.StringAttribute{
-							Description: "ID of the subnet.",
+							Description: "ID of the rule.",
 							Computed:    true,
-							PlanModifiers: []planmodifier.String{
-								stringplanmodifier.UseStateForUnknown(),
-							},
 						},
 						"name": schema.StringAttribute{
 							Description: "Name of the rule.",
@@ -156,6 +154,81 @@ type securityGroupRuleModel struct {
 	Action      types.String `tfsdk:"action"`
 }
 
+func securityGroupRuleInput(rules []securityGroupRuleModel) []*W1SecurityGroupRuleInput {
+	input := make([]*W1SecurityGroupRuleInput, len(rules))
+	for i, item := range rules {
+		action := SecurityGroupRuleAction(item.Action.ValueString())
+
+		input[i] = &W1SecurityGroupRuleInput{
+			Name:        item.Name.ValueString(),
+			Description: item.Description.ValueString(),
+			Ports:       item.Ports.ValueString(),
+			Cidr:        item.Cidr.ValueString(),
+			Direction:   SecurityGroupRuleDirection(item.Direction.ValueString()),
+			Priority:    int(item.Priority.ValueInt32()),
+			EtherType:   EtherType(item.EtherType.ValueString()),
+			Protocol:    Protocol(item.Protocol.ValueString()),
+			Action:      &action,
+		}
+
+		if !item.ProtocolInt.IsNull() {
+			protocolInt := int(item.ProtocolInt.ValueInt32())
+			input[i].ProtocolInt = &protocolInt
+		}
+	}
+	return input
+}
+
+// savedRule is a rule in an answer of the API.
+type savedRule interface {
+	GetId() string
+	GetName() *string
+	GetDescription() *string
+	GetDirection() SecurityGroupRuleDirection
+	GetEtherType() EtherType
+	GetPriority() int
+	GetProtocol() Protocol
+	GetCidr() string
+	GetAction() *SecurityGroupRuleAction
+}
+
+// setRuleIDs gives the rules the IDs of the saved ones with the same content:
+// the API promises no order. Ports are not compared, the API returns lists in
+// another notation. Rules without a match get the IDs that are left.
+func setRuleIDs(rules []securityGroupRuleModel, saved []savedRule) {
+	rest := slices.Clone(saved)
+
+	matched := make([]bool, len(rules))
+	for i, rule := range rules {
+		j := slices.IndexFunc(rest, func(s savedRule) bool {
+			return s.GetName() != nil && *s.GetName() == rule.Name.ValueString() &&
+				s.GetDescription() != nil && *s.GetDescription() == rule.Description.ValueString() &&
+				string(s.GetDirection()) == rule.Direction.ValueString() &&
+				string(s.GetEtherType()) == rule.EtherType.ValueString() &&
+				s.GetPriority() == int(rule.Priority.ValueInt32()) &&
+				string(s.GetProtocol()) == rule.Protocol.ValueString() &&
+				s.GetCidr() == rule.Cidr.ValueString() &&
+				s.GetAction() != nil && string(*s.GetAction()) == rule.Action.ValueString()
+		})
+		if j >= 0 {
+			rules[i].ID = types.StringValue(rest[j].GetId())
+			rest = slices.Delete(rest, j, j+1)
+			matched[i] = true
+		}
+	}
+
+	for i := range rules {
+		if matched[i] {
+			continue
+		}
+		rules[i].ID = types.StringNull()
+		if len(rest) > 0 {
+			rules[i].ID = types.StringValue(rest[0].GetId())
+			rest = rest[1:]
+		}
+	}
+}
+
 // Configure adds the provider configured client to the resource.
 func (r *securityGroupResource) Configure(_ context.Context, req resource.ConfigureRequest, resp *resource.ConfigureResponse) {
 	// Add a nil check when handling ProviderData because Terraform
@@ -187,24 +260,7 @@ func (r *securityGroupResource) Create(ctx context.Context, req resource.CreateR
 		return
 	}
 
-	ruleInput := make([]*W1SecurityGroupRuleInput, len(plan.Rules))
-	for i, item := range plan.Rules {
-		protocolInt := int(item.ProtocolInt.ValueInt32())
-		action := SecurityGroupRuleAction(item.Action.ValueString())
-
-		ruleInput[i] = &W1SecurityGroupRuleInput{
-			Name:        item.Name.ValueString(),
-			Description: item.Description.ValueString(),
-			Ports:       item.Ports.ValueString(),
-			Cidr:        item.Cidr.ValueString(),
-			Direction:   SecurityGroupRuleDirection(item.Direction.ValueString()),
-			Priority:    int(item.Priority.ValueInt32()),
-			EtherType:   EtherType(item.EtherType.ValueString()),
-			Protocol:    Protocol(item.Protocol.ValueString()),
-			ProtocolInt: &protocolInt,
-			Action:      &action,
-		}
-	}
+	ruleInput := securityGroupRuleInput(plan.Rules)
 
 	// Create new securityGroup
 	securityGroup, err := createSecurityGroup(ctx, r.wxOneClients.graphqlClient, plan.Name.ValueString(), plan.ProjectID.ValueString(), plan.Description.ValueStringPointer(), ruleInput)
@@ -216,12 +272,26 @@ func (r *securityGroupResource) Create(ctx context.Context, req resource.CreateR
 		return
 	}
 
+	if securityGroup.CreateSecurityGroup == nil || securityGroup.CreateSecurityGroup.Msg == nil {
+		err := noContentError(0, nil)
+		if securityGroup.CreateSecurityGroup != nil {
+			err = noContentError(securityGroup.CreateSecurityGroup.Code, securityGroup.CreateSecurityGroup.Err)
+		}
+		resp.Diagnostics.AddError(
+			"Error creating securityGroup",
+			"Could not create securityGroup: "+err.Error(),
+		)
+		return
+	}
+
 	// Map response body to schema and populate Computed attribute values
 	plan.ID = types.StringValue(securityGroup.CreateSecurityGroup.Msg.Id)
 
-	for i, item := range securityGroup.CreateSecurityGroup.Msg.Rules {
-		plan.Rules[i].ID = types.StringValue(item.Id)
+	saved := make([]savedRule, 0, len(plan.Rules))
+	for _, item := range securityGroup.CreateSecurityGroup.Msg.Rules {
+		saved = append(saved, item)
 	}
+	setRuleIDs(plan.Rules, saved)
 
 	// Set state to fully populated data
 	diags = resp.State.Set(ctx, plan)
@@ -241,41 +311,10 @@ func (r *securityGroupResource) Read(ctx context.Context, req resource.ReadReque
 		return
 	}
 
-	// Get refreshed securityGroup value from WX-ONE
-	// securityGroup, err := getsecurityGroup(ctx, r.wxOneClients.graphqlClient, state.ID.ValueString(), state.ProjectID.ValueString())
-	// if err != nil {
-	// 	if isNotFoundError(err) {
-	// 		resp.State.RemoveResource(ctx)
-	// 		return
-	// 	} else {
-	// 		resp.Diagnostics.AddError(
-	// 			"Error Reading WX-ONE",
-	// 			"Could not read WX-ONE securityGroup ID "+state.ID.ValueString()+": "+err.Error(),
-	// 		)
-	// 		return
-	// 	}
-	// }
-
-	// state.Name = types.StringValue(securityGroup.GetsecurityGroup.Msg.Name)
-	// subnets := make([]subnetModel, len(securityGroup.GetsecurityGroup.Msg.Subnets))
-
-	// for i, subnet := range securityGroup.GetsecurityGroup.Msg.Subnets {
-	// 	subnets[i] = subnetModel{
-	// 		ID:        types.StringValue(subnet.Id),
-	// 		Name:      types.StringValue(subnet.Name),
-	// 		IPVersion: types.StringValue(subnet.IpVersion),
-	// 		CIDR:      types.StringValue(subnet.Cidr),
-	// 	}
-	// }
-	// state.Subnets = subnets
-	// state.AvailabilityZone = types.StringValue((string(securityGroup.GetsecurityGroup.Msg.AvailabilityZone)))
-
-	// // Set refreshed state
-	// diags = resp.State.Set(ctx, state)
-	// resp.Diagnostics.Append(diags...)
-	// if resp.Diagnostics.HasError() {
-	// 	return
-	// }
+	// The API has no query for security groups, neither for one nor for the
+	// ones of a project. The state stays what was applied last.
+	diags = resp.State.Set(ctx, state)
+	resp.Diagnostics.Append(diags...)
 }
 
 // Update updates the resource and sets the updated Terraform state on success.
@@ -287,27 +326,18 @@ func (r *securityGroupResource) Update(ctx context.Context, req resource.UpdateR
 		return
 	}
 
-	ruleInput := make([]*W1SecurityGroupRuleInput, len(plan.Rules))
-	for i, item := range plan.Rules {
-		protocolInt := int(item.ProtocolInt.ValueInt32())
-		action := SecurityGroupRuleAction(item.Action.ValueString())
-
-		ruleInput[i] = &W1SecurityGroupRuleInput{
-			Name:        item.Name.ValueString(),
-			Description: item.Description.ValueString(),
-			Ports:       item.Ports.ValueString(),
-			Cidr:        item.Cidr.ValueString(),
-			Direction:   SecurityGroupRuleDirection(item.Direction.ValueString()),
-			Priority:    int(item.Priority.ValueInt32()),
-			EtherType:   EtherType(item.EtherType.ValueString()),
-			Protocol:    Protocol(item.Protocol.ValueString()),
-			ProtocolInt: &protocolInt,
-			Action:      &action,
-		}
-	}
+	ruleInput := securityGroupRuleInput(plan.Rules)
 
 	// Update existing securityGroup
-	_, err := setSecurityGroup(ctx, r.wxOneClients.graphqlClient, plan.ID.ValueString(), plan.Name.ValueString(), plan.ProjectID.ValueString(), plan.Description.ValueStringPointer(), ruleInput)
+	securityGroup, err := setSecurityGroup(ctx, r.wxOneClients.graphqlClient, plan.ID.ValueString(), plan.Name.ValueString(), plan.ProjectID.ValueString(), plan.Description.ValueStringPointer(), ruleInput)
+	if isNotFoundError(err) {
+		resp.Diagnostics.AddError(
+			"Error Updating WX-ONE securityGroup",
+			"The securityGroup ID "+plan.ID.ValueString()+" does not exist any more. "+
+				"To create it again, run terraform apply with -replace and the address of this resource.",
+		)
+		return
+	}
 	if err != nil {
 		resp.Diagnostics.AddError(
 			"Error Updating WX-ONE securityGroup",
@@ -315,6 +345,24 @@ func (r *securityGroupResource) Update(ctx context.Context, req resource.UpdateR
 		)
 		return
 	}
+	if securityGroup.SetSecurityGroup == nil || securityGroup.SetSecurityGroup.Msg == nil {
+		err := noContentError(0, nil)
+		if securityGroup.SetSecurityGroup != nil {
+			err = noContentError(securityGroup.SetSecurityGroup.Code, securityGroup.SetSecurityGroup.Err)
+		}
+		resp.Diagnostics.AddError(
+			"Error Updating WX-ONE securityGroup",
+			"Could not update securityGroup: "+err.Error(),
+		)
+		return
+	}
+
+	// an update writes all rules anew, with new IDs
+	saved := make([]savedRule, 0, len(plan.Rules))
+	for _, item := range securityGroup.SetSecurityGroup.Msg.Rules {
+		saved = append(saved, item)
+	}
+	setRuleIDs(plan.Rules, saved)
 
 	diags = resp.State.Set(ctx, plan)
 	resp.Diagnostics.Append(diags...)
@@ -333,29 +381,26 @@ func (r *securityGroupResource) Delete(ctx context.Context, req resource.DeleteR
 		return
 	}
 
-	// Delete existing securityGroup
-	// _, err := deletesecurityGroup(ctx, r.wxOneClients.graphqlClient, state.ID.ValueString(), state.ProjectID.ValueString())
-	// if err != nil {
-	// 	resp.Diagnostics.AddError(
-	// 		"Error Deleting WX-ONE securityGroup",
-	// 		"Could not delete securityGroup, unexpected error: "+err.Error(),
-	// 	)
-	// 	return
-	// }
-}
-
-func (r *securityGroupResource) ImportState(ctx context.Context, req resource.ImportStateRequest, resp *resource.ImportStateResponse) {
-	idParts := strings.Split(req.ID, ":")
-
-	if len(idParts) != 2 {
+	// Delete existing securityGroup, one that is gone already is fine
+	_, err := deleteSecurityGroup(ctx, r.wxOneClients.graphqlClient, state.ID.ValueString(), state.ProjectID.ValueString())
+	if err != nil && !isNotFoundError(err) {
 		resp.Diagnostics.AddError(
-			"Invalid import ID",
-			fmt.Sprintf("Expected format 'id:projectId', got '%s'", req.ID),
+			"Error Deleting WX-ONE securityGroup",
+			"Could not delete securityGroup, unexpected error: "+err.Error(),
 		)
 		return
 	}
+}
 
-	// Set each ID to the respective attributes in state
-	resp.Diagnostics.Append(resp.State.SetAttribute(ctx, path.Root("id"), idParts[0])...)
-	resp.Diagnostics.Append(resp.State.SetAttribute(ctx, path.Root("project_id"), idParts[1])...)
+func (r *securityGroupResource) ImportState(ctx context.Context, req resource.ImportStateRequest, resp *resource.ImportStateResponse) {
+	importByID(ctx, "id", req, resp)
+	if resp.Diagnostics.HasError() {
+		return
+	}
+
+	resp.Diagnostics.AddWarning(
+		"Security group is imported without its content",
+		"The WX-ONE API can not return security groups. Whether the group exists, its name and its rules are not checked; "+
+			"the next apply replaces them with the ones of the configuration.",
+	)
 }
