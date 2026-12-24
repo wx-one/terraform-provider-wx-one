@@ -39,6 +39,11 @@ type fakeAPI struct {
 	zones     map[string]object
 	records   map[string][]object
 	balancers map[string]object
+	volumes   map[string]object
+	// volumesAt are the IDs of the instances by those of their volumes
+	volumesAt map[string]string
+	nics      map[string][]object
+	sources   map[string][]object
 	// fail returns the error to answer an operation with, nil for none
 	fail func(operation string) *fakeError
 }
@@ -69,6 +74,10 @@ func newFakeAPI(t *testing.T) *fakeAPI {
 		zones:     map[string]object{},
 		records:   map[string][]object{},
 		balancers: map[string]object{},
+		volumes:   map[string]object{},
+		volumesAt: map[string]string{},
+		nics:      map[string][]object{},
+		sources:   map[string][]object{},
 	}
 
 	mux := http.NewServeMux()
@@ -289,6 +298,9 @@ func (f *fakeAPI) answer(operation string, v object) (any, *fakeError) {
 		return answer, failed
 	}
 	if answer, failed, found := f.answerLoadBalancer(operation, v); found {
+		return answer, failed
+	}
+	if answer, failed, found := f.answerInstanceParts(operation, v); found {
 		return answer, failed
 	}
 	return nil, &fakeError{Code: "BAD_REQUEST", Message: "unknown operation " + operation}

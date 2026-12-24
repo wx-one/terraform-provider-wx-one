@@ -360,6 +360,20 @@ var AllW1UserDataMode = []W1UserDataMode{
 	W1UserDataModeOverride,
 }
 
+type W1VolumeType string
+
+const (
+	W1VolumeTypeSsd       W1VolumeType = "ssd"
+	W1VolumeTypeNvmeSsd   W1VolumeType = "nvme_ssd"
+	W1VolumeTypeSuperDisk W1VolumeType = "super_disk"
+)
+
+var AllW1VolumeType = []W1VolumeType{
+	W1VolumeTypeSsd,
+	W1VolumeTypeNvmeSsd,
+	W1VolumeTypeSuperDisk,
+}
+
 // __addIPv6ToNetworkInput is used internally by genqlient
 type __addIPv6ToNetworkInput struct {
 	NetworkId string `json:"networkId"`
@@ -388,6 +402,14 @@ func (v *__addVmsToLoadBalancerBackendInput) GetBackendId() string { return v.Ba
 // GetVms returns __addVmsToLoadBalancerBackendInput.Vms, and is useful for accessing the field via an interface.
 func (v *__addVmsToLoadBalancerBackendInput) GetVms() []string { return v.Vms }
 
+// __allocateFloatingIPv6Input is used internally by genqlient
+type __allocateFloatingIPv6Input struct {
+	ProjectId string `json:"projectId"`
+}
+
+// GetProjectId returns __allocateFloatingIPv6Input.ProjectId, and is useful for accessing the field via an interface.
+func (v *__allocateFloatingIPv6Input) GetProjectId() string { return v.ProjectId }
+
 // __assignSecurityGroupInput is used internally by genqlient
 type __assignSecurityGroupInput struct {
 	SecurityGroupId string  `json:"securityGroupId"`
@@ -407,6 +429,58 @@ func (v *__assignSecurityGroupInput) GetVmId() *string { return v.VmId }
 
 // GetSubnetId returns __assignSecurityGroupInput.SubnetId, and is useful for accessing the field via an interface.
 func (v *__assignSecurityGroupInput) GetSubnetId() *string { return v.SubnetId }
+
+// __attachFloatingIPv6Input is used internally by genqlient
+type __attachFloatingIPv6Input struct {
+	Id         string `json:"id"`
+	ProjectId  string `json:"projectId"`
+	InstanceId string `json:"instanceId"`
+}
+
+// GetId returns __attachFloatingIPv6Input.Id, and is useful for accessing the field via an interface.
+func (v *__attachFloatingIPv6Input) GetId() string { return v.Id }
+
+// GetProjectId returns __attachFloatingIPv6Input.ProjectId, and is useful for accessing the field via an interface.
+func (v *__attachFloatingIPv6Input) GetProjectId() string { return v.ProjectId }
+
+// GetInstanceId returns __attachFloatingIPv6Input.InstanceId, and is useful for accessing the field via an interface.
+func (v *__attachFloatingIPv6Input) GetInstanceId() string { return v.InstanceId }
+
+// __attachInstanceNetworkInput is used internally by genqlient
+type __attachInstanceNetworkInput struct {
+	ProjectId  string `json:"projectId"`
+	InstanceId string `json:"instanceId"`
+	NetworkId  string `json:"networkId"`
+}
+
+// GetProjectId returns __attachInstanceNetworkInput.ProjectId, and is useful for accessing the field via an interface.
+func (v *__attachInstanceNetworkInput) GetProjectId() string { return v.ProjectId }
+
+// GetInstanceId returns __attachInstanceNetworkInput.InstanceId, and is useful for accessing the field via an interface.
+func (v *__attachInstanceNetworkInput) GetInstanceId() string { return v.InstanceId }
+
+// GetNetworkId returns __attachInstanceNetworkInput.NetworkId, and is useful for accessing the field via an interface.
+func (v *__attachInstanceNetworkInput) GetNetworkId() string { return v.NetworkId }
+
+// __attachVolumeToInstanceInput is used internally by genqlient
+type __attachVolumeToInstanceInput struct {
+	Id         string `json:"id"`
+	ProjectId  string `json:"projectId"`
+	InstanceId string `json:"instanceId"`
+	Device     string `json:"device"`
+}
+
+// GetId returns __attachVolumeToInstanceInput.Id, and is useful for accessing the field via an interface.
+func (v *__attachVolumeToInstanceInput) GetId() string { return v.Id }
+
+// GetProjectId returns __attachVolumeToInstanceInput.ProjectId, and is useful for accessing the field via an interface.
+func (v *__attachVolumeToInstanceInput) GetProjectId() string { return v.ProjectId }
+
+// GetInstanceId returns __attachVolumeToInstanceInput.InstanceId, and is useful for accessing the field via an interface.
+func (v *__attachVolumeToInstanceInput) GetInstanceId() string { return v.InstanceId }
+
+// GetDevice returns __attachVolumeToInstanceInput.Device, and is useful for accessing the field via an interface.
+func (v *__attachVolumeToInstanceInput) GetDevice() string { return v.Device }
 
 // __createDomainZoneInput is used internally by genqlient
 type __createDomainZoneInput struct {
@@ -654,6 +728,26 @@ func (v *__createSecurityGroupInput) GetDescription() *string { return v.Descrip
 // GetRules returns __createSecurityGroupInput.Rules, and is useful for accessing the field via an interface.
 func (v *__createSecurityGroupInput) GetRules() []*W1SecurityGroupRuleInput { return v.Rules }
 
+// __createVolumeInput is used internally by genqlient
+type __createVolumeInput struct {
+	ProjectId  string       `json:"projectId"`
+	Name       string       `json:"name"`
+	Size       int          `json:"size"`
+	VolumeType W1VolumeType `json:"volumeType"`
+}
+
+// GetProjectId returns __createVolumeInput.ProjectId, and is useful for accessing the field via an interface.
+func (v *__createVolumeInput) GetProjectId() string { return v.ProjectId }
+
+// GetName returns __createVolumeInput.Name, and is useful for accessing the field via an interface.
+func (v *__createVolumeInput) GetName() string { return v.Name }
+
+// GetSize returns __createVolumeInput.Size, and is useful for accessing the field via an interface.
+func (v *__createVolumeInput) GetSize() int { return v.Size }
+
+// GetVolumeType returns __createVolumeInput.VolumeType, and is useful for accessing the field via an interface.
+func (v *__createVolumeInput) GetVolumeType() W1VolumeType { return v.VolumeType }
+
 // __deleteDomainZoneInput is used internally by genqlient
 type __deleteDomainZoneInput struct {
 	Id        string `json:"id"`
@@ -796,6 +890,42 @@ func (v *__deleteSecurityGroupInput) GetId() string { return v.Id }
 // GetProjectId returns __deleteSecurityGroupInput.ProjectId, and is useful for accessing the field via an interface.
 func (v *__deleteSecurityGroupInput) GetProjectId() string { return v.ProjectId }
 
+// __deleteVolumeInput is used internally by genqlient
+type __deleteVolumeInput struct {
+	Id        string `json:"id"`
+	ProjectId string `json:"projectId"`
+}
+
+// GetId returns __deleteVolumeInput.Id, and is useful for accessing the field via an interface.
+func (v *__deleteVolumeInput) GetId() string { return v.Id }
+
+// GetProjectId returns __deleteVolumeInput.ProjectId, and is useful for accessing the field via an interface.
+func (v *__deleteVolumeInput) GetProjectId() string { return v.ProjectId }
+
+// __detachFloatingIPv6Input is used internally by genqlient
+type __detachFloatingIPv6Input struct {
+	Id        string `json:"id"`
+	ProjectId string `json:"projectId"`
+}
+
+// GetId returns __detachFloatingIPv6Input.Id, and is useful for accessing the field via an interface.
+func (v *__detachFloatingIPv6Input) GetId() string { return v.Id }
+
+// GetProjectId returns __detachFloatingIPv6Input.ProjectId, and is useful for accessing the field via an interface.
+func (v *__detachFloatingIPv6Input) GetProjectId() string { return v.ProjectId }
+
+// __detachInstanceNetworkInput is used internally by genqlient
+type __detachInstanceNetworkInput struct {
+	Id        string `json:"id"`
+	ProjectId string `json:"projectId"`
+}
+
+// GetId returns __detachInstanceNetworkInput.Id, and is useful for accessing the field via an interface.
+func (v *__detachInstanceNetworkInput) GetId() string { return v.Id }
+
+// GetProjectId returns __detachInstanceNetworkInput.ProjectId, and is useful for accessing the field via an interface.
+func (v *__detachInstanceNetworkInput) GetProjectId() string { return v.ProjectId }
+
 // __detachSecurityGroupInput is used internally by genqlient
 type __detachSecurityGroupInput struct {
 	Id        string `json:"id"`
@@ -807,6 +937,22 @@ func (v *__detachSecurityGroupInput) GetId() string { return v.Id }
 
 // GetProjectId returns __detachSecurityGroupInput.ProjectId, and is useful for accessing the field via an interface.
 func (v *__detachSecurityGroupInput) GetProjectId() string { return v.ProjectId }
+
+// __detachVolumeFromInstanceInput is used internally by genqlient
+type __detachVolumeFromInstanceInput struct {
+	Id         string `json:"id"`
+	ProjectId  string `json:"projectId"`
+	InstanceId string `json:"instanceId"`
+}
+
+// GetId returns __detachVolumeFromInstanceInput.Id, and is useful for accessing the field via an interface.
+func (v *__detachVolumeFromInstanceInput) GetId() string { return v.Id }
+
+// GetProjectId returns __detachVolumeFromInstanceInput.ProjectId, and is useful for accessing the field via an interface.
+func (v *__detachVolumeFromInstanceInput) GetProjectId() string { return v.ProjectId }
+
+// GetInstanceId returns __detachVolumeFromInstanceInput.InstanceId, and is useful for accessing the field via an interface.
+func (v *__detachVolumeFromInstanceInput) GetInstanceId() string { return v.InstanceId }
 
 // __disableDnssecForDomainZoneInput is used internally by genqlient
 type __disableDnssecForDomainZoneInput struct {
@@ -831,6 +977,22 @@ func (v *__enableDnssecForDomainZoneInput) GetProjectId() string { return v.Proj
 
 // GetZoneId returns __enableDnssecForDomainZoneInput.ZoneId, and is useful for accessing the field via an interface.
 func (v *__enableDnssecForDomainZoneInput) GetZoneId() string { return v.ZoneId }
+
+// __extendVolumeInput is used internally by genqlient
+type __extendVolumeInput struct {
+	Id        string `json:"id"`
+	ProjectId string `json:"projectId"`
+	Size      int    `json:"size"`
+}
+
+// GetId returns __extendVolumeInput.Id, and is useful for accessing the field via an interface.
+func (v *__extendVolumeInput) GetId() string { return v.Id }
+
+// GetProjectId returns __extendVolumeInput.ProjectId, and is useful for accessing the field via an interface.
+func (v *__extendVolumeInput) GetProjectId() string { return v.ProjectId }
+
+// GetSize returns __extendVolumeInput.Size, and is useful for accessing the field via an interface.
+func (v *__extendVolumeInput) GetSize() int { return v.Size }
 
 // __getDomainZoneInput is used internally by genqlient
 type __getDomainZoneInput struct {
@@ -896,6 +1058,18 @@ type __getImageListInput struct {
 // GetProjectId returns __getImageListInput.ProjectId, and is useful for accessing the field via an interface.
 func (v *__getImageListInput) GetProjectId() string { return v.ProjectId }
 
+// __getInstanceAllowedSourcesInput is used internally by genqlient
+type __getInstanceAllowedSourcesInput struct {
+	ProjectId  string `json:"projectId"`
+	InstanceId string `json:"instanceId"`
+}
+
+// GetProjectId returns __getInstanceAllowedSourcesInput.ProjectId, and is useful for accessing the field via an interface.
+func (v *__getInstanceAllowedSourcesInput) GetProjectId() string { return v.ProjectId }
+
+// GetInstanceId returns __getInstanceAllowedSourcesInput.InstanceId, and is useful for accessing the field via an interface.
+func (v *__getInstanceAllowedSourcesInput) GetInstanceId() string { return v.InstanceId }
+
 // __getInstanceInput is used internally by genqlient
 type __getInstanceInput struct {
 	Id        string `json:"id"`
@@ -907,6 +1081,18 @@ func (v *__getInstanceInput) GetId() string { return v.Id }
 
 // GetProjectId returns __getInstanceInput.ProjectId, and is useful for accessing the field via an interface.
 func (v *__getInstanceInput) GetProjectId() string { return v.ProjectId }
+
+// __getInstanceNetworksInput is used internally by genqlient
+type __getInstanceNetworksInput struct {
+	ProjectId  string `json:"projectId"`
+	InstanceId string `json:"instanceId"`
+}
+
+// GetProjectId returns __getInstanceNetworksInput.ProjectId, and is useful for accessing the field via an interface.
+func (v *__getInstanceNetworksInput) GetProjectId() string { return v.ProjectId }
+
+// GetInstanceId returns __getInstanceNetworksInput.InstanceId, and is useful for accessing the field via an interface.
+func (v *__getInstanceNetworksInput) GetInstanceId() string { return v.InstanceId }
 
 // __getKeyInput is used internally by genqlient
 type __getKeyInput struct {
@@ -952,6 +1138,42 @@ func (v *__getNetworkInput) GetId() string { return v.Id }
 // GetProjectId returns __getNetworkInput.ProjectId, and is useful for accessing the field via an interface.
 func (v *__getNetworkInput) GetProjectId() string { return v.ProjectId }
 
+// __getVolumeAttachmentInput is used internally by genqlient
+type __getVolumeAttachmentInput struct {
+	Id        string `json:"id"`
+	ProjectId string `json:"projectId"`
+}
+
+// GetId returns __getVolumeAttachmentInput.Id, and is useful for accessing the field via an interface.
+func (v *__getVolumeAttachmentInput) GetId() string { return v.Id }
+
+// GetProjectId returns __getVolumeAttachmentInput.ProjectId, and is useful for accessing the field via an interface.
+func (v *__getVolumeAttachmentInput) GetProjectId() string { return v.ProjectId }
+
+// __getVolumeInput is used internally by genqlient
+type __getVolumeInput struct {
+	Id        string `json:"id"`
+	ProjectId string `json:"projectId"`
+}
+
+// GetId returns __getVolumeInput.Id, and is useful for accessing the field via an interface.
+func (v *__getVolumeInput) GetId() string { return v.Id }
+
+// GetProjectId returns __getVolumeInput.ProjectId, and is useful for accessing the field via an interface.
+func (v *__getVolumeInput) GetProjectId() string { return v.ProjectId }
+
+// __releaseFloatingIPv6Input is used internally by genqlient
+type __releaseFloatingIPv6Input struct {
+	Id        string `json:"id"`
+	ProjectId string `json:"projectId"`
+}
+
+// GetId returns __releaseFloatingIPv6Input.Id, and is useful for accessing the field via an interface.
+func (v *__releaseFloatingIPv6Input) GetId() string { return v.Id }
+
+// GetProjectId returns __releaseFloatingIPv6Input.ProjectId, and is useful for accessing the field via an interface.
+func (v *__releaseFloatingIPv6Input) GetProjectId() string { return v.ProjectId }
+
 // __removeVmsFromLoadBalancerBackendInput is used internally by genqlient
 type __removeVmsFromLoadBalancerBackendInput struct {
 	ProjectId string   `json:"projectId"`
@@ -967,6 +1189,22 @@ func (v *__removeVmsFromLoadBalancerBackendInput) GetBackendId() string { return
 
 // GetVms returns __removeVmsFromLoadBalancerBackendInput.Vms, and is useful for accessing the field via an interface.
 func (v *__removeVmsFromLoadBalancerBackendInput) GetVms() []string { return v.Vms }
+
+// __setInstanceAllowedSourcesInput is used internally by genqlient
+type __setInstanceAllowedSourcesInput struct {
+	ProjectId      string   `json:"projectId"`
+	InstanceId     string   `json:"instanceId"`
+	AllowedSources []string `json:"allowedSources"`
+}
+
+// GetProjectId returns __setInstanceAllowedSourcesInput.ProjectId, and is useful for accessing the field via an interface.
+func (v *__setInstanceAllowedSourcesInput) GetProjectId() string { return v.ProjectId }
+
+// GetInstanceId returns __setInstanceAllowedSourcesInput.InstanceId, and is useful for accessing the field via an interface.
+func (v *__setInstanceAllowedSourcesInput) GetInstanceId() string { return v.InstanceId }
+
+// GetAllowedSources returns __setInstanceAllowedSourcesInput.AllowedSources, and is useful for accessing the field via an interface.
+func (v *__setInstanceAllowedSourcesInput) GetAllowedSources() []string { return v.AllowedSources }
 
 // __setNetworkIPv6InboundInput is used internally by genqlient
 type __setNetworkIPv6InboundInput struct {
@@ -1218,6 +1456,50 @@ func (v *addVmsToLoadBalancerBackendResponse) GetAddVmsToLoadBalancerBackend() *
 	return v.AddVmsToLoadBalancerBackend
 }
 
+// allocateFloatingIPv6AllocateFloatingIPv6FloatingIPResponse includes the requested fields of the GraphQL type FloatingIPResponse.
+type allocateFloatingIPv6AllocateFloatingIPv6FloatingIPResponse struct {
+	Code int                                                                        `json:"code"`
+	Err  *string                                                                    `json:"err"`
+	Msg  *allocateFloatingIPv6AllocateFloatingIPv6FloatingIPResponseMsgW1FloatingIP `json:"msg"`
+}
+
+// GetCode returns allocateFloatingIPv6AllocateFloatingIPv6FloatingIPResponse.Code, and is useful for accessing the field via an interface.
+func (v *allocateFloatingIPv6AllocateFloatingIPv6FloatingIPResponse) GetCode() int { return v.Code }
+
+// GetErr returns allocateFloatingIPv6AllocateFloatingIPv6FloatingIPResponse.Err, and is useful for accessing the field via an interface.
+func (v *allocateFloatingIPv6AllocateFloatingIPv6FloatingIPResponse) GetErr() *string { return v.Err }
+
+// GetMsg returns allocateFloatingIPv6AllocateFloatingIPv6FloatingIPResponse.Msg, and is useful for accessing the field via an interface.
+func (v *allocateFloatingIPv6AllocateFloatingIPv6FloatingIPResponse) GetMsg() *allocateFloatingIPv6AllocateFloatingIPv6FloatingIPResponseMsgW1FloatingIP {
+	return v.Msg
+}
+
+// allocateFloatingIPv6AllocateFloatingIPv6FloatingIPResponseMsgW1FloatingIP includes the requested fields of the GraphQL type W1FloatingIP.
+type allocateFloatingIPv6AllocateFloatingIPv6FloatingIPResponseMsgW1FloatingIP struct {
+	Id string `json:"id"`
+	Ip string `json:"ip"`
+}
+
+// GetId returns allocateFloatingIPv6AllocateFloatingIPv6FloatingIPResponseMsgW1FloatingIP.Id, and is useful for accessing the field via an interface.
+func (v *allocateFloatingIPv6AllocateFloatingIPv6FloatingIPResponseMsgW1FloatingIP) GetId() string {
+	return v.Id
+}
+
+// GetIp returns allocateFloatingIPv6AllocateFloatingIPv6FloatingIPResponseMsgW1FloatingIP.Ip, and is useful for accessing the field via an interface.
+func (v *allocateFloatingIPv6AllocateFloatingIPv6FloatingIPResponseMsgW1FloatingIP) GetIp() string {
+	return v.Ip
+}
+
+// allocateFloatingIPv6Response is returned by allocateFloatingIPv6 on success.
+type allocateFloatingIPv6Response struct {
+	AllocateFloatingIPv6 *allocateFloatingIPv6AllocateFloatingIPv6FloatingIPResponse `json:"allocateFloatingIPv6"`
+}
+
+// GetAllocateFloatingIPv6 returns allocateFloatingIPv6Response.AllocateFloatingIPv6, and is useful for accessing the field via an interface.
+func (v *allocateFloatingIPv6Response) GetAllocateFloatingIPv6() *allocateFloatingIPv6AllocateFloatingIPv6FloatingIPResponse {
+	return v.AllocateFloatingIPv6
+}
+
 // assignSecurityGroupCreateSecurityGroupAssociationW1SecurityGroupAssociationResponse includes the requested fields of the GraphQL type W1SecurityGroupAssociationResponse.
 type assignSecurityGroupCreateSecurityGroupAssociationW1SecurityGroupAssociationResponse struct {
 	Code int                                                                                                               `json:"code"`
@@ -1258,6 +1540,100 @@ type assignSecurityGroupResponse struct {
 // GetCreateSecurityGroupAssociation returns assignSecurityGroupResponse.CreateSecurityGroupAssociation, and is useful for accessing the field via an interface.
 func (v *assignSecurityGroupResponse) GetCreateSecurityGroupAssociation() *assignSecurityGroupCreateSecurityGroupAssociationW1SecurityGroupAssociationResponse {
 	return v.CreateSecurityGroupAssociation
+}
+
+// attachFloatingIPv6AttachFloatingIPv6FloatingIPv6AttachmentResponse includes the requested fields of the GraphQL type FloatingIPv6AttachmentResponse.
+type attachFloatingIPv6AttachFloatingIPv6FloatingIPv6AttachmentResponse struct {
+	Code int     `json:"code"`
+	Err  *string `json:"err"`
+}
+
+// GetCode returns attachFloatingIPv6AttachFloatingIPv6FloatingIPv6AttachmentResponse.Code, and is useful for accessing the field via an interface.
+func (v *attachFloatingIPv6AttachFloatingIPv6FloatingIPv6AttachmentResponse) GetCode() int {
+	return v.Code
+}
+
+// GetErr returns attachFloatingIPv6AttachFloatingIPv6FloatingIPv6AttachmentResponse.Err, and is useful for accessing the field via an interface.
+func (v *attachFloatingIPv6AttachFloatingIPv6FloatingIPv6AttachmentResponse) GetErr() *string {
+	return v.Err
+}
+
+// attachFloatingIPv6Response is returned by attachFloatingIPv6 on success.
+type attachFloatingIPv6Response struct {
+	AttachFloatingIPv6 *attachFloatingIPv6AttachFloatingIPv6FloatingIPv6AttachmentResponse `json:"attachFloatingIPv6"`
+}
+
+// GetAttachFloatingIPv6 returns attachFloatingIPv6Response.AttachFloatingIPv6, and is useful for accessing the field via an interface.
+func (v *attachFloatingIPv6Response) GetAttachFloatingIPv6() *attachFloatingIPv6AttachFloatingIPv6FloatingIPv6AttachmentResponse {
+	return v.AttachFloatingIPv6
+}
+
+// attachInstanceNetworkAttachInstanceNetworkW1InstanceNetworkAttachResponse includes the requested fields of the GraphQL type W1InstanceNetworkAttachResponse.
+type attachInstanceNetworkAttachInstanceNetworkW1InstanceNetworkAttachResponse struct {
+	Code int                                                                                                        `json:"code"`
+	Err  *string                                                                                                    `json:"err"`
+	Msg  *attachInstanceNetworkAttachInstanceNetworkW1InstanceNetworkAttachResponseMsgW1InstanceNetworkAttachResult `json:"msg"`
+}
+
+// GetCode returns attachInstanceNetworkAttachInstanceNetworkW1InstanceNetworkAttachResponse.Code, and is useful for accessing the field via an interface.
+func (v *attachInstanceNetworkAttachInstanceNetworkW1InstanceNetworkAttachResponse) GetCode() int {
+	return v.Code
+}
+
+// GetErr returns attachInstanceNetworkAttachInstanceNetworkW1InstanceNetworkAttachResponse.Err, and is useful for accessing the field via an interface.
+func (v *attachInstanceNetworkAttachInstanceNetworkW1InstanceNetworkAttachResponse) GetErr() *string {
+	return v.Err
+}
+
+// GetMsg returns attachInstanceNetworkAttachInstanceNetworkW1InstanceNetworkAttachResponse.Msg, and is useful for accessing the field via an interface.
+func (v *attachInstanceNetworkAttachInstanceNetworkW1InstanceNetworkAttachResponse) GetMsg() *attachInstanceNetworkAttachInstanceNetworkW1InstanceNetworkAttachResponseMsgW1InstanceNetworkAttachResult {
+	return v.Msg
+}
+
+// attachInstanceNetworkAttachInstanceNetworkW1InstanceNetworkAttachResponseMsgW1InstanceNetworkAttachResult includes the requested fields of the GraphQL type W1InstanceNetworkAttachResult.
+type attachInstanceNetworkAttachInstanceNetworkW1InstanceNetworkAttachResponseMsgW1InstanceNetworkAttachResult struct {
+	Id *string `json:"id"`
+}
+
+// GetId returns attachInstanceNetworkAttachInstanceNetworkW1InstanceNetworkAttachResponseMsgW1InstanceNetworkAttachResult.Id, and is useful for accessing the field via an interface.
+func (v *attachInstanceNetworkAttachInstanceNetworkW1InstanceNetworkAttachResponseMsgW1InstanceNetworkAttachResult) GetId() *string {
+	return v.Id
+}
+
+// attachInstanceNetworkResponse is returned by attachInstanceNetwork on success.
+type attachInstanceNetworkResponse struct {
+	AttachInstanceNetwork *attachInstanceNetworkAttachInstanceNetworkW1InstanceNetworkAttachResponse `json:"attachInstanceNetwork"`
+}
+
+// GetAttachInstanceNetwork returns attachInstanceNetworkResponse.AttachInstanceNetwork, and is useful for accessing the field via an interface.
+func (v *attachInstanceNetworkResponse) GetAttachInstanceNetwork() *attachInstanceNetworkAttachInstanceNetworkW1InstanceNetworkAttachResponse {
+	return v.AttachInstanceNetwork
+}
+
+// attachVolumeToInstanceAttachVolumeToInstanceResponse includes the requested fields of the GraphQL type Response.
+type attachVolumeToInstanceAttachVolumeToInstanceResponse struct {
+	Code int     `json:"code"`
+	Err  *string `json:"err"`
+	Msg  *string `json:"msg"`
+}
+
+// GetCode returns attachVolumeToInstanceAttachVolumeToInstanceResponse.Code, and is useful for accessing the field via an interface.
+func (v *attachVolumeToInstanceAttachVolumeToInstanceResponse) GetCode() int { return v.Code }
+
+// GetErr returns attachVolumeToInstanceAttachVolumeToInstanceResponse.Err, and is useful for accessing the field via an interface.
+func (v *attachVolumeToInstanceAttachVolumeToInstanceResponse) GetErr() *string { return v.Err }
+
+// GetMsg returns attachVolumeToInstanceAttachVolumeToInstanceResponse.Msg, and is useful for accessing the field via an interface.
+func (v *attachVolumeToInstanceAttachVolumeToInstanceResponse) GetMsg() *string { return v.Msg }
+
+// attachVolumeToInstanceResponse is returned by attachVolumeToInstance on success.
+type attachVolumeToInstanceResponse struct {
+	AttachVolumeToInstance *attachVolumeToInstanceAttachVolumeToInstanceResponse `json:"attachVolumeToInstance"`
+}
+
+// GetAttachVolumeToInstance returns attachVolumeToInstanceResponse.AttachVolumeToInstance, and is useful for accessing the field via an interface.
+func (v *attachVolumeToInstanceResponse) GetAttachVolumeToInstance() *attachVolumeToInstanceAttachVolumeToInstanceResponse {
+	return v.AttachVolumeToInstance
 }
 
 // createDomainZoneCreateDomainZoneDnsZoneResponse includes the requested fields of the GraphQL type DnsZoneResponse.
@@ -1816,6 +2192,42 @@ func (v *createSecurityGroupResponse) GetCreateSecurityGroup() *createSecurityGr
 	return v.CreateSecurityGroup
 }
 
+// createVolumeCreateVolumeW1VolumeResponse includes the requested fields of the GraphQL type W1VolumeResponse.
+type createVolumeCreateVolumeW1VolumeResponse struct {
+	Code int                                                  `json:"code"`
+	Err  *string                                              `json:"err"`
+	Msg  *createVolumeCreateVolumeW1VolumeResponseMsgW1Volume `json:"msg"`
+}
+
+// GetCode returns createVolumeCreateVolumeW1VolumeResponse.Code, and is useful for accessing the field via an interface.
+func (v *createVolumeCreateVolumeW1VolumeResponse) GetCode() int { return v.Code }
+
+// GetErr returns createVolumeCreateVolumeW1VolumeResponse.Err, and is useful for accessing the field via an interface.
+func (v *createVolumeCreateVolumeW1VolumeResponse) GetErr() *string { return v.Err }
+
+// GetMsg returns createVolumeCreateVolumeW1VolumeResponse.Msg, and is useful for accessing the field via an interface.
+func (v *createVolumeCreateVolumeW1VolumeResponse) GetMsg() *createVolumeCreateVolumeW1VolumeResponseMsgW1Volume {
+	return v.Msg
+}
+
+// createVolumeCreateVolumeW1VolumeResponseMsgW1Volume includes the requested fields of the GraphQL type W1Volume.
+type createVolumeCreateVolumeW1VolumeResponseMsgW1Volume struct {
+	Id string `json:"id"`
+}
+
+// GetId returns createVolumeCreateVolumeW1VolumeResponseMsgW1Volume.Id, and is useful for accessing the field via an interface.
+func (v *createVolumeCreateVolumeW1VolumeResponseMsgW1Volume) GetId() string { return v.Id }
+
+// createVolumeResponse is returned by createVolume on success.
+type createVolumeResponse struct {
+	CreateVolume *createVolumeCreateVolumeW1VolumeResponse `json:"createVolume"`
+}
+
+// GetCreateVolume returns createVolumeResponse.CreateVolume, and is useful for accessing the field via an interface.
+func (v *createVolumeResponse) GetCreateVolume() *createVolumeCreateVolumeW1VolumeResponse {
+	return v.CreateVolume
+}
+
 // deleteDomainZoneDeleteDomainZoneResponse includes the requested fields of the GraphQL type Response.
 type deleteDomainZoneDeleteDomainZoneResponse struct {
 	Code int     `json:"code"`
@@ -2092,6 +2504,84 @@ func (v *deleteSecurityGroupResponse) GetDeleteSecurityGroup() *deleteSecurityGr
 	return v.DeleteSecurityGroup
 }
 
+// deleteVolumeDeleteVolumeResponse includes the requested fields of the GraphQL type Response.
+type deleteVolumeDeleteVolumeResponse struct {
+	Code int     `json:"code"`
+	Err  *string `json:"err"`
+	Msg  *string `json:"msg"`
+}
+
+// GetCode returns deleteVolumeDeleteVolumeResponse.Code, and is useful for accessing the field via an interface.
+func (v *deleteVolumeDeleteVolumeResponse) GetCode() int { return v.Code }
+
+// GetErr returns deleteVolumeDeleteVolumeResponse.Err, and is useful for accessing the field via an interface.
+func (v *deleteVolumeDeleteVolumeResponse) GetErr() *string { return v.Err }
+
+// GetMsg returns deleteVolumeDeleteVolumeResponse.Msg, and is useful for accessing the field via an interface.
+func (v *deleteVolumeDeleteVolumeResponse) GetMsg() *string { return v.Msg }
+
+// deleteVolumeResponse is returned by deleteVolume on success.
+type deleteVolumeResponse struct {
+	DeleteVolume *deleteVolumeDeleteVolumeResponse `json:"deleteVolume"`
+}
+
+// GetDeleteVolume returns deleteVolumeResponse.DeleteVolume, and is useful for accessing the field via an interface.
+func (v *deleteVolumeResponse) GetDeleteVolume() *deleteVolumeDeleteVolumeResponse {
+	return v.DeleteVolume
+}
+
+// detachFloatingIPv6DetachFloatingIPv6Response includes the requested fields of the GraphQL type Response.
+type detachFloatingIPv6DetachFloatingIPv6Response struct {
+	Code int     `json:"code"`
+	Err  *string `json:"err"`
+	Msg  *string `json:"msg"`
+}
+
+// GetCode returns detachFloatingIPv6DetachFloatingIPv6Response.Code, and is useful for accessing the field via an interface.
+func (v *detachFloatingIPv6DetachFloatingIPv6Response) GetCode() int { return v.Code }
+
+// GetErr returns detachFloatingIPv6DetachFloatingIPv6Response.Err, and is useful for accessing the field via an interface.
+func (v *detachFloatingIPv6DetachFloatingIPv6Response) GetErr() *string { return v.Err }
+
+// GetMsg returns detachFloatingIPv6DetachFloatingIPv6Response.Msg, and is useful for accessing the field via an interface.
+func (v *detachFloatingIPv6DetachFloatingIPv6Response) GetMsg() *string { return v.Msg }
+
+// detachFloatingIPv6Response is returned by detachFloatingIPv6 on success.
+type detachFloatingIPv6Response struct {
+	DetachFloatingIPv6 *detachFloatingIPv6DetachFloatingIPv6Response `json:"detachFloatingIPv6"`
+}
+
+// GetDetachFloatingIPv6 returns detachFloatingIPv6Response.DetachFloatingIPv6, and is useful for accessing the field via an interface.
+func (v *detachFloatingIPv6Response) GetDetachFloatingIPv6() *detachFloatingIPv6DetachFloatingIPv6Response {
+	return v.DetachFloatingIPv6
+}
+
+// detachInstanceNetworkDetachInstanceNetworkResponse includes the requested fields of the GraphQL type Response.
+type detachInstanceNetworkDetachInstanceNetworkResponse struct {
+	Code int     `json:"code"`
+	Err  *string `json:"err"`
+	Msg  *string `json:"msg"`
+}
+
+// GetCode returns detachInstanceNetworkDetachInstanceNetworkResponse.Code, and is useful for accessing the field via an interface.
+func (v *detachInstanceNetworkDetachInstanceNetworkResponse) GetCode() int { return v.Code }
+
+// GetErr returns detachInstanceNetworkDetachInstanceNetworkResponse.Err, and is useful for accessing the field via an interface.
+func (v *detachInstanceNetworkDetachInstanceNetworkResponse) GetErr() *string { return v.Err }
+
+// GetMsg returns detachInstanceNetworkDetachInstanceNetworkResponse.Msg, and is useful for accessing the field via an interface.
+func (v *detachInstanceNetworkDetachInstanceNetworkResponse) GetMsg() *string { return v.Msg }
+
+// detachInstanceNetworkResponse is returned by detachInstanceNetwork on success.
+type detachInstanceNetworkResponse struct {
+	DetachInstanceNetwork *detachInstanceNetworkDetachInstanceNetworkResponse `json:"detachInstanceNetwork"`
+}
+
+// GetDetachInstanceNetwork returns detachInstanceNetworkResponse.DetachInstanceNetwork, and is useful for accessing the field via an interface.
+func (v *detachInstanceNetworkResponse) GetDetachInstanceNetwork() *detachInstanceNetworkDetachInstanceNetworkResponse {
+	return v.DetachInstanceNetwork
+}
+
 // detachSecurityGroupDeleteSecurityGroupAssociationResponse includes the requested fields of the GraphQL type Response.
 type detachSecurityGroupDeleteSecurityGroupAssociationResponse struct {
 	Code int     `json:"code"`
@@ -2112,6 +2602,32 @@ type detachSecurityGroupResponse struct {
 // GetDeleteSecurityGroupAssociation returns detachSecurityGroupResponse.DeleteSecurityGroupAssociation, and is useful for accessing the field via an interface.
 func (v *detachSecurityGroupResponse) GetDeleteSecurityGroupAssociation() *detachSecurityGroupDeleteSecurityGroupAssociationResponse {
 	return v.DeleteSecurityGroupAssociation
+}
+
+// detachVolumeFromInstanceDetachVolumeFromInstanceResponse includes the requested fields of the GraphQL type Response.
+type detachVolumeFromInstanceDetachVolumeFromInstanceResponse struct {
+	Code int     `json:"code"`
+	Err  *string `json:"err"`
+	Msg  *string `json:"msg"`
+}
+
+// GetCode returns detachVolumeFromInstanceDetachVolumeFromInstanceResponse.Code, and is useful for accessing the field via an interface.
+func (v *detachVolumeFromInstanceDetachVolumeFromInstanceResponse) GetCode() int { return v.Code }
+
+// GetErr returns detachVolumeFromInstanceDetachVolumeFromInstanceResponse.Err, and is useful for accessing the field via an interface.
+func (v *detachVolumeFromInstanceDetachVolumeFromInstanceResponse) GetErr() *string { return v.Err }
+
+// GetMsg returns detachVolumeFromInstanceDetachVolumeFromInstanceResponse.Msg, and is useful for accessing the field via an interface.
+func (v *detachVolumeFromInstanceDetachVolumeFromInstanceResponse) GetMsg() *string { return v.Msg }
+
+// detachVolumeFromInstanceResponse is returned by detachVolumeFromInstance on success.
+type detachVolumeFromInstanceResponse struct {
+	DetachVolumeFromInstance *detachVolumeFromInstanceDetachVolumeFromInstanceResponse `json:"detachVolumeFromInstance"`
+}
+
+// GetDetachVolumeFromInstance returns detachVolumeFromInstanceResponse.DetachVolumeFromInstance, and is useful for accessing the field via an interface.
+func (v *detachVolumeFromInstanceResponse) GetDetachVolumeFromInstance() *detachVolumeFromInstanceDetachVolumeFromInstanceResponse {
+	return v.DetachVolumeFromInstance
 }
 
 // disableDnssecForDomainZoneDisableDnssecForDomainZoneDnsDnssecResponse includes the requested fields of the GraphQL type DnsDnssecResponse.
@@ -2196,6 +2712,28 @@ type enableDnssecForDomainZoneResponse struct {
 // GetEnableDnssecForDomainZone returns enableDnssecForDomainZoneResponse.EnableDnssecForDomainZone, and is useful for accessing the field via an interface.
 func (v *enableDnssecForDomainZoneResponse) GetEnableDnssecForDomainZone() *enableDnssecForDomainZoneEnableDnssecForDomainZoneDnsDnssecResponse {
 	return v.EnableDnssecForDomainZone
+}
+
+// extendVolumeExtendVolumeW1VolumeResponse includes the requested fields of the GraphQL type W1VolumeResponse.
+type extendVolumeExtendVolumeW1VolumeResponse struct {
+	Code int     `json:"code"`
+	Err  *string `json:"err"`
+}
+
+// GetCode returns extendVolumeExtendVolumeW1VolumeResponse.Code, and is useful for accessing the field via an interface.
+func (v *extendVolumeExtendVolumeW1VolumeResponse) GetCode() int { return v.Code }
+
+// GetErr returns extendVolumeExtendVolumeW1VolumeResponse.Err, and is useful for accessing the field via an interface.
+func (v *extendVolumeExtendVolumeW1VolumeResponse) GetErr() *string { return v.Err }
+
+// extendVolumeResponse is returned by extendVolume on success.
+type extendVolumeResponse struct {
+	ExtendVolume *extendVolumeExtendVolumeW1VolumeResponse `json:"extendVolume"`
+}
+
+// GetExtendVolume returns extendVolumeResponse.ExtendVolume, and is useful for accessing the field via an interface.
+func (v *extendVolumeResponse) GetExtendVolume() *extendVolumeExtendVolumeW1VolumeResponse {
+	return v.ExtendVolume
 }
 
 // getDefaultProjectGetDefaultProjectProjectResponse includes the requested fields of the GraphQL type ProjectResponse.
@@ -2709,6 +3247,74 @@ func (v *getImageListResponse) GetGetImageList() *getImageListGetImageListW1Imag
 	return v.GetImageList
 }
 
+// getInstanceAllowedSourcesGetInstanceAllowedSourcesW1InstanceAllowedSourcesResponse includes the requested fields of the GraphQL type W1InstanceAllowedSourcesResponse.
+type getInstanceAllowedSourcesGetInstanceAllowedSourcesW1InstanceAllowedSourcesResponse struct {
+	Code int                                                                                                            `json:"code"`
+	Err  *string                                                                                                        `json:"err"`
+	Msg  *getInstanceAllowedSourcesGetInstanceAllowedSourcesW1InstanceAllowedSourcesResponseMsgW1InstanceAllowedSources `json:"msg"`
+}
+
+// GetCode returns getInstanceAllowedSourcesGetInstanceAllowedSourcesW1InstanceAllowedSourcesResponse.Code, and is useful for accessing the field via an interface.
+func (v *getInstanceAllowedSourcesGetInstanceAllowedSourcesW1InstanceAllowedSourcesResponse) GetCode() int {
+	return v.Code
+}
+
+// GetErr returns getInstanceAllowedSourcesGetInstanceAllowedSourcesW1InstanceAllowedSourcesResponse.Err, and is useful for accessing the field via an interface.
+func (v *getInstanceAllowedSourcesGetInstanceAllowedSourcesW1InstanceAllowedSourcesResponse) GetErr() *string {
+	return v.Err
+}
+
+// GetMsg returns getInstanceAllowedSourcesGetInstanceAllowedSourcesW1InstanceAllowedSourcesResponse.Msg, and is useful for accessing the field via an interface.
+func (v *getInstanceAllowedSourcesGetInstanceAllowedSourcesW1InstanceAllowedSourcesResponse) GetMsg() *getInstanceAllowedSourcesGetInstanceAllowedSourcesW1InstanceAllowedSourcesResponseMsgW1InstanceAllowedSources {
+	return v.Msg
+}
+
+// getInstanceAllowedSourcesGetInstanceAllowedSourcesW1InstanceAllowedSourcesResponseMsgW1InstanceAllowedSources includes the requested fields of the GraphQL type W1InstanceAllowedSources.
+type getInstanceAllowedSourcesGetInstanceAllowedSourcesW1InstanceAllowedSourcesResponseMsgW1InstanceAllowedSources struct {
+	Nics []*getInstanceAllowedSourcesGetInstanceAllowedSourcesW1InstanceAllowedSourcesResponseMsgW1InstanceAllowedSourcesNicsW1InstanceNicAllowedSources `json:"nics"`
+}
+
+// GetNics returns getInstanceAllowedSourcesGetInstanceAllowedSourcesW1InstanceAllowedSourcesResponseMsgW1InstanceAllowedSources.Nics, and is useful for accessing the field via an interface.
+func (v *getInstanceAllowedSourcesGetInstanceAllowedSourcesW1InstanceAllowedSourcesResponseMsgW1InstanceAllowedSources) GetNics() []*getInstanceAllowedSourcesGetInstanceAllowedSourcesW1InstanceAllowedSourcesResponseMsgW1InstanceAllowedSourcesNicsW1InstanceNicAllowedSources {
+	return v.Nics
+}
+
+// getInstanceAllowedSourcesGetInstanceAllowedSourcesW1InstanceAllowedSourcesResponseMsgW1InstanceAllowedSourcesNicsW1InstanceNicAllowedSources includes the requested fields of the GraphQL type W1InstanceNicAllowedSources.
+type getInstanceAllowedSourcesGetInstanceAllowedSourcesW1InstanceAllowedSourcesResponseMsgW1InstanceAllowedSourcesNicsW1InstanceNicAllowedSources struct {
+	NicId          *string                                                                                                                                                                         `json:"nicId"`
+	AllowedSources []*getInstanceAllowedSourcesGetInstanceAllowedSourcesW1InstanceAllowedSourcesResponseMsgW1InstanceAllowedSourcesNicsW1InstanceNicAllowedSourcesAllowedSourcesW1NicAllowedSource `json:"allowedSources"`
+}
+
+// GetNicId returns getInstanceAllowedSourcesGetInstanceAllowedSourcesW1InstanceAllowedSourcesResponseMsgW1InstanceAllowedSourcesNicsW1InstanceNicAllowedSources.NicId, and is useful for accessing the field via an interface.
+func (v *getInstanceAllowedSourcesGetInstanceAllowedSourcesW1InstanceAllowedSourcesResponseMsgW1InstanceAllowedSourcesNicsW1InstanceNicAllowedSources) GetNicId() *string {
+	return v.NicId
+}
+
+// GetAllowedSources returns getInstanceAllowedSourcesGetInstanceAllowedSourcesW1InstanceAllowedSourcesResponseMsgW1InstanceAllowedSourcesNicsW1InstanceNicAllowedSources.AllowedSources, and is useful for accessing the field via an interface.
+func (v *getInstanceAllowedSourcesGetInstanceAllowedSourcesW1InstanceAllowedSourcesResponseMsgW1InstanceAllowedSourcesNicsW1InstanceNicAllowedSources) GetAllowedSources() []*getInstanceAllowedSourcesGetInstanceAllowedSourcesW1InstanceAllowedSourcesResponseMsgW1InstanceAllowedSourcesNicsW1InstanceNicAllowedSourcesAllowedSourcesW1NicAllowedSource {
+	return v.AllowedSources
+}
+
+// getInstanceAllowedSourcesGetInstanceAllowedSourcesW1InstanceAllowedSourcesResponseMsgW1InstanceAllowedSourcesNicsW1InstanceNicAllowedSourcesAllowedSourcesW1NicAllowedSource includes the requested fields of the GraphQL type W1NicAllowedSource.
+type getInstanceAllowedSourcesGetInstanceAllowedSourcesW1InstanceAllowedSourcesResponseMsgW1InstanceAllowedSourcesNicsW1InstanceNicAllowedSourcesAllowedSourcesW1NicAllowedSource struct {
+	Cidr string `json:"cidr"`
+}
+
+// GetCidr returns getInstanceAllowedSourcesGetInstanceAllowedSourcesW1InstanceAllowedSourcesResponseMsgW1InstanceAllowedSourcesNicsW1InstanceNicAllowedSourcesAllowedSourcesW1NicAllowedSource.Cidr, and is useful for accessing the field via an interface.
+func (v *getInstanceAllowedSourcesGetInstanceAllowedSourcesW1InstanceAllowedSourcesResponseMsgW1InstanceAllowedSourcesNicsW1InstanceNicAllowedSourcesAllowedSourcesW1NicAllowedSource) GetCidr() string {
+	return v.Cidr
+}
+
+// getInstanceAllowedSourcesResponse is returned by getInstanceAllowedSources on success.
+type getInstanceAllowedSourcesResponse struct {
+	GetInstanceAllowedSources *getInstanceAllowedSourcesGetInstanceAllowedSourcesW1InstanceAllowedSourcesResponse `json:"getInstanceAllowedSources"`
+}
+
+// GetGetInstanceAllowedSources returns getInstanceAllowedSourcesResponse.GetInstanceAllowedSources, and is useful for accessing the field via an interface.
+func (v *getInstanceAllowedSourcesResponse) GetGetInstanceAllowedSources() *getInstanceAllowedSourcesGetInstanceAllowedSourcesW1InstanceAllowedSourcesResponse {
+	return v.GetInstanceAllowedSources
+}
+
 // getInstanceGetInstanceW1InstanceResponse includes the requested fields of the GraphQL type W1InstanceResponse.
 type getInstanceGetInstanceW1InstanceResponse struct {
 	Code int                                                    `json:"code"`
@@ -2761,6 +3367,72 @@ func (v *getInstanceGetInstanceW1InstanceResponseMsgW1Instance) GetFlavorId() *s
 // GetProperties returns getInstanceGetInstanceW1InstanceResponseMsgW1Instance.Properties, and is useful for accessing the field via an interface.
 func (v *getInstanceGetInstanceW1InstanceResponseMsgW1Instance) GetProperties() *json.RawMessage {
 	return v.Properties
+}
+
+// getInstanceNetworksGetInstanceNetworksW1InstanceNetworksResponse includes the requested fields of the GraphQL type W1InstanceNetworksResponse.
+type getInstanceNetworksGetInstanceNetworksW1InstanceNetworksResponse struct {
+	Code int                                                                                     `json:"code"`
+	Err  *string                                                                                 `json:"err"`
+	Msg  []*getInstanceNetworksGetInstanceNetworksW1InstanceNetworksResponseMsgW1InstanceNetwork `json:"msg"`
+}
+
+// GetCode returns getInstanceNetworksGetInstanceNetworksW1InstanceNetworksResponse.Code, and is useful for accessing the field via an interface.
+func (v *getInstanceNetworksGetInstanceNetworksW1InstanceNetworksResponse) GetCode() int {
+	return v.Code
+}
+
+// GetErr returns getInstanceNetworksGetInstanceNetworksW1InstanceNetworksResponse.Err, and is useful for accessing the field via an interface.
+func (v *getInstanceNetworksGetInstanceNetworksW1InstanceNetworksResponse) GetErr() *string {
+	return v.Err
+}
+
+// GetMsg returns getInstanceNetworksGetInstanceNetworksW1InstanceNetworksResponse.Msg, and is useful for accessing the field via an interface.
+func (v *getInstanceNetworksGetInstanceNetworksW1InstanceNetworksResponse) GetMsg() []*getInstanceNetworksGetInstanceNetworksW1InstanceNetworksResponseMsgW1InstanceNetwork {
+	return v.Msg
+}
+
+// getInstanceNetworksGetInstanceNetworksW1InstanceNetworksResponseMsgW1InstanceNetwork includes the requested fields of the GraphQL type W1InstanceNetwork.
+type getInstanceNetworksGetInstanceNetworksW1InstanceNetworksResponseMsgW1InstanceNetwork struct {
+	Id          string    `json:"id"`
+	NetworkId   *string   `json:"networkId"`
+	Addresses   []*string `json:"addresses"`
+	Vlan        *int      `json:"vlan"`
+	GuestConfig *string   `json:"guestConfig"`
+}
+
+// GetId returns getInstanceNetworksGetInstanceNetworksW1InstanceNetworksResponseMsgW1InstanceNetwork.Id, and is useful for accessing the field via an interface.
+func (v *getInstanceNetworksGetInstanceNetworksW1InstanceNetworksResponseMsgW1InstanceNetwork) GetId() string {
+	return v.Id
+}
+
+// GetNetworkId returns getInstanceNetworksGetInstanceNetworksW1InstanceNetworksResponseMsgW1InstanceNetwork.NetworkId, and is useful for accessing the field via an interface.
+func (v *getInstanceNetworksGetInstanceNetworksW1InstanceNetworksResponseMsgW1InstanceNetwork) GetNetworkId() *string {
+	return v.NetworkId
+}
+
+// GetAddresses returns getInstanceNetworksGetInstanceNetworksW1InstanceNetworksResponseMsgW1InstanceNetwork.Addresses, and is useful for accessing the field via an interface.
+func (v *getInstanceNetworksGetInstanceNetworksW1InstanceNetworksResponseMsgW1InstanceNetwork) GetAddresses() []*string {
+	return v.Addresses
+}
+
+// GetVlan returns getInstanceNetworksGetInstanceNetworksW1InstanceNetworksResponseMsgW1InstanceNetwork.Vlan, and is useful for accessing the field via an interface.
+func (v *getInstanceNetworksGetInstanceNetworksW1InstanceNetworksResponseMsgW1InstanceNetwork) GetVlan() *int {
+	return v.Vlan
+}
+
+// GetGuestConfig returns getInstanceNetworksGetInstanceNetworksW1InstanceNetworksResponseMsgW1InstanceNetwork.GuestConfig, and is useful for accessing the field via an interface.
+func (v *getInstanceNetworksGetInstanceNetworksW1InstanceNetworksResponseMsgW1InstanceNetwork) GetGuestConfig() *string {
+	return v.GuestConfig
+}
+
+// getInstanceNetworksResponse is returned by getInstanceNetworks on success.
+type getInstanceNetworksResponse struct {
+	GetInstanceNetworks *getInstanceNetworksGetInstanceNetworksW1InstanceNetworksResponse `json:"getInstanceNetworks"`
+}
+
+// GetGetInstanceNetworks returns getInstanceNetworksResponse.GetInstanceNetworks, and is useful for accessing the field via an interface.
+func (v *getInstanceNetworksResponse) GetGetInstanceNetworks() *getInstanceNetworksGetInstanceNetworksW1InstanceNetworksResponse {
+	return v.GetInstanceNetworks
 }
 
 // getInstanceResponse is returned by getInstance on success.
@@ -3103,6 +3775,100 @@ func (v *getNetworkResponse) GetGetNetwork() *getNetworkGetNetworkW1NetworkRespo
 	return v.GetNetwork
 }
 
+// getVolumeAttachmentGetVolumeAttachmentW1VolumeAttachmentResponse includes the requested fields of the GraphQL type W1VolumeAttachmentResponse.
+type getVolumeAttachmentGetVolumeAttachmentW1VolumeAttachmentResponse struct {
+	Code int                                                                            `json:"code"`
+	Err  *string                                                                        `json:"err"`
+	Msg  *getVolumeAttachmentGetVolumeAttachmentW1VolumeAttachmentResponseMsgW1Instance `json:"msg"`
+}
+
+// GetCode returns getVolumeAttachmentGetVolumeAttachmentW1VolumeAttachmentResponse.Code, and is useful for accessing the field via an interface.
+func (v *getVolumeAttachmentGetVolumeAttachmentW1VolumeAttachmentResponse) GetCode() int {
+	return v.Code
+}
+
+// GetErr returns getVolumeAttachmentGetVolumeAttachmentW1VolumeAttachmentResponse.Err, and is useful for accessing the field via an interface.
+func (v *getVolumeAttachmentGetVolumeAttachmentW1VolumeAttachmentResponse) GetErr() *string {
+	return v.Err
+}
+
+// GetMsg returns getVolumeAttachmentGetVolumeAttachmentW1VolumeAttachmentResponse.Msg, and is useful for accessing the field via an interface.
+func (v *getVolumeAttachmentGetVolumeAttachmentW1VolumeAttachmentResponse) GetMsg() *getVolumeAttachmentGetVolumeAttachmentW1VolumeAttachmentResponseMsgW1Instance {
+	return v.Msg
+}
+
+// getVolumeAttachmentGetVolumeAttachmentW1VolumeAttachmentResponseMsgW1Instance includes the requested fields of the GraphQL type W1Instance.
+type getVolumeAttachmentGetVolumeAttachmentW1VolumeAttachmentResponseMsgW1Instance struct {
+	Id string `json:"id"`
+}
+
+// GetId returns getVolumeAttachmentGetVolumeAttachmentW1VolumeAttachmentResponseMsgW1Instance.Id, and is useful for accessing the field via an interface.
+func (v *getVolumeAttachmentGetVolumeAttachmentW1VolumeAttachmentResponseMsgW1Instance) GetId() string {
+	return v.Id
+}
+
+// getVolumeAttachmentResponse is returned by getVolumeAttachment on success.
+type getVolumeAttachmentResponse struct {
+	GetVolumeAttachment *getVolumeAttachmentGetVolumeAttachmentW1VolumeAttachmentResponse `json:"getVolumeAttachment"`
+}
+
+// GetGetVolumeAttachment returns getVolumeAttachmentResponse.GetVolumeAttachment, and is useful for accessing the field via an interface.
+func (v *getVolumeAttachmentResponse) GetGetVolumeAttachment() *getVolumeAttachmentGetVolumeAttachmentW1VolumeAttachmentResponse {
+	return v.GetVolumeAttachment
+}
+
+// getVolumeGetVolumeW1VolumeResponse includes the requested fields of the GraphQL type W1VolumeResponse.
+type getVolumeGetVolumeW1VolumeResponse struct {
+	Code int                                            `json:"code"`
+	Err  *string                                        `json:"err"`
+	Msg  *getVolumeGetVolumeW1VolumeResponseMsgW1Volume `json:"msg"`
+}
+
+// GetCode returns getVolumeGetVolumeW1VolumeResponse.Code, and is useful for accessing the field via an interface.
+func (v *getVolumeGetVolumeW1VolumeResponse) GetCode() int { return v.Code }
+
+// GetErr returns getVolumeGetVolumeW1VolumeResponse.Err, and is useful for accessing the field via an interface.
+func (v *getVolumeGetVolumeW1VolumeResponse) GetErr() *string { return v.Err }
+
+// GetMsg returns getVolumeGetVolumeW1VolumeResponse.Msg, and is useful for accessing the field via an interface.
+func (v *getVolumeGetVolumeW1VolumeResponse) GetMsg() *getVolumeGetVolumeW1VolumeResponseMsgW1Volume {
+	return v.Msg
+}
+
+// getVolumeGetVolumeW1VolumeResponseMsgW1Volume includes the requested fields of the GraphQL type W1Volume.
+type getVolumeGetVolumeW1VolumeResponseMsgW1Volume struct {
+	Id         string       `json:"id"`
+	Name       string       `json:"name"`
+	Size       int          `json:"size"`
+	VolumeType W1VolumeType `json:"volumeType"`
+	Device     *string      `json:"device"`
+}
+
+// GetId returns getVolumeGetVolumeW1VolumeResponseMsgW1Volume.Id, and is useful for accessing the field via an interface.
+func (v *getVolumeGetVolumeW1VolumeResponseMsgW1Volume) GetId() string { return v.Id }
+
+// GetName returns getVolumeGetVolumeW1VolumeResponseMsgW1Volume.Name, and is useful for accessing the field via an interface.
+func (v *getVolumeGetVolumeW1VolumeResponseMsgW1Volume) GetName() string { return v.Name }
+
+// GetSize returns getVolumeGetVolumeW1VolumeResponseMsgW1Volume.Size, and is useful for accessing the field via an interface.
+func (v *getVolumeGetVolumeW1VolumeResponseMsgW1Volume) GetSize() int { return v.Size }
+
+// GetVolumeType returns getVolumeGetVolumeW1VolumeResponseMsgW1Volume.VolumeType, and is useful for accessing the field via an interface.
+func (v *getVolumeGetVolumeW1VolumeResponseMsgW1Volume) GetVolumeType() W1VolumeType {
+	return v.VolumeType
+}
+
+// GetDevice returns getVolumeGetVolumeW1VolumeResponseMsgW1Volume.Device, and is useful for accessing the field via an interface.
+func (v *getVolumeGetVolumeW1VolumeResponseMsgW1Volume) GetDevice() *string { return v.Device }
+
+// getVolumeResponse is returned by getVolume on success.
+type getVolumeResponse struct {
+	GetVolume *getVolumeGetVolumeW1VolumeResponse `json:"getVolume"`
+}
+
+// GetGetVolume returns getVolumeResponse.GetVolume, and is useful for accessing the field via an interface.
+func (v *getVolumeResponse) GetGetVolume() *getVolumeGetVolumeW1VolumeResponse { return v.GetVolume }
+
 // meMeUserInformation includes the requested fields of the GraphQL type UserInformation.
 type meMeUserInformation struct {
 	Id       string `json:"id"`
@@ -3126,6 +3892,32 @@ type meResponse struct {
 
 // GetMe returns meResponse.Me, and is useful for accessing the field via an interface.
 func (v *meResponse) GetMe() *meMeUserInformation { return v.Me }
+
+// releaseFloatingIPv6ReleaseFloatingIPv6Response includes the requested fields of the GraphQL type Response.
+type releaseFloatingIPv6ReleaseFloatingIPv6Response struct {
+	Code int     `json:"code"`
+	Err  *string `json:"err"`
+	Msg  *string `json:"msg"`
+}
+
+// GetCode returns releaseFloatingIPv6ReleaseFloatingIPv6Response.Code, and is useful for accessing the field via an interface.
+func (v *releaseFloatingIPv6ReleaseFloatingIPv6Response) GetCode() int { return v.Code }
+
+// GetErr returns releaseFloatingIPv6ReleaseFloatingIPv6Response.Err, and is useful for accessing the field via an interface.
+func (v *releaseFloatingIPv6ReleaseFloatingIPv6Response) GetErr() *string { return v.Err }
+
+// GetMsg returns releaseFloatingIPv6ReleaseFloatingIPv6Response.Msg, and is useful for accessing the field via an interface.
+func (v *releaseFloatingIPv6ReleaseFloatingIPv6Response) GetMsg() *string { return v.Msg }
+
+// releaseFloatingIPv6Response is returned by releaseFloatingIPv6 on success.
+type releaseFloatingIPv6Response struct {
+	ReleaseFloatingIPv6 *releaseFloatingIPv6ReleaseFloatingIPv6Response `json:"releaseFloatingIPv6"`
+}
+
+// GetReleaseFloatingIPv6 returns releaseFloatingIPv6Response.ReleaseFloatingIPv6, and is useful for accessing the field via an interface.
+func (v *releaseFloatingIPv6Response) GetReleaseFloatingIPv6() *releaseFloatingIPv6ReleaseFloatingIPv6Response {
+	return v.ReleaseFloatingIPv6
+}
 
 // removeVmsFromLoadBalancerBackendRemoveVmsFromLoadBalancerBackendResponse includes the requested fields of the GraphQL type Response.
 type removeVmsFromLoadBalancerBackendRemoveVmsFromLoadBalancerBackendResponse struct {
@@ -3157,6 +3949,32 @@ type removeVmsFromLoadBalancerBackendResponse struct {
 // GetRemoveVmsFromLoadBalancerBackend returns removeVmsFromLoadBalancerBackendResponse.RemoveVmsFromLoadBalancerBackend, and is useful for accessing the field via an interface.
 func (v *removeVmsFromLoadBalancerBackendResponse) GetRemoveVmsFromLoadBalancerBackend() *removeVmsFromLoadBalancerBackendRemoveVmsFromLoadBalancerBackendResponse {
 	return v.RemoveVmsFromLoadBalancerBackend
+}
+
+// setInstanceAllowedSourcesResponse is returned by setInstanceAllowedSources on success.
+type setInstanceAllowedSourcesResponse struct {
+	SetInstanceAllowedSources *setInstanceAllowedSourcesSetInstanceAllowedSourcesW1NicAllowedSourcesResponse `json:"setInstanceAllowedSources"`
+}
+
+// GetSetInstanceAllowedSources returns setInstanceAllowedSourcesResponse.SetInstanceAllowedSources, and is useful for accessing the field via an interface.
+func (v *setInstanceAllowedSourcesResponse) GetSetInstanceAllowedSources() *setInstanceAllowedSourcesSetInstanceAllowedSourcesW1NicAllowedSourcesResponse {
+	return v.SetInstanceAllowedSources
+}
+
+// setInstanceAllowedSourcesSetInstanceAllowedSourcesW1NicAllowedSourcesResponse includes the requested fields of the GraphQL type W1NicAllowedSourcesResponse.
+type setInstanceAllowedSourcesSetInstanceAllowedSourcesW1NicAllowedSourcesResponse struct {
+	Code int     `json:"code"`
+	Err  *string `json:"err"`
+}
+
+// GetCode returns setInstanceAllowedSourcesSetInstanceAllowedSourcesW1NicAllowedSourcesResponse.Code, and is useful for accessing the field via an interface.
+func (v *setInstanceAllowedSourcesSetInstanceAllowedSourcesW1NicAllowedSourcesResponse) GetCode() int {
+	return v.Code
+}
+
+// GetErr returns setInstanceAllowedSourcesSetInstanceAllowedSourcesW1NicAllowedSourcesResponse.Err, and is useful for accessing the field via an interface.
+func (v *setInstanceAllowedSourcesSetInstanceAllowedSourcesW1NicAllowedSourcesResponse) GetErr() *string {
+	return v.Err
 }
 
 // setNetworkIPv6InboundResponse is returned by setNetworkIPv6Inbound on success.
@@ -3619,6 +4437,45 @@ func addVmsToLoadBalancerBackend(
 	return data_, err_
 }
 
+// The mutation executed by allocateFloatingIPv6.
+const allocateFloatingIPv6_Operation = `
+mutation allocateFloatingIPv6 ($projectId: UUID!) {
+	allocateFloatingIPv6(projectId: $projectId) {
+		code
+		err
+		msg {
+			id
+			ip
+		}
+	}
+}
+`
+
+func allocateFloatingIPv6(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	projectId string,
+) (data_ *allocateFloatingIPv6Response, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "allocateFloatingIPv6",
+		Query:  allocateFloatingIPv6_Operation,
+		Variables: &__allocateFloatingIPv6Input{
+			ProjectId: projectId,
+		},
+	}
+
+	data_ = &allocateFloatingIPv6Response{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
 // The mutation executed by assignSecurityGroup.
 const assignSecurityGroup_Operation = `
 mutation assignSecurityGroup ($securityGroupId: UUID!, $projectId: UUID!, $vmId: UUID, $subnetId: UUID) {
@@ -3652,6 +4509,129 @@ func assignSecurityGroup(
 	}
 
 	data_ = &assignSecurityGroupResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The mutation executed by attachFloatingIPv6.
+const attachFloatingIPv6_Operation = `
+mutation attachFloatingIPv6 ($id: UUID!, $projectId: UUID!, $instanceId: UUID!) {
+	attachFloatingIPv6(id: $id, projectId: $projectId, instanceId: $instanceId) {
+		code
+		err
+	}
+}
+`
+
+func attachFloatingIPv6(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	id string,
+	projectId string,
+	instanceId string,
+) (data_ *attachFloatingIPv6Response, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "attachFloatingIPv6",
+		Query:  attachFloatingIPv6_Operation,
+		Variables: &__attachFloatingIPv6Input{
+			Id:         id,
+			ProjectId:  projectId,
+			InstanceId: instanceId,
+		},
+	}
+
+	data_ = &attachFloatingIPv6Response{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The mutation executed by attachInstanceNetwork.
+const attachInstanceNetwork_Operation = `
+mutation attachInstanceNetwork ($projectId: UUID!, $instanceId: UUID!, $networkId: UUID!) {
+	attachInstanceNetwork(projectId: $projectId, instanceId: $instanceId, networkId: $networkId) {
+		code
+		err
+		msg {
+			id
+		}
+	}
+}
+`
+
+func attachInstanceNetwork(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	projectId string,
+	instanceId string,
+	networkId string,
+) (data_ *attachInstanceNetworkResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "attachInstanceNetwork",
+		Query:  attachInstanceNetwork_Operation,
+		Variables: &__attachInstanceNetworkInput{
+			ProjectId:  projectId,
+			InstanceId: instanceId,
+			NetworkId:  networkId,
+		},
+	}
+
+	data_ = &attachInstanceNetworkResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The mutation executed by attachVolumeToInstance.
+const attachVolumeToInstance_Operation = `
+mutation attachVolumeToInstance ($id: UUID!, $projectId: UUID!, $instanceId: UUID!, $device: String!) {
+	attachVolumeToInstance(id: $id, projectId: $projectId, instanceId: $instanceId, device: $device) {
+		code
+		err
+		msg
+	}
+}
+`
+
+func attachVolumeToInstance(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	id string,
+	projectId string,
+	instanceId string,
+	device string,
+) (data_ *attachVolumeToInstanceResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "attachVolumeToInstance",
+		Query:  attachVolumeToInstance_Operation,
+		Variables: &__attachVolumeToInstanceInput{
+			Id:         id,
+			ProjectId:  projectId,
+			InstanceId: instanceId,
+			Device:     device,
+		},
+	}
+
+	data_ = &attachVolumeToInstanceResponse{}
 	resp_ := &graphql.Response{Data: data_}
 
 	err_ = client_.MakeRequest(
@@ -4155,6 +5135,50 @@ func createSecurityGroup(
 	return data_, err_
 }
 
+// The mutation executed by createVolume.
+const createVolume_Operation = `
+mutation createVolume ($projectId: UUID!, $name: String!, $size: Int!, $volumeType: W1VolumeType!) {
+	createVolume(projectId: $projectId, name: $name, size: $size, volumeType: $volumeType) {
+		code
+		err
+		msg {
+			id
+		}
+	}
+}
+`
+
+func createVolume(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	projectId string,
+	name string,
+	size int,
+	volumeType W1VolumeType,
+) (data_ *createVolumeResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "createVolume",
+		Query:  createVolume_Operation,
+		Variables: &__createVolumeInput{
+			ProjectId:  projectId,
+			Name:       name,
+			Size:       size,
+			VolumeType: volumeType,
+		},
+	}
+
+	data_ = &createVolumeResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
 // The mutation executed by deleteDomainZone.
 const deleteDomainZone_Operation = `
 mutation deleteDomainZone ($id: UUID!, $projectId: UUID!) {
@@ -4545,6 +5569,120 @@ func deleteSecurityGroup(
 	return data_, err_
 }
 
+// The mutation executed by deleteVolume.
+const deleteVolume_Operation = `
+mutation deleteVolume ($id: UUID!, $projectId: UUID!) {
+	deleteVolume(id: $id, projectId: $projectId) {
+		code
+		err
+		msg
+	}
+}
+`
+
+func deleteVolume(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	id string,
+	projectId string,
+) (data_ *deleteVolumeResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "deleteVolume",
+		Query:  deleteVolume_Operation,
+		Variables: &__deleteVolumeInput{
+			Id:        id,
+			ProjectId: projectId,
+		},
+	}
+
+	data_ = &deleteVolumeResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The mutation executed by detachFloatingIPv6.
+const detachFloatingIPv6_Operation = `
+mutation detachFloatingIPv6 ($id: UUID!, $projectId: UUID!) {
+	detachFloatingIPv6(id: $id, projectId: $projectId) {
+		code
+		err
+		msg
+	}
+}
+`
+
+func detachFloatingIPv6(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	id string,
+	projectId string,
+) (data_ *detachFloatingIPv6Response, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "detachFloatingIPv6",
+		Query:  detachFloatingIPv6_Operation,
+		Variables: &__detachFloatingIPv6Input{
+			Id:        id,
+			ProjectId: projectId,
+		},
+	}
+
+	data_ = &detachFloatingIPv6Response{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The mutation executed by detachInstanceNetwork.
+const detachInstanceNetwork_Operation = `
+mutation detachInstanceNetwork ($id: UUID!, $projectId: UUID!) {
+	detachInstanceNetwork(id: $id, projectId: $projectId) {
+		code
+		err
+		msg
+	}
+}
+`
+
+func detachInstanceNetwork(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	id string,
+	projectId string,
+) (data_ *detachInstanceNetworkResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "detachInstanceNetwork",
+		Query:  detachInstanceNetwork_Operation,
+		Variables: &__detachInstanceNetworkInput{
+			Id:        id,
+			ProjectId: projectId,
+		},
+	}
+
+	data_ = &detachInstanceNetworkResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
 // The mutation executed by detachSecurityGroup.
 const detachSecurityGroup_Operation = `
 mutation detachSecurityGroup ($id: UUID!, $projectId: UUID!) {
@@ -4571,6 +5709,46 @@ func detachSecurityGroup(
 	}
 
 	data_ = &detachSecurityGroupResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The mutation executed by detachVolumeFromInstance.
+const detachVolumeFromInstance_Operation = `
+mutation detachVolumeFromInstance ($id: UUID!, $projectId: UUID!, $instanceId: UUID!) {
+	detachVolumeFromInstance(id: $id, projectId: $projectId, instanceId: $instanceId) {
+		code
+		err
+		msg
+	}
+}
+`
+
+func detachVolumeFromInstance(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	id string,
+	projectId string,
+	instanceId string,
+) (data_ *detachVolumeFromInstanceResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "detachVolumeFromInstance",
+		Query:  detachVolumeFromInstance_Operation,
+		Variables: &__detachVolumeFromInstanceInput{
+			Id:         id,
+			ProjectId:  projectId,
+			InstanceId: instanceId,
+		},
+	}
+
+	data_ = &detachVolumeFromInstanceResponse{}
 	resp_ := &graphql.Response{Data: data_}
 
 	err_ = client_.MakeRequest(
@@ -4651,6 +5829,45 @@ func enableDnssecForDomainZone(
 	}
 
 	data_ = &enableDnssecForDomainZoneResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The mutation executed by extendVolume.
+const extendVolume_Operation = `
+mutation extendVolume ($id: UUID!, $projectId: UUID!, $size: Int!) {
+	extendVolume(id: $id, projectId: $projectId, size: $size) {
+		code
+		err
+	}
+}
+`
+
+func extendVolume(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	id string,
+	projectId string,
+	size int,
+) (data_ *extendVolumeResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "extendVolume",
+		Query:  extendVolume_Operation,
+		Variables: &__extendVolumeInput{
+			Id:        id,
+			ProjectId: projectId,
+			Size:      size,
+		},
+	}
+
+	data_ = &extendVolumeResponse{}
 	resp_ := &graphql.Response{Data: data_}
 
 	err_ = client_.MakeRequest(
@@ -4996,6 +6213,95 @@ func getInstance(
 	return data_, err_
 }
 
+// The query executed by getInstanceAllowedSources.
+const getInstanceAllowedSources_Operation = `
+query getInstanceAllowedSources ($projectId: UUID!, $instanceId: UUID!) {
+	getInstanceAllowedSources(projectId: $projectId, instanceId: $instanceId) {
+		code
+		err
+		msg {
+			nics {
+				nicId
+				allowedSources {
+					cidr
+				}
+			}
+		}
+	}
+}
+`
+
+func getInstanceAllowedSources(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	projectId string,
+	instanceId string,
+) (data_ *getInstanceAllowedSourcesResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "getInstanceAllowedSources",
+		Query:  getInstanceAllowedSources_Operation,
+		Variables: &__getInstanceAllowedSourcesInput{
+			ProjectId:  projectId,
+			InstanceId: instanceId,
+		},
+	}
+
+	data_ = &getInstanceAllowedSourcesResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The query executed by getInstanceNetworks.
+const getInstanceNetworks_Operation = `
+query getInstanceNetworks ($projectId: UUID!, $instanceId: UUID!) {
+	getInstanceNetworks(projectId: $projectId, instanceId: $instanceId) {
+		code
+		err
+		msg {
+			id
+			networkId
+			addresses
+			vlan
+			guestConfig
+		}
+	}
+}
+`
+
+func getInstanceNetworks(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	projectId string,
+	instanceId string,
+) (data_ *getInstanceNetworksResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "getInstanceNetworks",
+		Query:  getInstanceNetworks_Operation,
+		Variables: &__getInstanceNetworksInput{
+			ProjectId:  projectId,
+			InstanceId: instanceId,
+		},
+	}
+
+	data_ = &getInstanceNetworksResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
 // The query executed by getKey.
 const getKey_Operation = `
 query getKey ($id: UUID, $name: String, $projectId: UUID, $projectWide: Boolean) {
@@ -5161,6 +6467,90 @@ func getNetwork(
 	return data_, err_
 }
 
+// The query executed by getVolume.
+const getVolume_Operation = `
+query getVolume ($id: UUID!, $projectId: UUID!) {
+	getVolume(id: $id, projectId: $projectId) {
+		code
+		err
+		msg {
+			id
+			name
+			size
+			volumeType
+			device
+		}
+	}
+}
+`
+
+func getVolume(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	id string,
+	projectId string,
+) (data_ *getVolumeResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "getVolume",
+		Query:  getVolume_Operation,
+		Variables: &__getVolumeInput{
+			Id:        id,
+			ProjectId: projectId,
+		},
+	}
+
+	data_ = &getVolumeResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The query executed by getVolumeAttachment.
+const getVolumeAttachment_Operation = `
+query getVolumeAttachment ($id: UUID!, $projectId: UUID!) {
+	getVolumeAttachment(id: $id, projectId: $projectId) {
+		code
+		err
+		msg {
+			id
+		}
+	}
+}
+`
+
+func getVolumeAttachment(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	id string,
+	projectId string,
+) (data_ *getVolumeAttachmentResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "getVolumeAttachment",
+		Query:  getVolumeAttachment_Operation,
+		Variables: &__getVolumeAttachmentInput{
+			Id:        id,
+			ProjectId: projectId,
+		},
+	}
+
+	data_ = &getVolumeAttachmentResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
 // The query executed by me.
 const me_Operation = `
 query me {
@@ -5182,6 +6572,44 @@ func me(
 	}
 
 	data_ = &meResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The mutation executed by releaseFloatingIPv6.
+const releaseFloatingIPv6_Operation = `
+mutation releaseFloatingIPv6 ($id: UUID!, $projectId: UUID!) {
+	releaseFloatingIPv6(id: $id, projectId: $projectId) {
+		code
+		err
+		msg
+	}
+}
+`
+
+func releaseFloatingIPv6(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	id string,
+	projectId string,
+) (data_ *releaseFloatingIPv6Response, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "releaseFloatingIPv6",
+		Query:  releaseFloatingIPv6_Operation,
+		Variables: &__releaseFloatingIPv6Input{
+			Id:        id,
+			ProjectId: projectId,
+		},
+	}
+
+	data_ = &releaseFloatingIPv6Response{}
 	resp_ := &graphql.Response{Data: data_}
 
 	err_ = client_.MakeRequest(
@@ -5222,6 +6650,45 @@ func removeVmsFromLoadBalancerBackend(
 	}
 
 	data_ = &removeVmsFromLoadBalancerBackendResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The mutation executed by setInstanceAllowedSources.
+const setInstanceAllowedSources_Operation = `
+mutation setInstanceAllowedSources ($projectId: UUID!, $instanceId: UUID!, $allowedSources: [String!]!) {
+	setInstanceAllowedSources(projectId: $projectId, instanceId: $instanceId, allowedSources: $allowedSources) {
+		code
+		err
+	}
+}
+`
+
+func setInstanceAllowedSources(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	projectId string,
+	instanceId string,
+	allowedSources []string,
+) (data_ *setInstanceAllowedSourcesResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "setInstanceAllowedSources",
+		Query:  setInstanceAllowedSources_Operation,
+		Variables: &__setInstanceAllowedSourcesInput{
+			ProjectId:      projectId,
+			InstanceId:     instanceId,
+			AllowedSources: allowedSources,
+		},
+	}
+
+	data_ = &setInstanceAllowedSourcesResponse{}
 	resp_ := &graphql.Response{Data: data_}
 
 	err_ = client_.MakeRequest(

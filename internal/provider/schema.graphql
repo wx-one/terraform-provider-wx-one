@@ -110,6 +110,10 @@ type FloatingIPResponse {
   err: String
   msg: W1FloatingIP
 }
+type FloatingIPv6AttachmentResponse {
+  code: Int!
+  err: String
+}
 enum HealthCheckProtocol {
   http
   tcp
@@ -221,6 +225,14 @@ type Mutation {
   createKey(name: String!, projectId: UUID, publicKey: String, projectWide: Boolean = false): W1KeyResponse
   updateKey(id: UUID!, projectId: UUID, name: String!): W1KeyResponse
   deleteKey(id: UUID!, projectId: UUID): Response
+  createVolume(name: String!, projectId: UUID!, size: Int!, volumeType: W1VolumeType!): W1VolumeResponse
+  deleteVolume(id: UUID!, projectId: UUID!): Response
+  extendVolume(id: UUID, projectId: UUID!, size: Int!): W1VolumeResponse
+  attachInstanceNetwork(projectId: UUID!, instanceId: UUID!, networkId: UUID!, subnetId: UUID): W1InstanceNetworkAttachResponse
+  setInstanceAllowedSources(projectId: UUID!, instanceId: UUID!, nicId: UUID, allowedSources: [String!]!): W1NicAllowedSourcesResponse
+  detachInstanceNetwork(projectId: UUID!, id: UUID!): Response
+  attachVolumeToInstance(id: UUID!, projectId: UUID!, instanceId: UUID!, device: String!): Response
+  detachVolumeFromInstance(id: UUID!, projectId: UUID!, instanceId: UUID!): Response
   setSecurityGroup(id: UUID!, name: String!, description: String, projectId: UUID!, rules: [W1SecurityGroupRuleInput]): W1SecurityGroupResponse
   createSecurityGroup(name: String!, description: String, projectId: UUID!, rules: [W1SecurityGroupRuleInput]): W1SecurityGroupResponse
   deleteSecurityGroup(id: UUID!, projectId: UUID!): Response
@@ -238,6 +250,10 @@ type Mutation {
   createLoadBalancerRule(projectId: UUID!, loadBalancerFrontendIPId: UUID!, loadBalancerBackendId: UUID!, frontendPort: Int!, backendPort: Int, algorithm: AlgorithmType): LoadBalancerRuleResponse
   deleteLoadBalancerRule(id: UUID!, projectId: UUID!): Response
   deleteFloatingIP(id: UUID!, projectId: UUID!): Response
+  allocateFloatingIPv6(projectId: UUID!): FloatingIPResponse
+  releaseFloatingIPv6(id: UUID!, projectId: UUID!): Response
+  attachFloatingIPv6(id: UUID!, projectId: UUID!, instanceId: UUID!): FloatingIPv6AttachmentResponse
+  detachFloatingIPv6(id: UUID!, projectId: UUID!): Response
   createFloatingGroup(id: UUID!, projectId: UUID!, vms: [FloatingGroupVmInput], natToVmsPrivateIp: Boolean, attach: Boolean): FloatingGroupResponse
   deleteFloatingGroupByFloatingIpIdAndInstanceId(projectId: UUID!, floatingIpId: UUID!, instanceId: UUID!): Response
   createDomainZone(projectId: UUID!, domain: String!): DnsZoneResponse
@@ -273,6 +289,10 @@ type Query {
   getFlavorByName(name: String!): FlavorResponse
   getInstance(id: UUID, name: String, projectId: UUID!): W1InstanceResponse
   getNetwork(id: UUID!, projectId: UUID!): W1NetworkResponse
+  getVolume(id: UUID, name: String, projectId: UUID!): W1VolumeResponse
+  getVolumeAttachment(id: UUID!, projectId: UUID!): W1VolumeAttachmentResponse
+  getInstanceNetworks(projectId: UUID!, instanceId: UUID!): W1InstanceNetworksResponse
+  getInstanceAllowedSources(projectId: UUID!, instanceId: UUID!): W1InstanceAllowedSourcesResponse
   getImageList(projectId: UUID!, pagination: PaginationInput, ready: Boolean): W1ImageListResponse
   getKey(id: UUID, projectId: UUID, name: String, projectWide: Boolean): W1KeyResponse
   getDefaultProject: ProjectResponse
@@ -343,6 +363,38 @@ type W1Instance {
   properties: JSON
   flavorId: UUID
 }
+type W1InstanceAllowedSources {
+  nics: [W1InstanceNicAllowedSources]
+}
+type W1InstanceAllowedSourcesResponse {
+  code: Int!
+  err: String
+  msg: W1InstanceAllowedSources
+}
+type W1InstanceNetwork {
+  id: UUID!
+  networkId: UUID
+  addresses: [String]
+  vlan: Int
+  guestConfig: String
+}
+type W1InstanceNetworkAttachResponse {
+  code: Int!
+  err: String
+  msg: W1InstanceNetworkAttachResult
+}
+type W1InstanceNetworkAttachResult {
+  id: UUID
+}
+type W1InstanceNetworksResponse {
+  code: Int!
+  err: String
+  msg: [W1InstanceNetwork]
+}
+type W1InstanceNicAllowedSources {
+  nicId: UUID
+  allowedSources: [W1NicAllowedSource]
+}
 type W1InstanceResponse {
   code: Int!
   err: String
@@ -371,6 +423,13 @@ type W1NetworkResponse {
   code: Int!
   err: String
   msg: W1Network
+}
+type W1NicAllowedSource {
+  cidr: String!
+}
+type W1NicAllowedSourcesResponse {
+  code: Int!
+  err: String
 }
 type W1SecurityGroup {
   id: UUID!
@@ -422,4 +481,26 @@ enum W1SevType {
 enum W1UserDataMode {
   deepmerge
   override
+}
+type W1Volume {
+  id: UUID!
+  name: String!
+  size: Int!
+  volumeType: W1VolumeType!
+  device: String
+}
+type W1VolumeAttachmentResponse {
+  code: Int!
+  err: String
+  msg: W1Instance
+}
+type W1VolumeResponse {
+  code: Int!
+  err: String
+  msg: W1Volume
+}
+enum W1VolumeType {
+  ssd
+  nvme_ssd
+  super_disk
 }

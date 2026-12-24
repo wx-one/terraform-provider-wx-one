@@ -334,5 +334,11 @@ func (p *wxOneProvider) Resources(_ context.Context) []func() resource.Resource 
 		NewDNSZoneResource,
 		NewDNSRecordResource,
 		NewLoadBalancerResource,
+		NewVolumeResource,
+		NewVolumeAttachmentResource,
+		NewInstanceNetworkResource,
+		NewInstanceAllowedSourcesResource,
+		NewFloatingIPv6Resource,
+		NewFloatingIPv6AttachmentResource,
 	}
 }
