@@ -8,6 +8,57 @@ input BootDiskInput {
   id: UUID!
   reprovision: Boolean!
 }
+type DnsDnssec {
+  enabled: Boolean
+}
+type DnsDnssecResponse {
+  code: Int!
+  err: String
+  msg: DnsDnssec
+}
+type DnsDomainZone {
+  id: UUID
+  domain: String
+  ns1: String
+  ns2: String
+  status: String
+  dnssecEnabled: Boolean
+  dnssecData: JSON
+}
+type DnsRRset {
+  name: String
+  type: String
+  ttl: Int
+  records: [String]
+}
+type DnsRecordListResponse {
+  code: Int!
+  err: String
+  msg: [DnsRRset]
+}
+type DnsRecordResponse {
+  code: Int!
+  err: String
+  msg: DnsRRset
+}
+enum DnsRecordType {
+  A
+  AAAA
+  CNAME
+  TXT
+  MX
+  NS
+  SRV
+  CAA
+  NAPTR
+  SSHFP
+  TLSA
+}
+type DnsZoneResponse {
+  code: Int!
+  err: String
+  msg: DnsDomainZone
+}
 scalar Email
 enum EtherType {
   IPv4
@@ -103,6 +154,12 @@ type Mutation {
   deleteFloatingIP(id: UUID!, projectId: UUID!): Response
   createFloatingGroup(id: UUID!, projectId: UUID!, vms: [FloatingGroupVmInput], natToVmsPrivateIp: Boolean, attach: Boolean): FloatingGroupResponse
   deleteFloatingGroupByFloatingIpIdAndInstanceId(projectId: UUID!, floatingIpId: UUID!, instanceId: UUID!): Response
+  createDomainZone(projectId: UUID!, domain: String!): DnsZoneResponse
+  upsertDomainZoneRRset(projectId: UUID!, zoneId: UUID!, name: String!, type: DnsRecordType!, ttl: Int, records: [String!]!, add: Boolean): DnsRecordResponse
+  deleteDomainZoneRRset(projectId: UUID!, zoneId: UUID!, name: String!, type: DnsRecordType!, records: [String!]!): DnsRecordResponse
+  deleteDomainZone(id: UUID!, projectId: UUID!): Response
+  enableDnssecForDomainZone(projectId: UUID!, zoneId: UUID!): DnsDnssecResponse
+  disableDnssecForDomainZone(projectId: UUID!, zoneId: UUID!): DnsDnssecResponse
 }
 input PaginationInput {
   cursor: String
@@ -135,6 +192,8 @@ type Query {
   getDefaultProject: ProjectResponse
   getFloatingIP(id: UUID!, projectId: UUID!): FloatingIPResponse
   getFloatingIPAttachment(id: UUID!, projectId: UUID!): FloatingIPAttachmentResponse
+  getDomainZone(projectId: UUID!, id: UUID!): DnsZoneResponse
+  getDomainZoneRecords(projectId: UUID!, zoneId: UUID!): DnsRecordListResponse
 }
 type Response {
   code: Int!

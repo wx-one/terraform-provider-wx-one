@@ -99,6 +99,7 @@ func setCookiesMiddleware(next http.RoundTripper, cookie string) http.RoundTripp
 type WxOneClients struct {
 	httpClient    *resty.Client
 	graphqlClient graphql.Client
+	locks         keyedLocks
 }
 
 // Configure prepares a WX-One API client for data sources and resources.
@@ -330,5 +331,7 @@ func (p *wxOneProvider) Resources(_ context.Context) []func() resource.Resource 
 		NewInstanceResource,
 		NewFloatingIPResource,
 		NewFloatingIPGroupResource,
+		NewDNSZoneResource,
+		NewDNSRecordResource,
 	}
 }

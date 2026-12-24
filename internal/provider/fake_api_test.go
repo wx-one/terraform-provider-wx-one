@@ -36,6 +36,8 @@ type fakeAPI struct {
 	keys      map[string]object
 	floating  map[string]object
 	attached  map[string]object
+	zones     map[string]object
+	records   map[string][]object
 	// fail returns the error to answer an operation with, nil for none
 	fail func(operation string) *fakeError
 }
@@ -63,6 +65,8 @@ func newFakeAPI(t *testing.T) *fakeAPI {
 		keys:      map[string]object{},
 		floating:  map[string]object{},
 		attached:  map[string]object{},
+		zones:     map[string]object{},
+		records:   map[string][]object{},
 	}
 
 	mux := http.NewServeMux()
@@ -279,6 +283,9 @@ func (f *fakeAPI) answer(operation string, v object) (any, *fakeError) {
 		return ok("")
 	}
 
+	if answer, failed, found := f.answerDNS(operation, v); found {
+		return answer, failed
+	}
 	return nil, &fakeError{Code: "BAD_REQUEST", Message: "unknown operation " + operation}
 }
 

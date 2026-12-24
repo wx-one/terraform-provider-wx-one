@@ -26,6 +26,36 @@ var AllAvailabilityZone = []AvailabilityZone{
 	AvailabilityZoneWxDus,
 }
 
+type DnsRecordType string
+
+const (
+	DnsRecordTypeA     DnsRecordType = "A"
+	DnsRecordTypeAaaa  DnsRecordType = "AAAA"
+	DnsRecordTypeCname DnsRecordType = "CNAME"
+	DnsRecordTypeTxt   DnsRecordType = "TXT"
+	DnsRecordTypeMx    DnsRecordType = "MX"
+	DnsRecordTypeNs    DnsRecordType = "NS"
+	DnsRecordTypeSrv   DnsRecordType = "SRV"
+	DnsRecordTypeCaa   DnsRecordType = "CAA"
+	DnsRecordTypeNaptr DnsRecordType = "NAPTR"
+	DnsRecordTypeSshfp DnsRecordType = "SSHFP"
+	DnsRecordTypeTlsa  DnsRecordType = "TLSA"
+)
+
+var AllDnsRecordType = []DnsRecordType{
+	DnsRecordTypeA,
+	DnsRecordTypeAaaa,
+	DnsRecordTypeCname,
+	DnsRecordTypeTxt,
+	DnsRecordTypeMx,
+	DnsRecordTypeNs,
+	DnsRecordTypeSrv,
+	DnsRecordTypeCaa,
+	DnsRecordTypeNaptr,
+	DnsRecordTypeSshfp,
+	DnsRecordTypeTlsa,
+}
+
 type EtherType string
 
 const (
@@ -302,6 +332,18 @@ func (v *__assignSecurityGroupInput) GetVmId() *string { return v.VmId }
 // GetSubnetId returns __assignSecurityGroupInput.SubnetId, and is useful for accessing the field via an interface.
 func (v *__assignSecurityGroupInput) GetSubnetId() *string { return v.SubnetId }
 
+// __createDomainZoneInput is used internally by genqlient
+type __createDomainZoneInput struct {
+	ProjectId string `json:"projectId"`
+	Domain    string `json:"domain"`
+}
+
+// GetProjectId returns __createDomainZoneInput.ProjectId, and is useful for accessing the field via an interface.
+func (v *__createDomainZoneInput) GetProjectId() string { return v.ProjectId }
+
+// GetDomain returns __createDomainZoneInput.Domain, and is useful for accessing the field via an interface.
+func (v *__createDomainZoneInput) GetDomain() string { return v.Domain }
+
 // __createFloatingGroupInput is used internally by genqlient
 type __createFloatingGroupInput struct {
 	Id                string                  `json:"id"`
@@ -442,6 +484,42 @@ func (v *__createSecurityGroupInput) GetDescription() *string { return v.Descrip
 // GetRules returns __createSecurityGroupInput.Rules, and is useful for accessing the field via an interface.
 func (v *__createSecurityGroupInput) GetRules() []*W1SecurityGroupRuleInput { return v.Rules }
 
+// __deleteDomainZoneInput is used internally by genqlient
+type __deleteDomainZoneInput struct {
+	Id        string `json:"id"`
+	ProjectId string `json:"projectId"`
+}
+
+// GetId returns __deleteDomainZoneInput.Id, and is useful for accessing the field via an interface.
+func (v *__deleteDomainZoneInput) GetId() string { return v.Id }
+
+// GetProjectId returns __deleteDomainZoneInput.ProjectId, and is useful for accessing the field via an interface.
+func (v *__deleteDomainZoneInput) GetProjectId() string { return v.ProjectId }
+
+// __deleteDomainZoneRRsetInput is used internally by genqlient
+type __deleteDomainZoneRRsetInput struct {
+	ProjectId  string        `json:"projectId"`
+	ZoneId     string        `json:"zoneId"`
+	Name       string        `json:"name"`
+	RecordType DnsRecordType `json:"recordType"`
+	Records    []string      `json:"records"`
+}
+
+// GetProjectId returns __deleteDomainZoneRRsetInput.ProjectId, and is useful for accessing the field via an interface.
+func (v *__deleteDomainZoneRRsetInput) GetProjectId() string { return v.ProjectId }
+
+// GetZoneId returns __deleteDomainZoneRRsetInput.ZoneId, and is useful for accessing the field via an interface.
+func (v *__deleteDomainZoneRRsetInput) GetZoneId() string { return v.ZoneId }
+
+// GetName returns __deleteDomainZoneRRsetInput.Name, and is useful for accessing the field via an interface.
+func (v *__deleteDomainZoneRRsetInput) GetName() string { return v.Name }
+
+// GetRecordType returns __deleteDomainZoneRRsetInput.RecordType, and is useful for accessing the field via an interface.
+func (v *__deleteDomainZoneRRsetInput) GetRecordType() DnsRecordType { return v.RecordType }
+
+// GetRecords returns __deleteDomainZoneRRsetInput.Records, and is useful for accessing the field via an interface.
+func (v *__deleteDomainZoneRRsetInput) GetRecords() []string { return v.Records }
+
 // __deleteFloatingGroupByFloatingIpIdAndInstanceIdInput is used internally by genqlient
 type __deleteFloatingGroupByFloatingIpIdAndInstanceIdInput struct {
 	ProjectId    string `json:"projectId"`
@@ -535,6 +613,54 @@ func (v *__detachSecurityGroupInput) GetId() string { return v.Id }
 
 // GetProjectId returns __detachSecurityGroupInput.ProjectId, and is useful for accessing the field via an interface.
 func (v *__detachSecurityGroupInput) GetProjectId() string { return v.ProjectId }
+
+// __disableDnssecForDomainZoneInput is used internally by genqlient
+type __disableDnssecForDomainZoneInput struct {
+	ProjectId string `json:"projectId"`
+	ZoneId    string `json:"zoneId"`
+}
+
+// GetProjectId returns __disableDnssecForDomainZoneInput.ProjectId, and is useful for accessing the field via an interface.
+func (v *__disableDnssecForDomainZoneInput) GetProjectId() string { return v.ProjectId }
+
+// GetZoneId returns __disableDnssecForDomainZoneInput.ZoneId, and is useful for accessing the field via an interface.
+func (v *__disableDnssecForDomainZoneInput) GetZoneId() string { return v.ZoneId }
+
+// __enableDnssecForDomainZoneInput is used internally by genqlient
+type __enableDnssecForDomainZoneInput struct {
+	ProjectId string `json:"projectId"`
+	ZoneId    string `json:"zoneId"`
+}
+
+// GetProjectId returns __enableDnssecForDomainZoneInput.ProjectId, and is useful for accessing the field via an interface.
+func (v *__enableDnssecForDomainZoneInput) GetProjectId() string { return v.ProjectId }
+
+// GetZoneId returns __enableDnssecForDomainZoneInput.ZoneId, and is useful for accessing the field via an interface.
+func (v *__enableDnssecForDomainZoneInput) GetZoneId() string { return v.ZoneId }
+
+// __getDomainZoneInput is used internally by genqlient
+type __getDomainZoneInput struct {
+	Id        string `json:"id"`
+	ProjectId string `json:"projectId"`
+}
+
+// GetId returns __getDomainZoneInput.Id, and is useful for accessing the field via an interface.
+func (v *__getDomainZoneInput) GetId() string { return v.Id }
+
+// GetProjectId returns __getDomainZoneInput.ProjectId, and is useful for accessing the field via an interface.
+func (v *__getDomainZoneInput) GetProjectId() string { return v.ProjectId }
+
+// __getDomainZoneRecordsInput is used internally by genqlient
+type __getDomainZoneRecordsInput struct {
+	ProjectId string `json:"projectId"`
+	ZoneId    string `json:"zoneId"`
+}
+
+// GetProjectId returns __getDomainZoneRecordsInput.ProjectId, and is useful for accessing the field via an interface.
+func (v *__getDomainZoneRecordsInput) GetProjectId() string { return v.ProjectId }
+
+// GetZoneId returns __getDomainZoneRecordsInput.ZoneId, and is useful for accessing the field via an interface.
+func (v *__getDomainZoneRecordsInput) GetZoneId() string { return v.ZoneId }
 
 // __getFlavorByNameInput is used internally by genqlient
 type __getFlavorByNameInput struct {
@@ -708,6 +834,34 @@ func (v *__updateNetworkInput) GetProjectId() *string { return v.ProjectId }
 // GetName returns __updateNetworkInput.Name, and is useful for accessing the field via an interface.
 func (v *__updateNetworkInput) GetName() string { return v.Name }
 
+// __upsertDomainZoneRRsetInput is used internally by genqlient
+type __upsertDomainZoneRRsetInput struct {
+	ProjectId  string        `json:"projectId"`
+	ZoneId     string        `json:"zoneId"`
+	Name       string        `json:"name"`
+	RecordType DnsRecordType `json:"recordType"`
+	Ttl        *int          `json:"ttl,omitempty"`
+	Records    []string      `json:"records"`
+}
+
+// GetProjectId returns __upsertDomainZoneRRsetInput.ProjectId, and is useful for accessing the field via an interface.
+func (v *__upsertDomainZoneRRsetInput) GetProjectId() string { return v.ProjectId }
+
+// GetZoneId returns __upsertDomainZoneRRsetInput.ZoneId, and is useful for accessing the field via an interface.
+func (v *__upsertDomainZoneRRsetInput) GetZoneId() string { return v.ZoneId }
+
+// GetName returns __upsertDomainZoneRRsetInput.Name, and is useful for accessing the field via an interface.
+func (v *__upsertDomainZoneRRsetInput) GetName() string { return v.Name }
+
+// GetRecordType returns __upsertDomainZoneRRsetInput.RecordType, and is useful for accessing the field via an interface.
+func (v *__upsertDomainZoneRRsetInput) GetRecordType() DnsRecordType { return v.RecordType }
+
+// GetTtl returns __upsertDomainZoneRRsetInput.Ttl, and is useful for accessing the field via an interface.
+func (v *__upsertDomainZoneRRsetInput) GetTtl() *int { return v.Ttl }
+
+// GetRecords returns __upsertDomainZoneRRsetInput.Records, and is useful for accessing the field via an interface.
+func (v *__upsertDomainZoneRRsetInput) GetRecords() []string { return v.Records }
+
 // addIPv6ToNetworkAddIPv6ToNetworkW1NetworkResponse includes the requested fields of the GraphQL type W1NetworkResponse.
 type addIPv6ToNetworkAddIPv6ToNetworkW1NetworkResponse struct {
 	Code int                                                            `json:"code"`
@@ -784,6 +938,80 @@ type assignSecurityGroupResponse struct {
 // GetCreateSecurityGroupAssociation returns assignSecurityGroupResponse.CreateSecurityGroupAssociation, and is useful for accessing the field via an interface.
 func (v *assignSecurityGroupResponse) GetCreateSecurityGroupAssociation() *assignSecurityGroupCreateSecurityGroupAssociationW1SecurityGroupAssociationResponse {
 	return v.CreateSecurityGroupAssociation
+}
+
+// createDomainZoneCreateDomainZoneDnsZoneResponse includes the requested fields of the GraphQL type DnsZoneResponse.
+type createDomainZoneCreateDomainZoneDnsZoneResponse struct {
+	Code int                                                              `json:"code"`
+	Err  *string                                                          `json:"err"`
+	Msg  *createDomainZoneCreateDomainZoneDnsZoneResponseMsgDnsDomainZone `json:"msg"`
+}
+
+// GetCode returns createDomainZoneCreateDomainZoneDnsZoneResponse.Code, and is useful for accessing the field via an interface.
+func (v *createDomainZoneCreateDomainZoneDnsZoneResponse) GetCode() int { return v.Code }
+
+// GetErr returns createDomainZoneCreateDomainZoneDnsZoneResponse.Err, and is useful for accessing the field via an interface.
+func (v *createDomainZoneCreateDomainZoneDnsZoneResponse) GetErr() *string { return v.Err }
+
+// GetMsg returns createDomainZoneCreateDomainZoneDnsZoneResponse.Msg, and is useful for accessing the field via an interface.
+func (v *createDomainZoneCreateDomainZoneDnsZoneResponse) GetMsg() *createDomainZoneCreateDomainZoneDnsZoneResponseMsgDnsDomainZone {
+	return v.Msg
+}
+
+// createDomainZoneCreateDomainZoneDnsZoneResponseMsgDnsDomainZone includes the requested fields of the GraphQL type DnsDomainZone.
+type createDomainZoneCreateDomainZoneDnsZoneResponseMsgDnsDomainZone struct {
+	Id            *string          `json:"id"`
+	Domain        *string          `json:"domain"`
+	Ns1           *string          `json:"ns1"`
+	Ns2           *string          `json:"ns2"`
+	Status        *string          `json:"status"`
+	DnssecEnabled *bool            `json:"dnssecEnabled"`
+	DnssecData    *json.RawMessage `json:"dnssecData"`
+}
+
+// GetId returns createDomainZoneCreateDomainZoneDnsZoneResponseMsgDnsDomainZone.Id, and is useful for accessing the field via an interface.
+func (v *createDomainZoneCreateDomainZoneDnsZoneResponseMsgDnsDomainZone) GetId() *string {
+	return v.Id
+}
+
+// GetDomain returns createDomainZoneCreateDomainZoneDnsZoneResponseMsgDnsDomainZone.Domain, and is useful for accessing the field via an interface.
+func (v *createDomainZoneCreateDomainZoneDnsZoneResponseMsgDnsDomainZone) GetDomain() *string {
+	return v.Domain
+}
+
+// GetNs1 returns createDomainZoneCreateDomainZoneDnsZoneResponseMsgDnsDomainZone.Ns1, and is useful for accessing the field via an interface.
+func (v *createDomainZoneCreateDomainZoneDnsZoneResponseMsgDnsDomainZone) GetNs1() *string {
+	return v.Ns1
+}
+
+// GetNs2 returns createDomainZoneCreateDomainZoneDnsZoneResponseMsgDnsDomainZone.Ns2, and is useful for accessing the field via an interface.
+func (v *createDomainZoneCreateDomainZoneDnsZoneResponseMsgDnsDomainZone) GetNs2() *string {
+	return v.Ns2
+}
+
+// GetStatus returns createDomainZoneCreateDomainZoneDnsZoneResponseMsgDnsDomainZone.Status, and is useful for accessing the field via an interface.
+func (v *createDomainZoneCreateDomainZoneDnsZoneResponseMsgDnsDomainZone) GetStatus() *string {
+	return v.Status
+}
+
+// GetDnssecEnabled returns createDomainZoneCreateDomainZoneDnsZoneResponseMsgDnsDomainZone.DnssecEnabled, and is useful for accessing the field via an interface.
+func (v *createDomainZoneCreateDomainZoneDnsZoneResponseMsgDnsDomainZone) GetDnssecEnabled() *bool {
+	return v.DnssecEnabled
+}
+
+// GetDnssecData returns createDomainZoneCreateDomainZoneDnsZoneResponseMsgDnsDomainZone.DnssecData, and is useful for accessing the field via an interface.
+func (v *createDomainZoneCreateDomainZoneDnsZoneResponseMsgDnsDomainZone) GetDnssecData() *json.RawMessage {
+	return v.DnssecData
+}
+
+// createDomainZoneResponse is returned by createDomainZone on success.
+type createDomainZoneResponse struct {
+	CreateDomainZone *createDomainZoneCreateDomainZoneDnsZoneResponse `json:"createDomainZone"`
+}
+
+// GetCreateDomainZone returns createDomainZoneResponse.CreateDomainZone, and is useful for accessing the field via an interface.
+func (v *createDomainZoneResponse) GetCreateDomainZone() *createDomainZoneCreateDomainZoneDnsZoneResponse {
+	return v.CreateDomainZone
 }
 
 // createFloatingGroupCreateFloatingGroupFloatingGroupResponse includes the requested fields of the GraphQL type FloatingGroupResponse.
@@ -1146,6 +1374,70 @@ func (v *createSecurityGroupResponse) GetCreateSecurityGroup() *createSecurityGr
 	return v.CreateSecurityGroup
 }
 
+// deleteDomainZoneDeleteDomainZoneResponse includes the requested fields of the GraphQL type Response.
+type deleteDomainZoneDeleteDomainZoneResponse struct {
+	Code int     `json:"code"`
+	Err  *string `json:"err"`
+	Msg  *string `json:"msg"`
+}
+
+// GetCode returns deleteDomainZoneDeleteDomainZoneResponse.Code, and is useful for accessing the field via an interface.
+func (v *deleteDomainZoneDeleteDomainZoneResponse) GetCode() int { return v.Code }
+
+// GetErr returns deleteDomainZoneDeleteDomainZoneResponse.Err, and is useful for accessing the field via an interface.
+func (v *deleteDomainZoneDeleteDomainZoneResponse) GetErr() *string { return v.Err }
+
+// GetMsg returns deleteDomainZoneDeleteDomainZoneResponse.Msg, and is useful for accessing the field via an interface.
+func (v *deleteDomainZoneDeleteDomainZoneResponse) GetMsg() *string { return v.Msg }
+
+// deleteDomainZoneRRsetDeleteDomainZoneRRsetDnsRecordResponse includes the requested fields of the GraphQL type DnsRecordResponse.
+type deleteDomainZoneRRsetDeleteDomainZoneRRsetDnsRecordResponse struct {
+	Code int                                                                     `json:"code"`
+	Err  *string                                                                 `json:"err"`
+	Msg  *deleteDomainZoneRRsetDeleteDomainZoneRRsetDnsRecordResponseMsgDnsRRset `json:"msg"`
+}
+
+// GetCode returns deleteDomainZoneRRsetDeleteDomainZoneRRsetDnsRecordResponse.Code, and is useful for accessing the field via an interface.
+func (v *deleteDomainZoneRRsetDeleteDomainZoneRRsetDnsRecordResponse) GetCode() int { return v.Code }
+
+// GetErr returns deleteDomainZoneRRsetDeleteDomainZoneRRsetDnsRecordResponse.Err, and is useful for accessing the field via an interface.
+func (v *deleteDomainZoneRRsetDeleteDomainZoneRRsetDnsRecordResponse) GetErr() *string { return v.Err }
+
+// GetMsg returns deleteDomainZoneRRsetDeleteDomainZoneRRsetDnsRecordResponse.Msg, and is useful for accessing the field via an interface.
+func (v *deleteDomainZoneRRsetDeleteDomainZoneRRsetDnsRecordResponse) GetMsg() *deleteDomainZoneRRsetDeleteDomainZoneRRsetDnsRecordResponseMsgDnsRRset {
+	return v.Msg
+}
+
+// deleteDomainZoneRRsetDeleteDomainZoneRRsetDnsRecordResponseMsgDnsRRset includes the requested fields of the GraphQL type DnsRRset.
+type deleteDomainZoneRRsetDeleteDomainZoneRRsetDnsRecordResponseMsgDnsRRset struct {
+	Name *string `json:"name"`
+}
+
+// GetName returns deleteDomainZoneRRsetDeleteDomainZoneRRsetDnsRecordResponseMsgDnsRRset.Name, and is useful for accessing the field via an interface.
+func (v *deleteDomainZoneRRsetDeleteDomainZoneRRsetDnsRecordResponseMsgDnsRRset) GetName() *string {
+	return v.Name
+}
+
+// deleteDomainZoneRRsetResponse is returned by deleteDomainZoneRRset on success.
+type deleteDomainZoneRRsetResponse struct {
+	DeleteDomainZoneRRset *deleteDomainZoneRRsetDeleteDomainZoneRRsetDnsRecordResponse `json:"deleteDomainZoneRRset"`
+}
+
+// GetDeleteDomainZoneRRset returns deleteDomainZoneRRsetResponse.DeleteDomainZoneRRset, and is useful for accessing the field via an interface.
+func (v *deleteDomainZoneRRsetResponse) GetDeleteDomainZoneRRset() *deleteDomainZoneRRsetDeleteDomainZoneRRsetDnsRecordResponse {
+	return v.DeleteDomainZoneRRset
+}
+
+// deleteDomainZoneResponse is returned by deleteDomainZone on success.
+type deleteDomainZoneResponse struct {
+	DeleteDomainZone *deleteDomainZoneDeleteDomainZoneResponse `json:"deleteDomainZone"`
+}
+
+// GetDeleteDomainZone returns deleteDomainZoneResponse.DeleteDomainZone, and is useful for accessing the field via an interface.
+func (v *deleteDomainZoneResponse) GetDeleteDomainZone() *deleteDomainZoneDeleteDomainZoneResponse {
+	return v.DeleteDomainZone
+}
+
 // deleteFloatingGroupByFloatingIpIdAndInstanceIdDeleteFloatingGroupByFloatingIpIdAndInstanceIdResponse includes the requested fields of the GraphQL type Response.
 type deleteFloatingGroupByFloatingIpIdAndInstanceIdDeleteFloatingGroupByFloatingIpIdAndInstanceIdResponse struct {
 	Err  *string `json:"err"`
@@ -1328,6 +1620,90 @@ func (v *detachSecurityGroupResponse) GetDeleteSecurityGroupAssociation() *detac
 	return v.DeleteSecurityGroupAssociation
 }
 
+// disableDnssecForDomainZoneDisableDnssecForDomainZoneDnsDnssecResponse includes the requested fields of the GraphQL type DnsDnssecResponse.
+type disableDnssecForDomainZoneDisableDnssecForDomainZoneDnsDnssecResponse struct {
+	Code int                                                                                `json:"code"`
+	Err  *string                                                                            `json:"err"`
+	Msg  *disableDnssecForDomainZoneDisableDnssecForDomainZoneDnsDnssecResponseMsgDnsDnssec `json:"msg"`
+}
+
+// GetCode returns disableDnssecForDomainZoneDisableDnssecForDomainZoneDnsDnssecResponse.Code, and is useful for accessing the field via an interface.
+func (v *disableDnssecForDomainZoneDisableDnssecForDomainZoneDnsDnssecResponse) GetCode() int {
+	return v.Code
+}
+
+// GetErr returns disableDnssecForDomainZoneDisableDnssecForDomainZoneDnsDnssecResponse.Err, and is useful for accessing the field via an interface.
+func (v *disableDnssecForDomainZoneDisableDnssecForDomainZoneDnsDnssecResponse) GetErr() *string {
+	return v.Err
+}
+
+// GetMsg returns disableDnssecForDomainZoneDisableDnssecForDomainZoneDnsDnssecResponse.Msg, and is useful for accessing the field via an interface.
+func (v *disableDnssecForDomainZoneDisableDnssecForDomainZoneDnsDnssecResponse) GetMsg() *disableDnssecForDomainZoneDisableDnssecForDomainZoneDnsDnssecResponseMsgDnsDnssec {
+	return v.Msg
+}
+
+// disableDnssecForDomainZoneDisableDnssecForDomainZoneDnsDnssecResponseMsgDnsDnssec includes the requested fields of the GraphQL type DnsDnssec.
+type disableDnssecForDomainZoneDisableDnssecForDomainZoneDnsDnssecResponseMsgDnsDnssec struct {
+	Enabled *bool `json:"enabled"`
+}
+
+// GetEnabled returns disableDnssecForDomainZoneDisableDnssecForDomainZoneDnsDnssecResponseMsgDnsDnssec.Enabled, and is useful for accessing the field via an interface.
+func (v *disableDnssecForDomainZoneDisableDnssecForDomainZoneDnsDnssecResponseMsgDnsDnssec) GetEnabled() *bool {
+	return v.Enabled
+}
+
+// disableDnssecForDomainZoneResponse is returned by disableDnssecForDomainZone on success.
+type disableDnssecForDomainZoneResponse struct {
+	DisableDnssecForDomainZone *disableDnssecForDomainZoneDisableDnssecForDomainZoneDnsDnssecResponse `json:"disableDnssecForDomainZone"`
+}
+
+// GetDisableDnssecForDomainZone returns disableDnssecForDomainZoneResponse.DisableDnssecForDomainZone, and is useful for accessing the field via an interface.
+func (v *disableDnssecForDomainZoneResponse) GetDisableDnssecForDomainZone() *disableDnssecForDomainZoneDisableDnssecForDomainZoneDnsDnssecResponse {
+	return v.DisableDnssecForDomainZone
+}
+
+// enableDnssecForDomainZoneEnableDnssecForDomainZoneDnsDnssecResponse includes the requested fields of the GraphQL type DnsDnssecResponse.
+type enableDnssecForDomainZoneEnableDnssecForDomainZoneDnsDnssecResponse struct {
+	Code int                                                                              `json:"code"`
+	Err  *string                                                                          `json:"err"`
+	Msg  *enableDnssecForDomainZoneEnableDnssecForDomainZoneDnsDnssecResponseMsgDnsDnssec `json:"msg"`
+}
+
+// GetCode returns enableDnssecForDomainZoneEnableDnssecForDomainZoneDnsDnssecResponse.Code, and is useful for accessing the field via an interface.
+func (v *enableDnssecForDomainZoneEnableDnssecForDomainZoneDnsDnssecResponse) GetCode() int {
+	return v.Code
+}
+
+// GetErr returns enableDnssecForDomainZoneEnableDnssecForDomainZoneDnsDnssecResponse.Err, and is useful for accessing the field via an interface.
+func (v *enableDnssecForDomainZoneEnableDnssecForDomainZoneDnsDnssecResponse) GetErr() *string {
+	return v.Err
+}
+
+// GetMsg returns enableDnssecForDomainZoneEnableDnssecForDomainZoneDnsDnssecResponse.Msg, and is useful for accessing the field via an interface.
+func (v *enableDnssecForDomainZoneEnableDnssecForDomainZoneDnsDnssecResponse) GetMsg() *enableDnssecForDomainZoneEnableDnssecForDomainZoneDnsDnssecResponseMsgDnsDnssec {
+	return v.Msg
+}
+
+// enableDnssecForDomainZoneEnableDnssecForDomainZoneDnsDnssecResponseMsgDnsDnssec includes the requested fields of the GraphQL type DnsDnssec.
+type enableDnssecForDomainZoneEnableDnssecForDomainZoneDnsDnssecResponseMsgDnsDnssec struct {
+	Enabled *bool `json:"enabled"`
+}
+
+// GetEnabled returns enableDnssecForDomainZoneEnableDnssecForDomainZoneDnsDnssecResponseMsgDnsDnssec.Enabled, and is useful for accessing the field via an interface.
+func (v *enableDnssecForDomainZoneEnableDnssecForDomainZoneDnsDnssecResponseMsgDnsDnssec) GetEnabled() *bool {
+	return v.Enabled
+}
+
+// enableDnssecForDomainZoneResponse is returned by enableDnssecForDomainZone on success.
+type enableDnssecForDomainZoneResponse struct {
+	EnableDnssecForDomainZone *enableDnssecForDomainZoneEnableDnssecForDomainZoneDnsDnssecResponse `json:"enableDnssecForDomainZone"`
+}
+
+// GetEnableDnssecForDomainZone returns enableDnssecForDomainZoneResponse.EnableDnssecForDomainZone, and is useful for accessing the field via an interface.
+func (v *enableDnssecForDomainZoneResponse) GetEnableDnssecForDomainZone() *enableDnssecForDomainZoneEnableDnssecForDomainZoneDnsDnssecResponse {
+	return v.EnableDnssecForDomainZone
+}
+
 // getDefaultProjectGetDefaultProjectProjectResponse includes the requested fields of the GraphQL type ProjectResponse.
 type getDefaultProjectGetDefaultProjectProjectResponse struct {
 	Code int                                                          `json:"code"`
@@ -1368,6 +1744,132 @@ type getDefaultProjectResponse struct {
 // GetGetDefaultProject returns getDefaultProjectResponse.GetDefaultProject, and is useful for accessing the field via an interface.
 func (v *getDefaultProjectResponse) GetGetDefaultProject() *getDefaultProjectGetDefaultProjectProjectResponse {
 	return v.GetDefaultProject
+}
+
+// getDomainZoneGetDomainZoneDnsZoneResponse includes the requested fields of the GraphQL type DnsZoneResponse.
+type getDomainZoneGetDomainZoneDnsZoneResponse struct {
+	Code int                                                        `json:"code"`
+	Err  *string                                                    `json:"err"`
+	Msg  *getDomainZoneGetDomainZoneDnsZoneResponseMsgDnsDomainZone `json:"msg"`
+}
+
+// GetCode returns getDomainZoneGetDomainZoneDnsZoneResponse.Code, and is useful for accessing the field via an interface.
+func (v *getDomainZoneGetDomainZoneDnsZoneResponse) GetCode() int { return v.Code }
+
+// GetErr returns getDomainZoneGetDomainZoneDnsZoneResponse.Err, and is useful for accessing the field via an interface.
+func (v *getDomainZoneGetDomainZoneDnsZoneResponse) GetErr() *string { return v.Err }
+
+// GetMsg returns getDomainZoneGetDomainZoneDnsZoneResponse.Msg, and is useful for accessing the field via an interface.
+func (v *getDomainZoneGetDomainZoneDnsZoneResponse) GetMsg() *getDomainZoneGetDomainZoneDnsZoneResponseMsgDnsDomainZone {
+	return v.Msg
+}
+
+// getDomainZoneGetDomainZoneDnsZoneResponseMsgDnsDomainZone includes the requested fields of the GraphQL type DnsDomainZone.
+type getDomainZoneGetDomainZoneDnsZoneResponseMsgDnsDomainZone struct {
+	Id            *string          `json:"id"`
+	Domain        *string          `json:"domain"`
+	Ns1           *string          `json:"ns1"`
+	Ns2           *string          `json:"ns2"`
+	Status        *string          `json:"status"`
+	DnssecEnabled *bool            `json:"dnssecEnabled"`
+	DnssecData    *json.RawMessage `json:"dnssecData"`
+}
+
+// GetId returns getDomainZoneGetDomainZoneDnsZoneResponseMsgDnsDomainZone.Id, and is useful for accessing the field via an interface.
+func (v *getDomainZoneGetDomainZoneDnsZoneResponseMsgDnsDomainZone) GetId() *string { return v.Id }
+
+// GetDomain returns getDomainZoneGetDomainZoneDnsZoneResponseMsgDnsDomainZone.Domain, and is useful for accessing the field via an interface.
+func (v *getDomainZoneGetDomainZoneDnsZoneResponseMsgDnsDomainZone) GetDomain() *string {
+	return v.Domain
+}
+
+// GetNs1 returns getDomainZoneGetDomainZoneDnsZoneResponseMsgDnsDomainZone.Ns1, and is useful for accessing the field via an interface.
+func (v *getDomainZoneGetDomainZoneDnsZoneResponseMsgDnsDomainZone) GetNs1() *string { return v.Ns1 }
+
+// GetNs2 returns getDomainZoneGetDomainZoneDnsZoneResponseMsgDnsDomainZone.Ns2, and is useful for accessing the field via an interface.
+func (v *getDomainZoneGetDomainZoneDnsZoneResponseMsgDnsDomainZone) GetNs2() *string { return v.Ns2 }
+
+// GetStatus returns getDomainZoneGetDomainZoneDnsZoneResponseMsgDnsDomainZone.Status, and is useful for accessing the field via an interface.
+func (v *getDomainZoneGetDomainZoneDnsZoneResponseMsgDnsDomainZone) GetStatus() *string {
+	return v.Status
+}
+
+// GetDnssecEnabled returns getDomainZoneGetDomainZoneDnsZoneResponseMsgDnsDomainZone.DnssecEnabled, and is useful for accessing the field via an interface.
+func (v *getDomainZoneGetDomainZoneDnsZoneResponseMsgDnsDomainZone) GetDnssecEnabled() *bool {
+	return v.DnssecEnabled
+}
+
+// GetDnssecData returns getDomainZoneGetDomainZoneDnsZoneResponseMsgDnsDomainZone.DnssecData, and is useful for accessing the field via an interface.
+func (v *getDomainZoneGetDomainZoneDnsZoneResponseMsgDnsDomainZone) GetDnssecData() *json.RawMessage {
+	return v.DnssecData
+}
+
+// getDomainZoneRecordsGetDomainZoneRecordsDnsRecordListResponse includes the requested fields of the GraphQL type DnsRecordListResponse.
+type getDomainZoneRecordsGetDomainZoneRecordsDnsRecordListResponse struct {
+	Code int                                                                         `json:"code"`
+	Err  *string                                                                     `json:"err"`
+	Msg  []*getDomainZoneRecordsGetDomainZoneRecordsDnsRecordListResponseMsgDnsRRset `json:"msg"`
+}
+
+// GetCode returns getDomainZoneRecordsGetDomainZoneRecordsDnsRecordListResponse.Code, and is useful for accessing the field via an interface.
+func (v *getDomainZoneRecordsGetDomainZoneRecordsDnsRecordListResponse) GetCode() int { return v.Code }
+
+// GetErr returns getDomainZoneRecordsGetDomainZoneRecordsDnsRecordListResponse.Err, and is useful for accessing the field via an interface.
+func (v *getDomainZoneRecordsGetDomainZoneRecordsDnsRecordListResponse) GetErr() *string {
+	return v.Err
+}
+
+// GetMsg returns getDomainZoneRecordsGetDomainZoneRecordsDnsRecordListResponse.Msg, and is useful for accessing the field via an interface.
+func (v *getDomainZoneRecordsGetDomainZoneRecordsDnsRecordListResponse) GetMsg() []*getDomainZoneRecordsGetDomainZoneRecordsDnsRecordListResponseMsgDnsRRset {
+	return v.Msg
+}
+
+// getDomainZoneRecordsGetDomainZoneRecordsDnsRecordListResponseMsgDnsRRset includes the requested fields of the GraphQL type DnsRRset.
+type getDomainZoneRecordsGetDomainZoneRecordsDnsRecordListResponseMsgDnsRRset struct {
+	Name    *string   `json:"name"`
+	Type    *string   `json:"type"`
+	Ttl     *int      `json:"ttl"`
+	Records []*string `json:"records"`
+}
+
+// GetName returns getDomainZoneRecordsGetDomainZoneRecordsDnsRecordListResponseMsgDnsRRset.Name, and is useful for accessing the field via an interface.
+func (v *getDomainZoneRecordsGetDomainZoneRecordsDnsRecordListResponseMsgDnsRRset) GetName() *string {
+	return v.Name
+}
+
+// GetType returns getDomainZoneRecordsGetDomainZoneRecordsDnsRecordListResponseMsgDnsRRset.Type, and is useful for accessing the field via an interface.
+func (v *getDomainZoneRecordsGetDomainZoneRecordsDnsRecordListResponseMsgDnsRRset) GetType() *string {
+	return v.Type
+}
+
+// GetTtl returns getDomainZoneRecordsGetDomainZoneRecordsDnsRecordListResponseMsgDnsRRset.Ttl, and is useful for accessing the field via an interface.
+func (v *getDomainZoneRecordsGetDomainZoneRecordsDnsRecordListResponseMsgDnsRRset) GetTtl() *int {
+	return v.Ttl
+}
+
+// GetRecords returns getDomainZoneRecordsGetDomainZoneRecordsDnsRecordListResponseMsgDnsRRset.Records, and is useful for accessing the field via an interface.
+func (v *getDomainZoneRecordsGetDomainZoneRecordsDnsRecordListResponseMsgDnsRRset) GetRecords() []*string {
+	return v.Records
+}
+
+// getDomainZoneRecordsResponse is returned by getDomainZoneRecords on success.
+type getDomainZoneRecordsResponse struct {
+	GetDomainZoneRecords *getDomainZoneRecordsGetDomainZoneRecordsDnsRecordListResponse `json:"getDomainZoneRecords"`
+}
+
+// GetGetDomainZoneRecords returns getDomainZoneRecordsResponse.GetDomainZoneRecords, and is useful for accessing the field via an interface.
+func (v *getDomainZoneRecordsResponse) GetGetDomainZoneRecords() *getDomainZoneRecordsGetDomainZoneRecordsDnsRecordListResponse {
+	return v.GetDomainZoneRecords
+}
+
+// getDomainZoneResponse is returned by getDomainZone on success.
+type getDomainZoneResponse struct {
+	GetDomainZone *getDomainZoneGetDomainZoneDnsZoneResponse `json:"getDomainZone"`
+}
+
+// GetGetDomainZone returns getDomainZoneResponse.GetDomainZone, and is useful for accessing the field via an interface.
+func (v *getDomainZoneResponse) GetGetDomainZone() *getDomainZoneGetDomainZoneDnsZoneResponse {
+	return v.GetDomainZone
 }
 
 // getFlavorByNameGetFlavorByNameFlavorResponse includes the requested fields of the GraphQL type FlavorResponse.
@@ -2193,6 +2695,44 @@ type updateNetworkUpdateNetworkW1NetworkResponseMsgW1Network struct {
 // GetId returns updateNetworkUpdateNetworkW1NetworkResponseMsgW1Network.Id, and is useful for accessing the field via an interface.
 func (v *updateNetworkUpdateNetworkW1NetworkResponseMsgW1Network) GetId() string { return v.Id }
 
+// upsertDomainZoneRRsetResponse is returned by upsertDomainZoneRRset on success.
+type upsertDomainZoneRRsetResponse struct {
+	UpsertDomainZoneRRset *upsertDomainZoneRRsetUpsertDomainZoneRRsetDnsRecordResponse `json:"upsertDomainZoneRRset"`
+}
+
+// GetUpsertDomainZoneRRset returns upsertDomainZoneRRsetResponse.UpsertDomainZoneRRset, and is useful for accessing the field via an interface.
+func (v *upsertDomainZoneRRsetResponse) GetUpsertDomainZoneRRset() *upsertDomainZoneRRsetUpsertDomainZoneRRsetDnsRecordResponse {
+	return v.UpsertDomainZoneRRset
+}
+
+// upsertDomainZoneRRsetUpsertDomainZoneRRsetDnsRecordResponse includes the requested fields of the GraphQL type DnsRecordResponse.
+type upsertDomainZoneRRsetUpsertDomainZoneRRsetDnsRecordResponse struct {
+	Code int                                                                     `json:"code"`
+	Err  *string                                                                 `json:"err"`
+	Msg  *upsertDomainZoneRRsetUpsertDomainZoneRRsetDnsRecordResponseMsgDnsRRset `json:"msg"`
+}
+
+// GetCode returns upsertDomainZoneRRsetUpsertDomainZoneRRsetDnsRecordResponse.Code, and is useful for accessing the field via an interface.
+func (v *upsertDomainZoneRRsetUpsertDomainZoneRRsetDnsRecordResponse) GetCode() int { return v.Code }
+
+// GetErr returns upsertDomainZoneRRsetUpsertDomainZoneRRsetDnsRecordResponse.Err, and is useful for accessing the field via an interface.
+func (v *upsertDomainZoneRRsetUpsertDomainZoneRRsetDnsRecordResponse) GetErr() *string { return v.Err }
+
+// GetMsg returns upsertDomainZoneRRsetUpsertDomainZoneRRsetDnsRecordResponse.Msg, and is useful for accessing the field via an interface.
+func (v *upsertDomainZoneRRsetUpsertDomainZoneRRsetDnsRecordResponse) GetMsg() *upsertDomainZoneRRsetUpsertDomainZoneRRsetDnsRecordResponseMsgDnsRRset {
+	return v.Msg
+}
+
+// upsertDomainZoneRRsetUpsertDomainZoneRRsetDnsRecordResponseMsgDnsRRset includes the requested fields of the GraphQL type DnsRRset.
+type upsertDomainZoneRRsetUpsertDomainZoneRRsetDnsRecordResponseMsgDnsRRset struct {
+	Name *string `json:"name"`
+}
+
+// GetName returns upsertDomainZoneRRsetUpsertDomainZoneRRsetDnsRecordResponseMsgDnsRRset.Name, and is useful for accessing the field via an interface.
+func (v *upsertDomainZoneRRsetUpsertDomainZoneRRsetDnsRecordResponseMsgDnsRRset) GetName() *string {
+	return v.Name
+}
+
 // The mutation executed by addIPv6ToNetwork.
 const addIPv6ToNetwork_Operation = `
 mutation addIPv6ToNetwork ($networkId: UUID!, $projectId: UUID!) {
@@ -2266,6 +2806,52 @@ func assignSecurityGroup(
 	}
 
 	data_ = &assignSecurityGroupResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The mutation executed by createDomainZone.
+const createDomainZone_Operation = `
+mutation createDomainZone ($projectId: UUID!, $domain: String!) {
+	createDomainZone(projectId: $projectId, domain: $domain) {
+		code
+		err
+		msg {
+			id
+			domain
+			ns1
+			ns2
+			status
+			dnssecEnabled
+			dnssecData
+		}
+	}
+}
+`
+
+func createDomainZone(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	projectId string,
+	domain string,
+) (data_ *createDomainZoneResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "createDomainZone",
+		Query:  createDomainZone_Operation,
+		Variables: &__createDomainZoneInput{
+			ProjectId: projectId,
+			Domain:    domain,
+		},
+	}
+
+	data_ = &createDomainZoneResponse{}
 	resp_ := &graphql.Response{Data: data_}
 
 	err_ = client_.MakeRequest(
@@ -2575,6 +3161,90 @@ func createSecurityGroup(
 	return data_, err_
 }
 
+// The mutation executed by deleteDomainZone.
+const deleteDomainZone_Operation = `
+mutation deleteDomainZone ($id: UUID!, $projectId: UUID!) {
+	deleteDomainZone(id: $id, projectId: $projectId) {
+		code
+		err
+		msg
+	}
+}
+`
+
+func deleteDomainZone(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	id string,
+	projectId string,
+) (data_ *deleteDomainZoneResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "deleteDomainZone",
+		Query:  deleteDomainZone_Operation,
+		Variables: &__deleteDomainZoneInput{
+			Id:        id,
+			ProjectId: projectId,
+		},
+	}
+
+	data_ = &deleteDomainZoneResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The mutation executed by deleteDomainZoneRRset.
+const deleteDomainZoneRRset_Operation = `
+mutation deleteDomainZoneRRset ($projectId: UUID!, $zoneId: UUID!, $name: String!, $recordType: DnsRecordType!, $records: [String!]!) {
+	deleteDomainZoneRRset(projectId: $projectId, zoneId: $zoneId, name: $name, type: $recordType, records: $records) {
+		code
+		err
+		msg {
+			name
+		}
+	}
+}
+`
+
+func deleteDomainZoneRRset(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	projectId string,
+	zoneId string,
+	name string,
+	recordType DnsRecordType,
+	records []string,
+) (data_ *deleteDomainZoneRRsetResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "deleteDomainZoneRRset",
+		Query:  deleteDomainZoneRRset_Operation,
+		Variables: &__deleteDomainZoneRRsetInput{
+			ProjectId:  projectId,
+			ZoneId:     zoneId,
+			Name:       name,
+			RecordType: recordType,
+			Records:    records,
+		},
+	}
+
+	data_ = &deleteDomainZoneRRsetResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
 // The mutation executed by deleteFloatingGroupByFloatingIpIdAndInstanceId.
 const deleteFloatingGroupByFloatingIpIdAndInstanceId_Operation = `
 mutation deleteFloatingGroupByFloatingIpIdAndInstanceId ($projectId: UUID!, $floatingIPId: UUID!, $instanceId: UUID!) {
@@ -2842,6 +3512,86 @@ func detachSecurityGroup(
 	return data_, err_
 }
 
+// The mutation executed by disableDnssecForDomainZone.
+const disableDnssecForDomainZone_Operation = `
+mutation disableDnssecForDomainZone ($projectId: UUID!, $zoneId: UUID!) {
+	disableDnssecForDomainZone(projectId: $projectId, zoneId: $zoneId) {
+		code
+		err
+		msg {
+			enabled
+		}
+	}
+}
+`
+
+func disableDnssecForDomainZone(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	projectId string,
+	zoneId string,
+) (data_ *disableDnssecForDomainZoneResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "disableDnssecForDomainZone",
+		Query:  disableDnssecForDomainZone_Operation,
+		Variables: &__disableDnssecForDomainZoneInput{
+			ProjectId: projectId,
+			ZoneId:    zoneId,
+		},
+	}
+
+	data_ = &disableDnssecForDomainZoneResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The mutation executed by enableDnssecForDomainZone.
+const enableDnssecForDomainZone_Operation = `
+mutation enableDnssecForDomainZone ($projectId: UUID!, $zoneId: UUID!) {
+	enableDnssecForDomainZone(projectId: $projectId, zoneId: $zoneId) {
+		code
+		err
+		msg {
+			enabled
+		}
+	}
+}
+`
+
+func enableDnssecForDomainZone(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	projectId string,
+	zoneId string,
+) (data_ *enableDnssecForDomainZoneResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "enableDnssecForDomainZone",
+		Query:  enableDnssecForDomainZone_Operation,
+		Variables: &__enableDnssecForDomainZoneInput{
+			ProjectId: projectId,
+			ZoneId:    zoneId,
+		},
+	}
+
+	data_ = &enableDnssecForDomainZoneResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
 // The query executed by getDefaultProject.
 const getDefaultProject_Operation = `
 query getDefaultProject {
@@ -2866,6 +3616,95 @@ func getDefaultProject(
 	}
 
 	data_ = &getDefaultProjectResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The query executed by getDomainZone.
+const getDomainZone_Operation = `
+query getDomainZone ($id: UUID!, $projectId: UUID!) {
+	getDomainZone(id: $id, projectId: $projectId) {
+		code
+		err
+		msg {
+			id
+			domain
+			ns1
+			ns2
+			status
+			dnssecEnabled
+			dnssecData
+		}
+	}
+}
+`
+
+func getDomainZone(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	id string,
+	projectId string,
+) (data_ *getDomainZoneResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "getDomainZone",
+		Query:  getDomainZone_Operation,
+		Variables: &__getDomainZoneInput{
+			Id:        id,
+			ProjectId: projectId,
+		},
+	}
+
+	data_ = &getDomainZoneResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The query executed by getDomainZoneRecords.
+const getDomainZoneRecords_Operation = `
+query getDomainZoneRecords ($projectId: UUID!, $zoneId: UUID!) {
+	getDomainZoneRecords(projectId: $projectId, zoneId: $zoneId) {
+		code
+		err
+		msg {
+			name
+			type
+			ttl
+			records
+		}
+	}
+}
+`
+
+func getDomainZoneRecords(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	projectId string,
+	zoneId string,
+) (data_ *getDomainZoneRecordsResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "getDomainZoneRecords",
+		Query:  getDomainZoneRecords_Operation,
+		Variables: &__getDomainZoneRecordsInput{
+			ProjectId: projectId,
+			ZoneId:    zoneId,
+		},
+	}
+
+	data_ = &getDomainZoneRecordsResponse{}
 	resp_ := &graphql.Response{Data: data_}
 
 	err_ = client_.MakeRequest(
@@ -3431,6 +4270,54 @@ func updateNetwork(
 	}
 
 	data_ = &updateNetworkResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The mutation executed by upsertDomainZoneRRset.
+const upsertDomainZoneRRset_Operation = `
+mutation upsertDomainZoneRRset ($projectId: UUID!, $zoneId: UUID!, $name: String!, $recordType: DnsRecordType!, $ttl: Int, $records: [String!]!) {
+	upsertDomainZoneRRset(projectId: $projectId, zoneId: $zoneId, name: $name, type: $recordType, ttl: $ttl, records: $records) {
+		code
+		err
+		msg {
+			name
+		}
+	}
+}
+`
+
+func upsertDomainZoneRRset(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	projectId string,
+	zoneId string,
+	name string,
+	recordType DnsRecordType,
+	ttl *int,
+	records []string,
+) (data_ *upsertDomainZoneRRsetResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "upsertDomainZoneRRset",
+		Query:  upsertDomainZoneRRset_Operation,
+		Variables: &__upsertDomainZoneRRsetInput{
+			ProjectId:  projectId,
+			ZoneId:     zoneId,
+			Name:       name,
+			RecordType: recordType,
+			Ttl:        ttl,
+			Records:    records,
+		},
+	}
+
+	data_ = &upsertDomainZoneRRsetResponse{}
 	resp_ := &graphql.Response{Data: data_}
 
 	err_ = client_.MakeRequest(

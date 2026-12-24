@@ -471,3 +471,122 @@ mutation deleteSecurityGroup($id: UUID!, $projectId: UUID!) {
     msg
   }
 }
+
+mutation createDomainZone($projectId: UUID!, $domain: String!) {
+  createDomainZone(projectId: $projectId, domain: $domain) {
+    code
+    err
+    msg {
+      id
+      domain
+      ns1
+      ns2
+      status
+      dnssecEnabled
+      dnssecData
+    }
+  }
+}
+
+query getDomainZone($id: UUID!, $projectId: UUID!) {
+  getDomainZone(id: $id, projectId: $projectId) {
+    code
+    err
+    msg {
+      id
+      domain
+      ns1
+      ns2
+      status
+      dnssecEnabled
+      dnssecData
+    }
+  }
+}
+
+mutation deleteDomainZone($id: UUID!, $projectId: UUID!) {
+  deleteDomainZone(id: $id, projectId: $projectId) {
+    code
+    err
+    msg
+  }
+}
+
+mutation enableDnssecForDomainZone($projectId: UUID!, $zoneId: UUID!) {
+  enableDnssecForDomainZone(projectId: $projectId, zoneId: $zoneId) {
+    code
+    err
+    msg {
+      enabled
+    }
+  }
+}
+
+mutation disableDnssecForDomainZone($projectId: UUID!, $zoneId: UUID!) {
+  disableDnssecForDomainZone(projectId: $projectId, zoneId: $zoneId) {
+    code
+    err
+    msg {
+      enabled
+    }
+  }
+}
+
+query getDomainZoneRecords($projectId: UUID!, $zoneId: UUID!) {
+  getDomainZoneRecords(projectId: $projectId, zoneId: $zoneId) {
+    code
+    err
+    msg {
+      name
+      type
+      ttl
+      records
+    }
+  }
+}
+
+mutation upsertDomainZoneRRset(
+  $projectId: UUID!
+  $zoneId: UUID!
+  $name: String!
+  $recordType: DnsRecordType!
+  $ttl: Int
+  $records: [String!]!
+) {
+  upsertDomainZoneRRset(
+    projectId: $projectId
+    zoneId: $zoneId
+    name: $name
+    type: $recordType
+    ttl: $ttl
+    records: $records
+  ) {
+    code
+    err
+    msg {
+      name
+    }
+  }
+}
+
+mutation deleteDomainZoneRRset(
+  $projectId: UUID!
+  $zoneId: UUID!
+  $name: String!
+  $recordType: DnsRecordType!
+  $records: [String!]!
+) {
+  deleteDomainZoneRRset(
+    projectId: $projectId
+    zoneId: $zoneId
+    name: $name
+    type: $recordType
+    records: $records
+  ) {
+    code
+    err
+    msg {
+      name
+    }
+  }
+}
