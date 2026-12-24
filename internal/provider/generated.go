@@ -79,6 +79,20 @@ func (v *FloatingGroupVmInput) GetPriority() int { return v.Priority }
 // GetVm returns FloatingGroupVmInput.Vm, and is useful for accessing the field via an interface.
 func (v *FloatingGroupVmInput) GetVm() string { return v.Vm }
 
+type HealthCheckProtocol string
+
+const (
+	HealthCheckProtocolHttp HealthCheckProtocol = "http"
+	HealthCheckProtocolTcp  HealthCheckProtocol = "tcp"
+	HealthCheckProtocolUdp  HealthCheckProtocol = "udp"
+)
+
+var AllHealthCheckProtocol = []HealthCheckProtocol{
+	HealthCheckProtocolHttp,
+	HealthCheckProtocolTcp,
+	HealthCheckProtocolUdp,
+}
+
 type InstanceAdditionalInput struct {
 	VTPM       *bool            `json:"vTPM,omitempty"`
 	Uefi       *bool            `json:"uefi,omitempty"`
@@ -143,6 +157,52 @@ var AllIpVersion = []IpVersion{
 	IpVersionIpv4,
 	IpVersionIpv6,
 }
+
+type LoadBalancerHealthCheckInput struct {
+	Protocol   HealthCheckProtocol `json:"protocol"`
+	Port       int                 `json:"port"`
+	Path       *string             `json:"path,omitempty"`
+	Expect     *int                `json:"expect,omitempty"`
+	IntervalMs *int                `json:"intervalMs,omitempty"`
+	TimeoutMs  *int                `json:"timeoutMs,omitempty"`
+	Rise       *int                `json:"rise,omitempty"`
+	Fall       *int                `json:"fall,omitempty"`
+}
+
+// GetProtocol returns LoadBalancerHealthCheckInput.Protocol, and is useful for accessing the field via an interface.
+func (v *LoadBalancerHealthCheckInput) GetProtocol() HealthCheckProtocol { return v.Protocol }
+
+// GetPort returns LoadBalancerHealthCheckInput.Port, and is useful for accessing the field via an interface.
+func (v *LoadBalancerHealthCheckInput) GetPort() int { return v.Port }
+
+// GetPath returns LoadBalancerHealthCheckInput.Path, and is useful for accessing the field via an interface.
+func (v *LoadBalancerHealthCheckInput) GetPath() *string { return v.Path }
+
+// GetExpect returns LoadBalancerHealthCheckInput.Expect, and is useful for accessing the field via an interface.
+func (v *LoadBalancerHealthCheckInput) GetExpect() *int { return v.Expect }
+
+// GetIntervalMs returns LoadBalancerHealthCheckInput.IntervalMs, and is useful for accessing the field via an interface.
+func (v *LoadBalancerHealthCheckInput) GetIntervalMs() *int { return v.IntervalMs }
+
+// GetTimeoutMs returns LoadBalancerHealthCheckInput.TimeoutMs, and is useful for accessing the field via an interface.
+func (v *LoadBalancerHealthCheckInput) GetTimeoutMs() *int { return v.TimeoutMs }
+
+// GetRise returns LoadBalancerHealthCheckInput.Rise, and is useful for accessing the field via an interface.
+func (v *LoadBalancerHealthCheckInput) GetRise() *int { return v.Rise }
+
+// GetFall returns LoadBalancerHealthCheckInput.Fall, and is useful for accessing the field via an interface.
+func (v *LoadBalancerHealthCheckInput) GetFall() *int { return v.Fall }
+
+type LoadBalancerMemberInput struct {
+	VmId   string `json:"vmId"`
+	Weight *int   `json:"weight,omitempty"`
+}
+
+// GetVmId returns LoadBalancerMemberInput.VmId, and is useful for accessing the field via an interface.
+func (v *LoadBalancerMemberInput) GetVmId() string { return v.VmId }
+
+// GetWeight returns LoadBalancerMemberInput.Weight, and is useful for accessing the field via an interface.
+func (v *LoadBalancerMemberInput) GetWeight() *int { return v.Weight }
 
 type Protocol string
 
@@ -312,6 +372,22 @@ func (v *__addIPv6ToNetworkInput) GetNetworkId() string { return v.NetworkId }
 // GetProjectId returns __addIPv6ToNetworkInput.ProjectId, and is useful for accessing the field via an interface.
 func (v *__addIPv6ToNetworkInput) GetProjectId() string { return v.ProjectId }
 
+// __addVmsToLoadBalancerBackendInput is used internally by genqlient
+type __addVmsToLoadBalancerBackendInput struct {
+	ProjectId string   `json:"projectId"`
+	BackendId string   `json:"backendId"`
+	Vms       []string `json:"vms"`
+}
+
+// GetProjectId returns __addVmsToLoadBalancerBackendInput.ProjectId, and is useful for accessing the field via an interface.
+func (v *__addVmsToLoadBalancerBackendInput) GetProjectId() string { return v.ProjectId }
+
+// GetBackendId returns __addVmsToLoadBalancerBackendInput.BackendId, and is useful for accessing the field via an interface.
+func (v *__addVmsToLoadBalancerBackendInput) GetBackendId() string { return v.BackendId }
+
+// GetVms returns __addVmsToLoadBalancerBackendInput.Vms, and is useful for accessing the field via an interface.
+func (v *__addVmsToLoadBalancerBackendInput) GetVms() []string { return v.Vms }
+
 // __assignSecurityGroupInput is used internally by genqlient
 type __assignSecurityGroupInput struct {
 	SecurityGroupId string  `json:"securityGroupId"`
@@ -431,6 +507,100 @@ func (v *__createKeyInput) GetProjectId() *string { return v.ProjectId }
 
 // GetProjectWide returns __createKeyInput.ProjectWide, and is useful for accessing the field via an interface.
 func (v *__createKeyInput) GetProjectWide() *bool { return v.ProjectWide }
+
+// __createLoadBalancerHealthCheckInput is used internally by genqlient
+type __createLoadBalancerHealthCheckInput struct {
+	ProjectId  string              `json:"projectId"`
+	BackendId  string              `json:"backendId"`
+	Protocol   HealthCheckProtocol `json:"protocol"`
+	Port       int                 `json:"port"`
+	Path       *string             `json:"path,omitempty"`
+	Expect     *int                `json:"expect,omitempty"`
+	IntervalMs *int                `json:"intervalMs,omitempty"`
+	TimeoutMs  *int                `json:"timeoutMs,omitempty"`
+	Rise       *int                `json:"rise,omitempty"`
+	Fall       *int                `json:"fall,omitempty"`
+}
+
+// GetProjectId returns __createLoadBalancerHealthCheckInput.ProjectId, and is useful for accessing the field via an interface.
+func (v *__createLoadBalancerHealthCheckInput) GetProjectId() string { return v.ProjectId }
+
+// GetBackendId returns __createLoadBalancerHealthCheckInput.BackendId, and is useful for accessing the field via an interface.
+func (v *__createLoadBalancerHealthCheckInput) GetBackendId() string { return v.BackendId }
+
+// GetProtocol returns __createLoadBalancerHealthCheckInput.Protocol, and is useful for accessing the field via an interface.
+func (v *__createLoadBalancerHealthCheckInput) GetProtocol() HealthCheckProtocol { return v.Protocol }
+
+// GetPort returns __createLoadBalancerHealthCheckInput.Port, and is useful for accessing the field via an interface.
+func (v *__createLoadBalancerHealthCheckInput) GetPort() int { return v.Port }
+
+// GetPath returns __createLoadBalancerHealthCheckInput.Path, and is useful for accessing the field via an interface.
+func (v *__createLoadBalancerHealthCheckInput) GetPath() *string { return v.Path }
+
+// GetExpect returns __createLoadBalancerHealthCheckInput.Expect, and is useful for accessing the field via an interface.
+func (v *__createLoadBalancerHealthCheckInput) GetExpect() *int { return v.Expect }
+
+// GetIntervalMs returns __createLoadBalancerHealthCheckInput.IntervalMs, and is useful for accessing the field via an interface.
+func (v *__createLoadBalancerHealthCheckInput) GetIntervalMs() *int { return v.IntervalMs }
+
+// GetTimeoutMs returns __createLoadBalancerHealthCheckInput.TimeoutMs, and is useful for accessing the field via an interface.
+func (v *__createLoadBalancerHealthCheckInput) GetTimeoutMs() *int { return v.TimeoutMs }
+
+// GetRise returns __createLoadBalancerHealthCheckInput.Rise, and is useful for accessing the field via an interface.
+func (v *__createLoadBalancerHealthCheckInput) GetRise() *int { return v.Rise }
+
+// GetFall returns __createLoadBalancerHealthCheckInput.Fall, and is useful for accessing the field via an interface.
+func (v *__createLoadBalancerHealthCheckInput) GetFall() *int { return v.Fall }
+
+// __createLoadBalancerInput is used internally by genqlient
+type __createLoadBalancerInput struct {
+	ProjectId    string                        `json:"projectId"`
+	Name         string                        `json:"name"`
+	FloatingIPId string                        `json:"floatingIPId"`
+	Ports        []int                         `json:"ports"`
+	Members      []*LoadBalancerMemberInput    `json:"members,omitempty"`
+	HealthCheck  *LoadBalancerHealthCheckInput `json:"healthCheck,omitempty"`
+}
+
+// GetProjectId returns __createLoadBalancerInput.ProjectId, and is useful for accessing the field via an interface.
+func (v *__createLoadBalancerInput) GetProjectId() string { return v.ProjectId }
+
+// GetName returns __createLoadBalancerInput.Name, and is useful for accessing the field via an interface.
+func (v *__createLoadBalancerInput) GetName() string { return v.Name }
+
+// GetFloatingIPId returns __createLoadBalancerInput.FloatingIPId, and is useful for accessing the field via an interface.
+func (v *__createLoadBalancerInput) GetFloatingIPId() string { return v.FloatingIPId }
+
+// GetPorts returns __createLoadBalancerInput.Ports, and is useful for accessing the field via an interface.
+func (v *__createLoadBalancerInput) GetPorts() []int { return v.Ports }
+
+// GetMembers returns __createLoadBalancerInput.Members, and is useful for accessing the field via an interface.
+func (v *__createLoadBalancerInput) GetMembers() []*LoadBalancerMemberInput { return v.Members }
+
+// GetHealthCheck returns __createLoadBalancerInput.HealthCheck, and is useful for accessing the field via an interface.
+func (v *__createLoadBalancerInput) GetHealthCheck() *LoadBalancerHealthCheckInput {
+	return v.HealthCheck
+}
+
+// __createLoadBalancerRuleInput is used internally by genqlient
+type __createLoadBalancerRuleInput struct {
+	ProjectId    string `json:"projectId"`
+	FrontendIPId string `json:"frontendIPId"`
+	BackendId    string `json:"backendId"`
+	Port         int    `json:"port"`
+}
+
+// GetProjectId returns __createLoadBalancerRuleInput.ProjectId, and is useful for accessing the field via an interface.
+func (v *__createLoadBalancerRuleInput) GetProjectId() string { return v.ProjectId }
+
+// GetFrontendIPId returns __createLoadBalancerRuleInput.FrontendIPId, and is useful for accessing the field via an interface.
+func (v *__createLoadBalancerRuleInput) GetFrontendIPId() string { return v.FrontendIPId }
+
+// GetBackendId returns __createLoadBalancerRuleInput.BackendId, and is useful for accessing the field via an interface.
+func (v *__createLoadBalancerRuleInput) GetBackendId() string { return v.BackendId }
+
+// GetPort returns __createLoadBalancerRuleInput.Port, and is useful for accessing the field via an interface.
+func (v *__createLoadBalancerRuleInput) GetPort() int { return v.Port }
 
 // __createNetworkInput is used internally by genqlient
 type __createNetworkInput struct {
@@ -577,6 +747,30 @@ func (v *__deleteKeyInput) GetId() string { return v.Id }
 
 // GetProjectId returns __deleteKeyInput.ProjectId, and is useful for accessing the field via an interface.
 func (v *__deleteKeyInput) GetProjectId() *string { return v.ProjectId }
+
+// __deleteLoadBalancerInput is used internally by genqlient
+type __deleteLoadBalancerInput struct {
+	Id        string `json:"id"`
+	ProjectId string `json:"projectId"`
+}
+
+// GetId returns __deleteLoadBalancerInput.Id, and is useful for accessing the field via an interface.
+func (v *__deleteLoadBalancerInput) GetId() string { return v.Id }
+
+// GetProjectId returns __deleteLoadBalancerInput.ProjectId, and is useful for accessing the field via an interface.
+func (v *__deleteLoadBalancerInput) GetProjectId() string { return v.ProjectId }
+
+// __deleteLoadBalancerRuleInput is used internally by genqlient
+type __deleteLoadBalancerRuleInput struct {
+	Id        string `json:"id"`
+	ProjectId string `json:"projectId"`
+}
+
+// GetId returns __deleteLoadBalancerRuleInput.Id, and is useful for accessing the field via an interface.
+func (v *__deleteLoadBalancerRuleInput) GetId() string { return v.Id }
+
+// GetProjectId returns __deleteLoadBalancerRuleInput.ProjectId, and is useful for accessing the field via an interface.
+func (v *__deleteLoadBalancerRuleInput) GetProjectId() string { return v.ProjectId }
 
 // __deleteNetworkInput is used internally by genqlient
 type __deleteNetworkInput struct {
@@ -734,6 +928,18 @@ func (v *__getKeyInput) GetProjectId() *string { return v.ProjectId }
 // GetProjectWide returns __getKeyInput.ProjectWide, and is useful for accessing the field via an interface.
 func (v *__getKeyInput) GetProjectWide() *bool { return v.ProjectWide }
 
+// __getLoadBalancerInput is used internally by genqlient
+type __getLoadBalancerInput struct {
+	Id        string `json:"id"`
+	ProjectId string `json:"projectId"`
+}
+
+// GetId returns __getLoadBalancerInput.Id, and is useful for accessing the field via an interface.
+func (v *__getLoadBalancerInput) GetId() string { return v.Id }
+
+// GetProjectId returns __getLoadBalancerInput.ProjectId, and is useful for accessing the field via an interface.
+func (v *__getLoadBalancerInput) GetProjectId() string { return v.ProjectId }
+
 // __getNetworkInput is used internally by genqlient
 type __getNetworkInput struct {
 	Id        string `json:"id"`
@@ -745,6 +951,22 @@ func (v *__getNetworkInput) GetId() string { return v.Id }
 
 // GetProjectId returns __getNetworkInput.ProjectId, and is useful for accessing the field via an interface.
 func (v *__getNetworkInput) GetProjectId() string { return v.ProjectId }
+
+// __removeVmsFromLoadBalancerBackendInput is used internally by genqlient
+type __removeVmsFromLoadBalancerBackendInput struct {
+	ProjectId string   `json:"projectId"`
+	BackendId string   `json:"backendId"`
+	Vms       []string `json:"vms"`
+}
+
+// GetProjectId returns __removeVmsFromLoadBalancerBackendInput.ProjectId, and is useful for accessing the field via an interface.
+func (v *__removeVmsFromLoadBalancerBackendInput) GetProjectId() string { return v.ProjectId }
+
+// GetBackendId returns __removeVmsFromLoadBalancerBackendInput.BackendId, and is useful for accessing the field via an interface.
+func (v *__removeVmsFromLoadBalancerBackendInput) GetBackendId() string { return v.BackendId }
+
+// GetVms returns __removeVmsFromLoadBalancerBackendInput.Vms, and is useful for accessing the field via an interface.
+func (v *__removeVmsFromLoadBalancerBackendInput) GetVms() []string { return v.Vms }
 
 // __setNetworkIPv6InboundInput is used internally by genqlient
 type __setNetworkIPv6InboundInput struct {
@@ -817,6 +1039,74 @@ func (v *__updateKeyInput) GetProjectId() *string { return v.ProjectId }
 
 // GetName returns __updateKeyInput.Name, and is useful for accessing the field via an interface.
 func (v *__updateKeyInput) GetName() string { return v.Name }
+
+// __updateLoadBalancerBackendMemberInput is used internally by genqlient
+type __updateLoadBalancerBackendMemberInput struct {
+	ProjectId string `json:"projectId"`
+	BackendId string `json:"backendId"`
+	VmId      string `json:"vmId"`
+	Weight    int    `json:"weight"`
+	Disabled  bool   `json:"disabled"`
+}
+
+// GetProjectId returns __updateLoadBalancerBackendMemberInput.ProjectId, and is useful for accessing the field via an interface.
+func (v *__updateLoadBalancerBackendMemberInput) GetProjectId() string { return v.ProjectId }
+
+// GetBackendId returns __updateLoadBalancerBackendMemberInput.BackendId, and is useful for accessing the field via an interface.
+func (v *__updateLoadBalancerBackendMemberInput) GetBackendId() string { return v.BackendId }
+
+// GetVmId returns __updateLoadBalancerBackendMemberInput.VmId, and is useful for accessing the field via an interface.
+func (v *__updateLoadBalancerBackendMemberInput) GetVmId() string { return v.VmId }
+
+// GetWeight returns __updateLoadBalancerBackendMemberInput.Weight, and is useful for accessing the field via an interface.
+func (v *__updateLoadBalancerBackendMemberInput) GetWeight() int { return v.Weight }
+
+// GetDisabled returns __updateLoadBalancerBackendMemberInput.Disabled, and is useful for accessing the field via an interface.
+func (v *__updateLoadBalancerBackendMemberInput) GetDisabled() bool { return v.Disabled }
+
+// __updateLoadBalancerHealthCheckInput is used internally by genqlient
+type __updateLoadBalancerHealthCheckInput struct {
+	Id         string              `json:"id"`
+	ProjectId  string              `json:"projectId"`
+	Protocol   HealthCheckProtocol `json:"protocol"`
+	Port       int                 `json:"port"`
+	Path       *string             `json:"path,omitempty"`
+	Expect     *int                `json:"expect,omitempty"`
+	IntervalMs *int                `json:"intervalMs,omitempty"`
+	TimeoutMs  *int                `json:"timeoutMs,omitempty"`
+	Rise       *int                `json:"rise,omitempty"`
+	Fall       *int                `json:"fall,omitempty"`
+}
+
+// GetId returns __updateLoadBalancerHealthCheckInput.Id, and is useful for accessing the field via an interface.
+func (v *__updateLoadBalancerHealthCheckInput) GetId() string { return v.Id }
+
+// GetProjectId returns __updateLoadBalancerHealthCheckInput.ProjectId, and is useful for accessing the field via an interface.
+func (v *__updateLoadBalancerHealthCheckInput) GetProjectId() string { return v.ProjectId }
+
+// GetProtocol returns __updateLoadBalancerHealthCheckInput.Protocol, and is useful for accessing the field via an interface.
+func (v *__updateLoadBalancerHealthCheckInput) GetProtocol() HealthCheckProtocol { return v.Protocol }
+
+// GetPort returns __updateLoadBalancerHealthCheckInput.Port, and is useful for accessing the field via an interface.
+func (v *__updateLoadBalancerHealthCheckInput) GetPort() int { return v.Port }
+
+// GetPath returns __updateLoadBalancerHealthCheckInput.Path, and is useful for accessing the field via an interface.
+func (v *__updateLoadBalancerHealthCheckInput) GetPath() *string { return v.Path }
+
+// GetExpect returns __updateLoadBalancerHealthCheckInput.Expect, and is useful for accessing the field via an interface.
+func (v *__updateLoadBalancerHealthCheckInput) GetExpect() *int { return v.Expect }
+
+// GetIntervalMs returns __updateLoadBalancerHealthCheckInput.IntervalMs, and is useful for accessing the field via an interface.
+func (v *__updateLoadBalancerHealthCheckInput) GetIntervalMs() *int { return v.IntervalMs }
+
+// GetTimeoutMs returns __updateLoadBalancerHealthCheckInput.TimeoutMs, and is useful for accessing the field via an interface.
+func (v *__updateLoadBalancerHealthCheckInput) GetTimeoutMs() *int { return v.TimeoutMs }
+
+// GetRise returns __updateLoadBalancerHealthCheckInput.Rise, and is useful for accessing the field via an interface.
+func (v *__updateLoadBalancerHealthCheckInput) GetRise() *int { return v.Rise }
+
+// GetFall returns __updateLoadBalancerHealthCheckInput.Fall, and is useful for accessing the field via an interface.
+func (v *__updateLoadBalancerHealthCheckInput) GetFall() *int { return v.Fall }
 
 // __updateNetworkInput is used internally by genqlient
 type __updateNetworkInput struct {
@@ -896,6 +1186,36 @@ type addIPv6ToNetworkResponse struct {
 // GetAddIPv6ToNetwork returns addIPv6ToNetworkResponse.AddIPv6ToNetwork, and is useful for accessing the field via an interface.
 func (v *addIPv6ToNetworkResponse) GetAddIPv6ToNetwork() *addIPv6ToNetworkAddIPv6ToNetworkW1NetworkResponse {
 	return v.AddIPv6ToNetwork
+}
+
+// addVmsToLoadBalancerBackendAddVmsToLoadBalancerBackendResponse includes the requested fields of the GraphQL type Response.
+type addVmsToLoadBalancerBackendAddVmsToLoadBalancerBackendResponse struct {
+	Code int     `json:"code"`
+	Err  *string `json:"err"`
+	Msg  *string `json:"msg"`
+}
+
+// GetCode returns addVmsToLoadBalancerBackendAddVmsToLoadBalancerBackendResponse.Code, and is useful for accessing the field via an interface.
+func (v *addVmsToLoadBalancerBackendAddVmsToLoadBalancerBackendResponse) GetCode() int { return v.Code }
+
+// GetErr returns addVmsToLoadBalancerBackendAddVmsToLoadBalancerBackendResponse.Err, and is useful for accessing the field via an interface.
+func (v *addVmsToLoadBalancerBackendAddVmsToLoadBalancerBackendResponse) GetErr() *string {
+	return v.Err
+}
+
+// GetMsg returns addVmsToLoadBalancerBackendAddVmsToLoadBalancerBackendResponse.Msg, and is useful for accessing the field via an interface.
+func (v *addVmsToLoadBalancerBackendAddVmsToLoadBalancerBackendResponse) GetMsg() *string {
+	return v.Msg
+}
+
+// addVmsToLoadBalancerBackendResponse is returned by addVmsToLoadBalancerBackend on success.
+type addVmsToLoadBalancerBackendResponse struct {
+	AddVmsToLoadBalancerBackend *addVmsToLoadBalancerBackendAddVmsToLoadBalancerBackendResponse `json:"addVmsToLoadBalancerBackend"`
+}
+
+// GetAddVmsToLoadBalancerBackend returns addVmsToLoadBalancerBackendResponse.AddVmsToLoadBalancerBackend, and is useful for accessing the field via an interface.
+func (v *addVmsToLoadBalancerBackendResponse) GetAddVmsToLoadBalancerBackend() *addVmsToLoadBalancerBackendAddVmsToLoadBalancerBackendResponse {
+	return v.AddVmsToLoadBalancerBackend
 }
 
 // assignSecurityGroupCreateSecurityGroupAssociationW1SecurityGroupAssociationResponse includes the requested fields of the GraphQL type W1SecurityGroupAssociationResponse.
@@ -1177,6 +1497,128 @@ type createKeyResponse struct {
 
 // GetCreateKey returns createKeyResponse.CreateKey, and is useful for accessing the field via an interface.
 func (v *createKeyResponse) GetCreateKey() *createKeyCreateKeyW1KeyResponse { return v.CreateKey }
+
+// createLoadBalancerCreateLoadBalancerLoadBalancerResponse includes the requested fields of the GraphQL type LoadBalancerResponse.
+type createLoadBalancerCreateLoadBalancerLoadBalancerResponse struct {
+	Code int                                                                      `json:"code"`
+	Err  *string                                                                  `json:"err"`
+	Msg  *createLoadBalancerCreateLoadBalancerLoadBalancerResponseMsgLoadBalancer `json:"msg"`
+}
+
+// GetCode returns createLoadBalancerCreateLoadBalancerLoadBalancerResponse.Code, and is useful for accessing the field via an interface.
+func (v *createLoadBalancerCreateLoadBalancerLoadBalancerResponse) GetCode() int { return v.Code }
+
+// GetErr returns createLoadBalancerCreateLoadBalancerLoadBalancerResponse.Err, and is useful for accessing the field via an interface.
+func (v *createLoadBalancerCreateLoadBalancerLoadBalancerResponse) GetErr() *string { return v.Err }
+
+// GetMsg returns createLoadBalancerCreateLoadBalancerLoadBalancerResponse.Msg, and is useful for accessing the field via an interface.
+func (v *createLoadBalancerCreateLoadBalancerLoadBalancerResponse) GetMsg() *createLoadBalancerCreateLoadBalancerLoadBalancerResponseMsgLoadBalancer {
+	return v.Msg
+}
+
+// createLoadBalancerCreateLoadBalancerLoadBalancerResponseMsgLoadBalancer includes the requested fields of the GraphQL type LoadBalancer.
+type createLoadBalancerCreateLoadBalancerLoadBalancerResponseMsgLoadBalancer struct {
+	Id string `json:"id"`
+}
+
+// GetId returns createLoadBalancerCreateLoadBalancerLoadBalancerResponseMsgLoadBalancer.Id, and is useful for accessing the field via an interface.
+func (v *createLoadBalancerCreateLoadBalancerLoadBalancerResponseMsgLoadBalancer) GetId() string {
+	return v.Id
+}
+
+// createLoadBalancerHealthCheckCreateLoadBalancerHealthCheckLoadBalancerHealthCheckResponse includes the requested fields of the GraphQL type LoadBalancerHealthCheckResponse.
+type createLoadBalancerHealthCheckCreateLoadBalancerHealthCheckLoadBalancerHealthCheckResponse struct {
+	Code int                                                                                                                  `json:"code"`
+	Err  *string                                                                                                              `json:"err"`
+	Msg  *createLoadBalancerHealthCheckCreateLoadBalancerHealthCheckLoadBalancerHealthCheckResponseMsgLoadBalancerHealthCheck `json:"msg"`
+}
+
+// GetCode returns createLoadBalancerHealthCheckCreateLoadBalancerHealthCheckLoadBalancerHealthCheckResponse.Code, and is useful for accessing the field via an interface.
+func (v *createLoadBalancerHealthCheckCreateLoadBalancerHealthCheckLoadBalancerHealthCheckResponse) GetCode() int {
+	return v.Code
+}
+
+// GetErr returns createLoadBalancerHealthCheckCreateLoadBalancerHealthCheckLoadBalancerHealthCheckResponse.Err, and is useful for accessing the field via an interface.
+func (v *createLoadBalancerHealthCheckCreateLoadBalancerHealthCheckLoadBalancerHealthCheckResponse) GetErr() *string {
+	return v.Err
+}
+
+// GetMsg returns createLoadBalancerHealthCheckCreateLoadBalancerHealthCheckLoadBalancerHealthCheckResponse.Msg, and is useful for accessing the field via an interface.
+func (v *createLoadBalancerHealthCheckCreateLoadBalancerHealthCheckLoadBalancerHealthCheckResponse) GetMsg() *createLoadBalancerHealthCheckCreateLoadBalancerHealthCheckLoadBalancerHealthCheckResponseMsgLoadBalancerHealthCheck {
+	return v.Msg
+}
+
+// createLoadBalancerHealthCheckCreateLoadBalancerHealthCheckLoadBalancerHealthCheckResponseMsgLoadBalancerHealthCheck includes the requested fields of the GraphQL type LoadBalancerHealthCheck.
+type createLoadBalancerHealthCheckCreateLoadBalancerHealthCheckLoadBalancerHealthCheckResponseMsgLoadBalancerHealthCheck struct {
+	Id string `json:"id"`
+}
+
+// GetId returns createLoadBalancerHealthCheckCreateLoadBalancerHealthCheckLoadBalancerHealthCheckResponseMsgLoadBalancerHealthCheck.Id, and is useful for accessing the field via an interface.
+func (v *createLoadBalancerHealthCheckCreateLoadBalancerHealthCheckLoadBalancerHealthCheckResponseMsgLoadBalancerHealthCheck) GetId() string {
+	return v.Id
+}
+
+// createLoadBalancerHealthCheckResponse is returned by createLoadBalancerHealthCheck on success.
+type createLoadBalancerHealthCheckResponse struct {
+	CreateLoadBalancerHealthCheck *createLoadBalancerHealthCheckCreateLoadBalancerHealthCheckLoadBalancerHealthCheckResponse `json:"createLoadBalancerHealthCheck"`
+}
+
+// GetCreateLoadBalancerHealthCheck returns createLoadBalancerHealthCheckResponse.CreateLoadBalancerHealthCheck, and is useful for accessing the field via an interface.
+func (v *createLoadBalancerHealthCheckResponse) GetCreateLoadBalancerHealthCheck() *createLoadBalancerHealthCheckCreateLoadBalancerHealthCheckLoadBalancerHealthCheckResponse {
+	return v.CreateLoadBalancerHealthCheck
+}
+
+// createLoadBalancerResponse is returned by createLoadBalancer on success.
+type createLoadBalancerResponse struct {
+	CreateLoadBalancer *createLoadBalancerCreateLoadBalancerLoadBalancerResponse `json:"createLoadBalancer"`
+}
+
+// GetCreateLoadBalancer returns createLoadBalancerResponse.CreateLoadBalancer, and is useful for accessing the field via an interface.
+func (v *createLoadBalancerResponse) GetCreateLoadBalancer() *createLoadBalancerCreateLoadBalancerLoadBalancerResponse {
+	return v.CreateLoadBalancer
+}
+
+// createLoadBalancerRuleCreateLoadBalancerRuleLoadBalancerRuleResponse includes the requested fields of the GraphQL type LoadBalancerRuleResponse.
+type createLoadBalancerRuleCreateLoadBalancerRuleLoadBalancerRuleResponse struct {
+	Code int                                                                                      `json:"code"`
+	Err  *string                                                                                  `json:"err"`
+	Msg  *createLoadBalancerRuleCreateLoadBalancerRuleLoadBalancerRuleResponseMsgLoadBalancerRule `json:"msg"`
+}
+
+// GetCode returns createLoadBalancerRuleCreateLoadBalancerRuleLoadBalancerRuleResponse.Code, and is useful for accessing the field via an interface.
+func (v *createLoadBalancerRuleCreateLoadBalancerRuleLoadBalancerRuleResponse) GetCode() int {
+	return v.Code
+}
+
+// GetErr returns createLoadBalancerRuleCreateLoadBalancerRuleLoadBalancerRuleResponse.Err, and is useful for accessing the field via an interface.
+func (v *createLoadBalancerRuleCreateLoadBalancerRuleLoadBalancerRuleResponse) GetErr() *string {
+	return v.Err
+}
+
+// GetMsg returns createLoadBalancerRuleCreateLoadBalancerRuleLoadBalancerRuleResponse.Msg, and is useful for accessing the field via an interface.
+func (v *createLoadBalancerRuleCreateLoadBalancerRuleLoadBalancerRuleResponse) GetMsg() *createLoadBalancerRuleCreateLoadBalancerRuleLoadBalancerRuleResponseMsgLoadBalancerRule {
+	return v.Msg
+}
+
+// createLoadBalancerRuleCreateLoadBalancerRuleLoadBalancerRuleResponseMsgLoadBalancerRule includes the requested fields of the GraphQL type LoadBalancerRule.
+type createLoadBalancerRuleCreateLoadBalancerRuleLoadBalancerRuleResponseMsgLoadBalancerRule struct {
+	Id string `json:"id"`
+}
+
+// GetId returns createLoadBalancerRuleCreateLoadBalancerRuleLoadBalancerRuleResponseMsgLoadBalancerRule.Id, and is useful for accessing the field via an interface.
+func (v *createLoadBalancerRuleCreateLoadBalancerRuleLoadBalancerRuleResponseMsgLoadBalancerRule) GetId() string {
+	return v.Id
+}
+
+// createLoadBalancerRuleResponse is returned by createLoadBalancerRule on success.
+type createLoadBalancerRuleResponse struct {
+	CreateLoadBalancerRule *createLoadBalancerRuleCreateLoadBalancerRuleLoadBalancerRuleResponse `json:"createLoadBalancerRule"`
+}
+
+// GetCreateLoadBalancerRule returns createLoadBalancerRuleResponse.CreateLoadBalancerRule, and is useful for accessing the field via an interface.
+func (v *createLoadBalancerRuleResponse) GetCreateLoadBalancerRule() *createLoadBalancerRuleCreateLoadBalancerRuleLoadBalancerRuleResponse {
+	return v.CreateLoadBalancerRule
+}
 
 // createNetworkCreateNetworkW1NetworkResponse includes the requested fields of the GraphQL type W1NetworkResponse.
 type createNetworkCreateNetworkW1NetworkResponse struct {
@@ -1545,6 +1987,58 @@ type deleteKeyResponse struct {
 
 // GetDeleteKey returns deleteKeyResponse.DeleteKey, and is useful for accessing the field via an interface.
 func (v *deleteKeyResponse) GetDeleteKey() *deleteKeyDeleteKeyResponse { return v.DeleteKey }
+
+// deleteLoadBalancerDeleteLoadBalancerResponse includes the requested fields of the GraphQL type Response.
+type deleteLoadBalancerDeleteLoadBalancerResponse struct {
+	Code int     `json:"code"`
+	Err  *string `json:"err"`
+	Msg  *string `json:"msg"`
+}
+
+// GetCode returns deleteLoadBalancerDeleteLoadBalancerResponse.Code, and is useful for accessing the field via an interface.
+func (v *deleteLoadBalancerDeleteLoadBalancerResponse) GetCode() int { return v.Code }
+
+// GetErr returns deleteLoadBalancerDeleteLoadBalancerResponse.Err, and is useful for accessing the field via an interface.
+func (v *deleteLoadBalancerDeleteLoadBalancerResponse) GetErr() *string { return v.Err }
+
+// GetMsg returns deleteLoadBalancerDeleteLoadBalancerResponse.Msg, and is useful for accessing the field via an interface.
+func (v *deleteLoadBalancerDeleteLoadBalancerResponse) GetMsg() *string { return v.Msg }
+
+// deleteLoadBalancerResponse is returned by deleteLoadBalancer on success.
+type deleteLoadBalancerResponse struct {
+	DeleteLoadBalancer *deleteLoadBalancerDeleteLoadBalancerResponse `json:"deleteLoadBalancer"`
+}
+
+// GetDeleteLoadBalancer returns deleteLoadBalancerResponse.DeleteLoadBalancer, and is useful for accessing the field via an interface.
+func (v *deleteLoadBalancerResponse) GetDeleteLoadBalancer() *deleteLoadBalancerDeleteLoadBalancerResponse {
+	return v.DeleteLoadBalancer
+}
+
+// deleteLoadBalancerRuleDeleteLoadBalancerRuleResponse includes the requested fields of the GraphQL type Response.
+type deleteLoadBalancerRuleDeleteLoadBalancerRuleResponse struct {
+	Code int     `json:"code"`
+	Err  *string `json:"err"`
+	Msg  *string `json:"msg"`
+}
+
+// GetCode returns deleteLoadBalancerRuleDeleteLoadBalancerRuleResponse.Code, and is useful for accessing the field via an interface.
+func (v *deleteLoadBalancerRuleDeleteLoadBalancerRuleResponse) GetCode() int { return v.Code }
+
+// GetErr returns deleteLoadBalancerRuleDeleteLoadBalancerRuleResponse.Err, and is useful for accessing the field via an interface.
+func (v *deleteLoadBalancerRuleDeleteLoadBalancerRuleResponse) GetErr() *string { return v.Err }
+
+// GetMsg returns deleteLoadBalancerRuleDeleteLoadBalancerRuleResponse.Msg, and is useful for accessing the field via an interface.
+func (v *deleteLoadBalancerRuleDeleteLoadBalancerRuleResponse) GetMsg() *string { return v.Msg }
+
+// deleteLoadBalancerRuleResponse is returned by deleteLoadBalancerRule on success.
+type deleteLoadBalancerRuleResponse struct {
+	DeleteLoadBalancerRule *deleteLoadBalancerRuleDeleteLoadBalancerRuleResponse `json:"deleteLoadBalancerRule"`
+}
+
+// GetDeleteLoadBalancerRule returns deleteLoadBalancerRuleResponse.DeleteLoadBalancerRule, and is useful for accessing the field via an interface.
+func (v *deleteLoadBalancerRuleResponse) GetDeleteLoadBalancerRule() *deleteLoadBalancerRuleDeleteLoadBalancerRuleResponse {
+	return v.DeleteLoadBalancerRule
+}
 
 // deleteNetworkDeleteNetworkResponse includes the requested fields of the GraphQL type Response.
 type deleteNetworkDeleteNetworkResponse struct {
@@ -2323,6 +2817,202 @@ type getKeyResponse struct {
 // GetGetKey returns getKeyResponse.GetKey, and is useful for accessing the field via an interface.
 func (v *getKeyResponse) GetGetKey() *getKeyGetKeyW1KeyResponse { return v.GetKey }
 
+// getLoadBalancerGetLoadBalancerLoadBalancerResponse includes the requested fields of the GraphQL type LoadBalancerResponse.
+type getLoadBalancerGetLoadBalancerLoadBalancerResponse struct {
+	Code int                                                                `json:"code"`
+	Err  *string                                                            `json:"err"`
+	Msg  *getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancer `json:"msg"`
+}
+
+// GetCode returns getLoadBalancerGetLoadBalancerLoadBalancerResponse.Code, and is useful for accessing the field via an interface.
+func (v *getLoadBalancerGetLoadBalancerLoadBalancerResponse) GetCode() int { return v.Code }
+
+// GetErr returns getLoadBalancerGetLoadBalancerLoadBalancerResponse.Err, and is useful for accessing the field via an interface.
+func (v *getLoadBalancerGetLoadBalancerLoadBalancerResponse) GetErr() *string { return v.Err }
+
+// GetMsg returns getLoadBalancerGetLoadBalancerLoadBalancerResponse.Msg, and is useful for accessing the field via an interface.
+func (v *getLoadBalancerGetLoadBalancerLoadBalancerResponse) GetMsg() *getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancer {
+	return v.Msg
+}
+
+// getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancer includes the requested fields of the GraphQL type LoadBalancer.
+type getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancer struct {
+	Id          string                                                                                                `json:"id"`
+	Name        string                                                                                                `json:"name"`
+	FrontendIPs []*getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancerFrontendIPsLoadBalancerFrontendIP `json:"frontendIPs"`
+	Backends    []*getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancerBackendsLoadBalancerBackend       `json:"backends"`
+	Rules       []*getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancerRulesLoadBalancerRule             `json:"rules"`
+}
+
+// GetId returns getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancer.Id, and is useful for accessing the field via an interface.
+func (v *getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancer) GetId() string {
+	return v.Id
+}
+
+// GetName returns getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancer.Name, and is useful for accessing the field via an interface.
+func (v *getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancer) GetName() string {
+	return v.Name
+}
+
+// GetFrontendIPs returns getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancer.FrontendIPs, and is useful for accessing the field via an interface.
+func (v *getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancer) GetFrontendIPs() []*getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancerFrontendIPsLoadBalancerFrontendIP {
+	return v.FrontendIPs
+}
+
+// GetBackends returns getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancer.Backends, and is useful for accessing the field via an interface.
+func (v *getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancer) GetBackends() []*getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancerBackendsLoadBalancerBackend {
+	return v.Backends
+}
+
+// GetRules returns getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancer.Rules, and is useful for accessing the field via an interface.
+func (v *getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancer) GetRules() []*getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancerRulesLoadBalancerRule {
+	return v.Rules
+}
+
+// getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancerBackendsLoadBalancerBackend includes the requested fields of the GraphQL type LoadBalancerBackend.
+type getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancerBackendsLoadBalancerBackend struct {
+	Id          string                                                                                                                          `json:"id"`
+	Members     []*getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancerBackendsLoadBalancerBackendMembersLoadBalancerBackendMember `json:"members"`
+	HealthCheck *getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancerBackendsLoadBalancerBackendHealthCheckLoadBalancerHealthCheck `json:"healthCheck"`
+}
+
+// GetId returns getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancerBackendsLoadBalancerBackend.Id, and is useful for accessing the field via an interface.
+func (v *getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancerBackendsLoadBalancerBackend) GetId() string {
+	return v.Id
+}
+
+// GetMembers returns getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancerBackendsLoadBalancerBackend.Members, and is useful for accessing the field via an interface.
+func (v *getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancerBackendsLoadBalancerBackend) GetMembers() []*getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancerBackendsLoadBalancerBackendMembersLoadBalancerBackendMember {
+	return v.Members
+}
+
+// GetHealthCheck returns getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancerBackendsLoadBalancerBackend.HealthCheck, and is useful for accessing the field via an interface.
+func (v *getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancerBackendsLoadBalancerBackend) GetHealthCheck() *getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancerBackendsLoadBalancerBackendHealthCheckLoadBalancerHealthCheck {
+	return v.HealthCheck
+}
+
+// getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancerBackendsLoadBalancerBackendHealthCheckLoadBalancerHealthCheck includes the requested fields of the GraphQL type LoadBalancerHealthCheck.
+type getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancerBackendsLoadBalancerBackendHealthCheckLoadBalancerHealthCheck struct {
+	Id         string              `json:"id"`
+	Protocol   HealthCheckProtocol `json:"protocol"`
+	Port       int                 `json:"port"`
+	Path       *string             `json:"path"`
+	Expect     *int                `json:"expect"`
+	IntervalMs *int                `json:"intervalMs"`
+	TimeoutMs  *int                `json:"timeoutMs"`
+	Rise       *int                `json:"rise"`
+	Fall       *int                `json:"fall"`
+}
+
+// GetId returns getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancerBackendsLoadBalancerBackendHealthCheckLoadBalancerHealthCheck.Id, and is useful for accessing the field via an interface.
+func (v *getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancerBackendsLoadBalancerBackendHealthCheckLoadBalancerHealthCheck) GetId() string {
+	return v.Id
+}
+
+// GetProtocol returns getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancerBackendsLoadBalancerBackendHealthCheckLoadBalancerHealthCheck.Protocol, and is useful for accessing the field via an interface.
+func (v *getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancerBackendsLoadBalancerBackendHealthCheckLoadBalancerHealthCheck) GetProtocol() HealthCheckProtocol {
+	return v.Protocol
+}
+
+// GetPort returns getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancerBackendsLoadBalancerBackendHealthCheckLoadBalancerHealthCheck.Port, and is useful for accessing the field via an interface.
+func (v *getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancerBackendsLoadBalancerBackendHealthCheckLoadBalancerHealthCheck) GetPort() int {
+	return v.Port
+}
+
+// GetPath returns getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancerBackendsLoadBalancerBackendHealthCheckLoadBalancerHealthCheck.Path, and is useful for accessing the field via an interface.
+func (v *getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancerBackendsLoadBalancerBackendHealthCheckLoadBalancerHealthCheck) GetPath() *string {
+	return v.Path
+}
+
+// GetExpect returns getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancerBackendsLoadBalancerBackendHealthCheckLoadBalancerHealthCheck.Expect, and is useful for accessing the field via an interface.
+func (v *getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancerBackendsLoadBalancerBackendHealthCheckLoadBalancerHealthCheck) GetExpect() *int {
+	return v.Expect
+}
+
+// GetIntervalMs returns getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancerBackendsLoadBalancerBackendHealthCheckLoadBalancerHealthCheck.IntervalMs, and is useful for accessing the field via an interface.
+func (v *getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancerBackendsLoadBalancerBackendHealthCheckLoadBalancerHealthCheck) GetIntervalMs() *int {
+	return v.IntervalMs
+}
+
+// GetTimeoutMs returns getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancerBackendsLoadBalancerBackendHealthCheckLoadBalancerHealthCheck.TimeoutMs, and is useful for accessing the field via an interface.
+func (v *getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancerBackendsLoadBalancerBackendHealthCheckLoadBalancerHealthCheck) GetTimeoutMs() *int {
+	return v.TimeoutMs
+}
+
+// GetRise returns getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancerBackendsLoadBalancerBackendHealthCheckLoadBalancerHealthCheck.Rise, and is useful for accessing the field via an interface.
+func (v *getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancerBackendsLoadBalancerBackendHealthCheckLoadBalancerHealthCheck) GetRise() *int {
+	return v.Rise
+}
+
+// GetFall returns getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancerBackendsLoadBalancerBackendHealthCheckLoadBalancerHealthCheck.Fall, and is useful for accessing the field via an interface.
+func (v *getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancerBackendsLoadBalancerBackendHealthCheckLoadBalancerHealthCheck) GetFall() *int {
+	return v.Fall
+}
+
+// getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancerBackendsLoadBalancerBackendMembersLoadBalancerBackendMember includes the requested fields of the GraphQL type LoadBalancerBackendMember.
+type getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancerBackendsLoadBalancerBackendMembersLoadBalancerBackendMember struct {
+	VmId     string `json:"vmId"`
+	Weight   int    `json:"weight"`
+	Disabled bool   `json:"disabled"`
+}
+
+// GetVmId returns getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancerBackendsLoadBalancerBackendMembersLoadBalancerBackendMember.VmId, and is useful for accessing the field via an interface.
+func (v *getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancerBackendsLoadBalancerBackendMembersLoadBalancerBackendMember) GetVmId() string {
+	return v.VmId
+}
+
+// GetWeight returns getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancerBackendsLoadBalancerBackendMembersLoadBalancerBackendMember.Weight, and is useful for accessing the field via an interface.
+func (v *getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancerBackendsLoadBalancerBackendMembersLoadBalancerBackendMember) GetWeight() int {
+	return v.Weight
+}
+
+// GetDisabled returns getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancerBackendsLoadBalancerBackendMembersLoadBalancerBackendMember.Disabled, and is useful for accessing the field via an interface.
+func (v *getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancerBackendsLoadBalancerBackendMembersLoadBalancerBackendMember) GetDisabled() bool {
+	return v.Disabled
+}
+
+// getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancerFrontendIPsLoadBalancerFrontendIP includes the requested fields of the GraphQL type LoadBalancerFrontendIP.
+type getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancerFrontendIPsLoadBalancerFrontendIP struct {
+	Id           string  `json:"id"`
+	FloatingIPId *string `json:"floatingIPId"`
+}
+
+// GetId returns getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancerFrontendIPsLoadBalancerFrontendIP.Id, and is useful for accessing the field via an interface.
+func (v *getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancerFrontendIPsLoadBalancerFrontendIP) GetId() string {
+	return v.Id
+}
+
+// GetFloatingIPId returns getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancerFrontendIPsLoadBalancerFrontendIP.FloatingIPId, and is useful for accessing the field via an interface.
+func (v *getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancerFrontendIPsLoadBalancerFrontendIP) GetFloatingIPId() *string {
+	return v.FloatingIPId
+}
+
+// getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancerRulesLoadBalancerRule includes the requested fields of the GraphQL type LoadBalancerRule.
+type getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancerRulesLoadBalancerRule struct {
+	Id           string `json:"id"`
+	FrontendPort int    `json:"frontendPort"`
+}
+
+// GetId returns getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancerRulesLoadBalancerRule.Id, and is useful for accessing the field via an interface.
+func (v *getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancerRulesLoadBalancerRule) GetId() string {
+	return v.Id
+}
+
+// GetFrontendPort returns getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancerRulesLoadBalancerRule.FrontendPort, and is useful for accessing the field via an interface.
+func (v *getLoadBalancerGetLoadBalancerLoadBalancerResponseMsgLoadBalancerRulesLoadBalancerRule) GetFrontendPort() int {
+	return v.FrontendPort
+}
+
+// getLoadBalancerResponse is returned by getLoadBalancer on success.
+type getLoadBalancerResponse struct {
+	GetLoadBalancer *getLoadBalancerGetLoadBalancerLoadBalancerResponse `json:"getLoadBalancer"`
+}
+
+// GetGetLoadBalancer returns getLoadBalancerResponse.GetLoadBalancer, and is useful for accessing the field via an interface.
+func (v *getLoadBalancerResponse) GetGetLoadBalancer() *getLoadBalancerGetLoadBalancerLoadBalancerResponse {
+	return v.GetLoadBalancer
+}
+
 // getNetworkGetNetworkW1NetworkResponse includes the requested fields of the GraphQL type W1NetworkResponse.
 type getNetworkGetNetworkW1NetworkResponse struct {
 	Code int                                                `json:"code"`
@@ -2436,6 +3126,38 @@ type meResponse struct {
 
 // GetMe returns meResponse.Me, and is useful for accessing the field via an interface.
 func (v *meResponse) GetMe() *meMeUserInformation { return v.Me }
+
+// removeVmsFromLoadBalancerBackendRemoveVmsFromLoadBalancerBackendResponse includes the requested fields of the GraphQL type Response.
+type removeVmsFromLoadBalancerBackendRemoveVmsFromLoadBalancerBackendResponse struct {
+	Code int     `json:"code"`
+	Err  *string `json:"err"`
+	Msg  *string `json:"msg"`
+}
+
+// GetCode returns removeVmsFromLoadBalancerBackendRemoveVmsFromLoadBalancerBackendResponse.Code, and is useful for accessing the field via an interface.
+func (v *removeVmsFromLoadBalancerBackendRemoveVmsFromLoadBalancerBackendResponse) GetCode() int {
+	return v.Code
+}
+
+// GetErr returns removeVmsFromLoadBalancerBackendRemoveVmsFromLoadBalancerBackendResponse.Err, and is useful for accessing the field via an interface.
+func (v *removeVmsFromLoadBalancerBackendRemoveVmsFromLoadBalancerBackendResponse) GetErr() *string {
+	return v.Err
+}
+
+// GetMsg returns removeVmsFromLoadBalancerBackendRemoveVmsFromLoadBalancerBackendResponse.Msg, and is useful for accessing the field via an interface.
+func (v *removeVmsFromLoadBalancerBackendRemoveVmsFromLoadBalancerBackendResponse) GetMsg() *string {
+	return v.Msg
+}
+
+// removeVmsFromLoadBalancerBackendResponse is returned by removeVmsFromLoadBalancerBackend on success.
+type removeVmsFromLoadBalancerBackendResponse struct {
+	RemoveVmsFromLoadBalancerBackend *removeVmsFromLoadBalancerBackendRemoveVmsFromLoadBalancerBackendResponse `json:"removeVmsFromLoadBalancerBackend"`
+}
+
+// GetRemoveVmsFromLoadBalancerBackend returns removeVmsFromLoadBalancerBackendResponse.RemoveVmsFromLoadBalancerBackend, and is useful for accessing the field via an interface.
+func (v *removeVmsFromLoadBalancerBackendResponse) GetRemoveVmsFromLoadBalancerBackend() *removeVmsFromLoadBalancerBackendRemoveVmsFromLoadBalancerBackendResponse {
+	return v.RemoveVmsFromLoadBalancerBackend
+}
 
 // setNetworkIPv6InboundResponse is returned by setNetworkIPv6Inbound on success.
 type setNetworkIPv6InboundResponse struct {
@@ -2659,6 +3381,90 @@ type updateKeyUpdateKeyW1KeyResponseMsgW1Key struct {
 // GetId returns updateKeyUpdateKeyW1KeyResponseMsgW1Key.Id, and is useful for accessing the field via an interface.
 func (v *updateKeyUpdateKeyW1KeyResponseMsgW1Key) GetId() string { return v.Id }
 
+// updateLoadBalancerBackendMemberResponse is returned by updateLoadBalancerBackendMember on success.
+type updateLoadBalancerBackendMemberResponse struct {
+	UpdateLoadBalancerBackendMember *updateLoadBalancerBackendMemberUpdateLoadBalancerBackendMemberLoadBalancerBackendMemberResponse `json:"updateLoadBalancerBackendMember"`
+}
+
+// GetUpdateLoadBalancerBackendMember returns updateLoadBalancerBackendMemberResponse.UpdateLoadBalancerBackendMember, and is useful for accessing the field via an interface.
+func (v *updateLoadBalancerBackendMemberResponse) GetUpdateLoadBalancerBackendMember() *updateLoadBalancerBackendMemberUpdateLoadBalancerBackendMemberLoadBalancerBackendMemberResponse {
+	return v.UpdateLoadBalancerBackendMember
+}
+
+// updateLoadBalancerBackendMemberUpdateLoadBalancerBackendMemberLoadBalancerBackendMemberResponse includes the requested fields of the GraphQL type LoadBalancerBackendMemberResponse.
+type updateLoadBalancerBackendMemberUpdateLoadBalancerBackendMemberLoadBalancerBackendMemberResponse struct {
+	Code int                                                                                                                          `json:"code"`
+	Err  *string                                                                                                                      `json:"err"`
+	Msg  *updateLoadBalancerBackendMemberUpdateLoadBalancerBackendMemberLoadBalancerBackendMemberResponseMsgLoadBalancerBackendMember `json:"msg"`
+}
+
+// GetCode returns updateLoadBalancerBackendMemberUpdateLoadBalancerBackendMemberLoadBalancerBackendMemberResponse.Code, and is useful for accessing the field via an interface.
+func (v *updateLoadBalancerBackendMemberUpdateLoadBalancerBackendMemberLoadBalancerBackendMemberResponse) GetCode() int {
+	return v.Code
+}
+
+// GetErr returns updateLoadBalancerBackendMemberUpdateLoadBalancerBackendMemberLoadBalancerBackendMemberResponse.Err, and is useful for accessing the field via an interface.
+func (v *updateLoadBalancerBackendMemberUpdateLoadBalancerBackendMemberLoadBalancerBackendMemberResponse) GetErr() *string {
+	return v.Err
+}
+
+// GetMsg returns updateLoadBalancerBackendMemberUpdateLoadBalancerBackendMemberLoadBalancerBackendMemberResponse.Msg, and is useful for accessing the field via an interface.
+func (v *updateLoadBalancerBackendMemberUpdateLoadBalancerBackendMemberLoadBalancerBackendMemberResponse) GetMsg() *updateLoadBalancerBackendMemberUpdateLoadBalancerBackendMemberLoadBalancerBackendMemberResponseMsgLoadBalancerBackendMember {
+	return v.Msg
+}
+
+// updateLoadBalancerBackendMemberUpdateLoadBalancerBackendMemberLoadBalancerBackendMemberResponseMsgLoadBalancerBackendMember includes the requested fields of the GraphQL type LoadBalancerBackendMember.
+type updateLoadBalancerBackendMemberUpdateLoadBalancerBackendMemberLoadBalancerBackendMemberResponseMsgLoadBalancerBackendMember struct {
+	VmId string `json:"vmId"`
+}
+
+// GetVmId returns updateLoadBalancerBackendMemberUpdateLoadBalancerBackendMemberLoadBalancerBackendMemberResponseMsgLoadBalancerBackendMember.VmId, and is useful for accessing the field via an interface.
+func (v *updateLoadBalancerBackendMemberUpdateLoadBalancerBackendMemberLoadBalancerBackendMemberResponseMsgLoadBalancerBackendMember) GetVmId() string {
+	return v.VmId
+}
+
+// updateLoadBalancerHealthCheckResponse is returned by updateLoadBalancerHealthCheck on success.
+type updateLoadBalancerHealthCheckResponse struct {
+	UpdateLoadBalancerHealthCheck *updateLoadBalancerHealthCheckUpdateLoadBalancerHealthCheckLoadBalancerHealthCheckResponse `json:"updateLoadBalancerHealthCheck"`
+}
+
+// GetUpdateLoadBalancerHealthCheck returns updateLoadBalancerHealthCheckResponse.UpdateLoadBalancerHealthCheck, and is useful for accessing the field via an interface.
+func (v *updateLoadBalancerHealthCheckResponse) GetUpdateLoadBalancerHealthCheck() *updateLoadBalancerHealthCheckUpdateLoadBalancerHealthCheckLoadBalancerHealthCheckResponse {
+	return v.UpdateLoadBalancerHealthCheck
+}
+
+// updateLoadBalancerHealthCheckUpdateLoadBalancerHealthCheckLoadBalancerHealthCheckResponse includes the requested fields of the GraphQL type LoadBalancerHealthCheckResponse.
+type updateLoadBalancerHealthCheckUpdateLoadBalancerHealthCheckLoadBalancerHealthCheckResponse struct {
+	Code int                                                                                                                  `json:"code"`
+	Err  *string                                                                                                              `json:"err"`
+	Msg  *updateLoadBalancerHealthCheckUpdateLoadBalancerHealthCheckLoadBalancerHealthCheckResponseMsgLoadBalancerHealthCheck `json:"msg"`
+}
+
+// GetCode returns updateLoadBalancerHealthCheckUpdateLoadBalancerHealthCheckLoadBalancerHealthCheckResponse.Code, and is useful for accessing the field via an interface.
+func (v *updateLoadBalancerHealthCheckUpdateLoadBalancerHealthCheckLoadBalancerHealthCheckResponse) GetCode() int {
+	return v.Code
+}
+
+// GetErr returns updateLoadBalancerHealthCheckUpdateLoadBalancerHealthCheckLoadBalancerHealthCheckResponse.Err, and is useful for accessing the field via an interface.
+func (v *updateLoadBalancerHealthCheckUpdateLoadBalancerHealthCheckLoadBalancerHealthCheckResponse) GetErr() *string {
+	return v.Err
+}
+
+// GetMsg returns updateLoadBalancerHealthCheckUpdateLoadBalancerHealthCheckLoadBalancerHealthCheckResponse.Msg, and is useful for accessing the field via an interface.
+func (v *updateLoadBalancerHealthCheckUpdateLoadBalancerHealthCheckLoadBalancerHealthCheckResponse) GetMsg() *updateLoadBalancerHealthCheckUpdateLoadBalancerHealthCheckLoadBalancerHealthCheckResponseMsgLoadBalancerHealthCheck {
+	return v.Msg
+}
+
+// updateLoadBalancerHealthCheckUpdateLoadBalancerHealthCheckLoadBalancerHealthCheckResponseMsgLoadBalancerHealthCheck includes the requested fields of the GraphQL type LoadBalancerHealthCheck.
+type updateLoadBalancerHealthCheckUpdateLoadBalancerHealthCheckLoadBalancerHealthCheckResponseMsgLoadBalancerHealthCheck struct {
+	Id string `json:"id"`
+}
+
+// GetId returns updateLoadBalancerHealthCheckUpdateLoadBalancerHealthCheckLoadBalancerHealthCheckResponseMsgLoadBalancerHealthCheck.Id, and is useful for accessing the field via an interface.
+func (v *updateLoadBalancerHealthCheckUpdateLoadBalancerHealthCheckLoadBalancerHealthCheckResponseMsgLoadBalancerHealthCheck) GetId() string {
+	return v.Id
+}
+
 // updateNetworkResponse is returned by updateNetwork on success.
 type updateNetworkResponse struct {
 	UpdateNetwork *updateNetworkUpdateNetworkW1NetworkResponse `json:"updateNetwork"`
@@ -2762,6 +3568,46 @@ func addIPv6ToNetwork(
 	}
 
 	data_ = &addIPv6ToNetworkResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The mutation executed by addVmsToLoadBalancerBackend.
+const addVmsToLoadBalancerBackend_Operation = `
+mutation addVmsToLoadBalancerBackend ($projectId: UUID!, $backendId: UUID!, $vms: [UUID!]!) {
+	addVmsToLoadBalancerBackend(projectId: $projectId, loadBalancerBackendId: $backendId, vms: $vms) {
+		code
+		err
+		msg
+	}
+}
+`
+
+func addVmsToLoadBalancerBackend(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	projectId string,
+	backendId string,
+	vms []string,
+) (data_ *addVmsToLoadBalancerBackendResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "addVmsToLoadBalancerBackend",
+		Query:  addVmsToLoadBalancerBackend_Operation,
+		Variables: &__addVmsToLoadBalancerBackendInput{
+			ProjectId: projectId,
+			BackendId: backendId,
+			Vms:       vms,
+		},
+	}
+
+	data_ = &addVmsToLoadBalancerBackendResponse{}
 	resp_ := &graphql.Response{Data: data_}
 
 	err_ = client_.MakeRequest(
@@ -3035,6 +3881,154 @@ func createKey(
 	}
 
 	data_ = &createKeyResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The mutation executed by createLoadBalancer.
+const createLoadBalancer_Operation = `
+mutation createLoadBalancer ($projectId: UUID!, $name: String!, $floatingIPId: UUID!, $ports: [Int!]!, $members: [LoadBalancerMemberInput!]!, $healthCheck: LoadBalancerHealthCheckInput!) {
+	createLoadBalancer(projectId: $projectId, name: $name, floatingIPId: $floatingIPId, ports: $ports, members: $members, healthCheck: $healthCheck) {
+		code
+		err
+		msg {
+			id
+		}
+	}
+}
+`
+
+func createLoadBalancer(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	projectId string,
+	name string,
+	floatingIPId string,
+	ports []int,
+	members []*LoadBalancerMemberInput,
+	healthCheck *LoadBalancerHealthCheckInput,
+) (data_ *createLoadBalancerResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "createLoadBalancer",
+		Query:  createLoadBalancer_Operation,
+		Variables: &__createLoadBalancerInput{
+			ProjectId:    projectId,
+			Name:         name,
+			FloatingIPId: floatingIPId,
+			Ports:        ports,
+			Members:      members,
+			HealthCheck:  healthCheck,
+		},
+	}
+
+	data_ = &createLoadBalancerResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The mutation executed by createLoadBalancerHealthCheck.
+const createLoadBalancerHealthCheck_Operation = `
+mutation createLoadBalancerHealthCheck ($projectId: UUID!, $backendId: UUID!, $protocol: HealthCheckProtocol!, $port: Int!, $path: String, $expect: Int, $intervalMs: Int, $timeoutMs: Int, $rise: Int, $fall: Int) {
+	createLoadBalancerHealthCheck(projectId: $projectId, loadBalancerBackendId: $backendId, protocol: $protocol, port: $port, path: $path, expect: $expect, intervalMs: $intervalMs, timeoutMs: $timeoutMs, rise: $rise, fall: $fall) {
+		code
+		err
+		msg {
+			id
+		}
+	}
+}
+`
+
+func createLoadBalancerHealthCheck(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	projectId string,
+	backendId string,
+	protocol HealthCheckProtocol,
+	port int,
+	path *string,
+	expect *int,
+	intervalMs *int,
+	timeoutMs *int,
+	rise *int,
+	fall *int,
+) (data_ *createLoadBalancerHealthCheckResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "createLoadBalancerHealthCheck",
+		Query:  createLoadBalancerHealthCheck_Operation,
+		Variables: &__createLoadBalancerHealthCheckInput{
+			ProjectId:  projectId,
+			BackendId:  backendId,
+			Protocol:   protocol,
+			Port:       port,
+			Path:       path,
+			Expect:     expect,
+			IntervalMs: intervalMs,
+			TimeoutMs:  timeoutMs,
+			Rise:       rise,
+			Fall:       fall,
+		},
+	}
+
+	data_ = &createLoadBalancerHealthCheckResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The mutation executed by createLoadBalancerRule.
+const createLoadBalancerRule_Operation = `
+mutation createLoadBalancerRule ($projectId: UUID!, $frontendIPId: UUID!, $backendId: UUID!, $port: Int!) {
+	createLoadBalancerRule(projectId: $projectId, loadBalancerFrontendIPId: $frontendIPId, loadBalancerBackendId: $backendId, frontendPort: $port) {
+		code
+		err
+		msg {
+			id
+		}
+	}
+}
+`
+
+func createLoadBalancerRule(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	projectId string,
+	frontendIPId string,
+	backendId string,
+	port int,
+) (data_ *createLoadBalancerRuleResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "createLoadBalancerRule",
+		Query:  createLoadBalancerRule_Operation,
+		Variables: &__createLoadBalancerRuleInput{
+			ProjectId:    projectId,
+			FrontendIPId: frontendIPId,
+			BackendId:    backendId,
+			Port:         port,
+		},
+	}
+
+	data_ = &createLoadBalancerRuleResponse{}
 	resp_ := &graphql.Response{Data: data_}
 
 	err_ = client_.MakeRequest(
@@ -3388,6 +4382,82 @@ func deleteKey(
 	}
 
 	data_ = &deleteKeyResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The mutation executed by deleteLoadBalancer.
+const deleteLoadBalancer_Operation = `
+mutation deleteLoadBalancer ($id: UUID!, $projectId: UUID!) {
+	deleteLoadBalancer(id: $id, projectId: $projectId) {
+		code
+		err
+		msg
+	}
+}
+`
+
+func deleteLoadBalancer(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	id string,
+	projectId string,
+) (data_ *deleteLoadBalancerResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "deleteLoadBalancer",
+		Query:  deleteLoadBalancer_Operation,
+		Variables: &__deleteLoadBalancerInput{
+			Id:        id,
+			ProjectId: projectId,
+		},
+	}
+
+	data_ = &deleteLoadBalancerResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The mutation executed by deleteLoadBalancerRule.
+const deleteLoadBalancerRule_Operation = `
+mutation deleteLoadBalancerRule ($id: UUID!, $projectId: UUID!) {
+	deleteLoadBalancerRule(id: $id, projectId: $projectId) {
+		code
+		err
+		msg
+	}
+}
+`
+
+func deleteLoadBalancerRule(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	id string,
+	projectId string,
+) (data_ *deleteLoadBalancerRuleResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "deleteLoadBalancerRule",
+		Query:  deleteLoadBalancerRule_Operation,
+		Variables: &__deleteLoadBalancerRuleInput{
+			Id:        id,
+			ProjectId: projectId,
+		},
+	}
+
+	data_ = &deleteLoadBalancerRuleResponse{}
 	resp_ := &graphql.Response{Data: data_}
 
 	err_ = client_.MakeRequest(
@@ -3973,6 +5043,74 @@ func getKey(
 	return data_, err_
 }
 
+// The query executed by getLoadBalancer.
+const getLoadBalancer_Operation = `
+query getLoadBalancer ($id: UUID!, $projectId: UUID!) {
+	getLoadBalancer(id: $id, projectId: $projectId) {
+		code
+		err
+		msg {
+			id
+			name
+			frontendIPs {
+				id
+				floatingIPId
+			}
+			backends {
+				id
+				members {
+					vmId
+					weight
+					disabled
+				}
+				healthCheck {
+					id
+					protocol
+					port
+					path
+					expect
+					intervalMs
+					timeoutMs
+					rise
+					fall
+				}
+			}
+			rules {
+				id
+				frontendPort
+			}
+		}
+	}
+}
+`
+
+func getLoadBalancer(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	id string,
+	projectId string,
+) (data_ *getLoadBalancerResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "getLoadBalancer",
+		Query:  getLoadBalancer_Operation,
+		Variables: &__getLoadBalancerInput{
+			Id:        id,
+			ProjectId: projectId,
+		},
+	}
+
+	data_ = &getLoadBalancerResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
 // The query executed by getNetwork.
 const getNetwork_Operation = `
 query getNetwork ($id: UUID!, $projectId: UUID!) {
@@ -4044,6 +5182,46 @@ func me(
 	}
 
 	data_ = &meResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The mutation executed by removeVmsFromLoadBalancerBackend.
+const removeVmsFromLoadBalancerBackend_Operation = `
+mutation removeVmsFromLoadBalancerBackend ($projectId: UUID!, $backendId: UUID!, $vms: [UUID!]!) {
+	removeVmsFromLoadBalancerBackend(projectId: $projectId, loadBalancerBackendId: $backendId, vms: $vms) {
+		code
+		err
+		msg
+	}
+}
+`
+
+func removeVmsFromLoadBalancerBackend(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	projectId string,
+	backendId string,
+	vms []string,
+) (data_ *removeVmsFromLoadBalancerBackendResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "removeVmsFromLoadBalancerBackend",
+		Query:  removeVmsFromLoadBalancerBackend_Operation,
+		Variables: &__removeVmsFromLoadBalancerBackendInput{
+			ProjectId: projectId,
+			BackendId: backendId,
+			Vms:       vms,
+		},
+	}
+
+	data_ = &removeVmsFromLoadBalancerBackendResponse{}
 	resp_ := &graphql.Response{Data: data_}
 
 	err_ = client_.MakeRequest(
@@ -4228,6 +5406,108 @@ func updateKey(
 	}
 
 	data_ = &updateKeyResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The mutation executed by updateLoadBalancerBackendMember.
+const updateLoadBalancerBackendMember_Operation = `
+mutation updateLoadBalancerBackendMember ($projectId: UUID!, $backendId: UUID!, $vmId: UUID!, $weight: Int!, $disabled: Boolean!) {
+	updateLoadBalancerBackendMember(projectId: $projectId, loadBalancerBackendId: $backendId, vmId: $vmId, weight: $weight, disabled: $disabled) {
+		code
+		err
+		msg {
+			vmId
+		}
+	}
+}
+`
+
+func updateLoadBalancerBackendMember(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	projectId string,
+	backendId string,
+	vmId string,
+	weight int,
+	disabled bool,
+) (data_ *updateLoadBalancerBackendMemberResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "updateLoadBalancerBackendMember",
+		Query:  updateLoadBalancerBackendMember_Operation,
+		Variables: &__updateLoadBalancerBackendMemberInput{
+			ProjectId: projectId,
+			BackendId: backendId,
+			VmId:      vmId,
+			Weight:    weight,
+			Disabled:  disabled,
+		},
+	}
+
+	data_ = &updateLoadBalancerBackendMemberResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The mutation executed by updateLoadBalancerHealthCheck.
+const updateLoadBalancerHealthCheck_Operation = `
+mutation updateLoadBalancerHealthCheck ($id: UUID!, $projectId: UUID!, $protocol: HealthCheckProtocol!, $port: Int!, $path: String, $expect: Int, $intervalMs: Int, $timeoutMs: Int, $rise: Int, $fall: Int) {
+	updateLoadBalancerHealthCheck(id: $id, projectId: $projectId, protocol: $protocol, port: $port, path: $path, expect: $expect, intervalMs: $intervalMs, timeoutMs: $timeoutMs, rise: $rise, fall: $fall) {
+		code
+		err
+		msg {
+			id
+		}
+	}
+}
+`
+
+func updateLoadBalancerHealthCheck(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	id string,
+	projectId string,
+	protocol HealthCheckProtocol,
+	port int,
+	path *string,
+	expect *int,
+	intervalMs *int,
+	timeoutMs *int,
+	rise *int,
+	fall *int,
+) (data_ *updateLoadBalancerHealthCheckResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "updateLoadBalancerHealthCheck",
+		Query:  updateLoadBalancerHealthCheck_Operation,
+		Variables: &__updateLoadBalancerHealthCheckInput{
+			Id:         id,
+			ProjectId:  projectId,
+			Protocol:   protocol,
+			Port:       port,
+			Path:       path,
+			Expect:     expect,
+			IntervalMs: intervalMs,
+			TimeoutMs:  timeoutMs,
+			Rise:       rise,
+			Fall:       fall,
+		},
+	}
+
+	data_ = &updateLoadBalancerHealthCheckResponse{}
 	resp_ := &graphql.Response{Data: data_}
 
 	err_ = client_.MakeRequest(

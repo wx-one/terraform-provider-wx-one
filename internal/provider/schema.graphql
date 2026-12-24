@@ -1,3 +1,8 @@
+enum AlgorithmType {
+  ROUND_ROBIN
+  LEAST_CONNECTIONS
+  IP_HASH
+}
 enum AvailabilityZone {
   wx_dus_1
   wx_dus_2
@@ -105,6 +110,11 @@ type FloatingIPResponse {
   err: String
   msg: W1FloatingIP
 }
+enum HealthCheckProtocol {
+  http
+  tcp
+  udp
+}
 input InstanceAdditionalInput {
   vTPM: Boolean
   uefi: Boolean
@@ -130,8 +140,75 @@ enum IpVersion {
   IPv6
 }
 scalar JSON
+type LoadBalancer {
+  id: UUID!
+  name: String!
+  frontendIPs: [LoadBalancerFrontendIP!]
+  backends: [LoadBalancerBackend!]
+  rules: [LoadBalancerRule!]
+}
+type LoadBalancerBackend {
+  id: UUID!
+  members: [LoadBalancerBackendMember!]
+  healthCheck: LoadBalancerHealthCheck
+}
+type LoadBalancerBackendMember {
+  vmId: UUID!
+  weight: Int!
+  disabled: Boolean!
+}
+type LoadBalancerBackendMemberResponse {
+  code: Int!
+  err: String
+  msg: LoadBalancerBackendMember
+}
 type LoadBalancerFrontendIP {
   id: UUID!
+  floatingIPId: UUID
+}
+type LoadBalancerHealthCheck {
+  id: UUID!
+  protocol: HealthCheckProtocol!
+  port: Int!
+  path: String
+  expect: Int
+  intervalMs: Int
+  timeoutMs: Int
+  rise: Int
+  fall: Int
+}
+input LoadBalancerHealthCheckInput {
+  protocol: HealthCheckProtocol!
+  port: Int!
+  path: String
+  expect: Int
+  intervalMs: Int
+  timeoutMs: Int
+  rise: Int
+  fall: Int
+}
+type LoadBalancerHealthCheckResponse {
+  code: Int!
+  err: String
+  msg: LoadBalancerHealthCheck
+}
+input LoadBalancerMemberInput {
+  vmId: UUID!
+  weight: Int
+}
+type LoadBalancerResponse {
+  code: Int!
+  err: String
+  msg: LoadBalancer
+}
+type LoadBalancerRule {
+  id: UUID!
+  frontendPort: Int!
+}
+type LoadBalancerRuleResponse {
+  code: Int!
+  err: String
+  msg: LoadBalancerRule
 }
 type Mutation {
   createFloatingIP(projectId: UUID!): FloatingIPResponse
@@ -151,6 +228,15 @@ type Mutation {
   deleteSecurityGroupAssociation(id: UUID!, projectId: UUID!): Response
   createInstance(name: String!, image: UUID!, flavor: UUID!, zone: AvailabilityZone!, networks: [UUID!]!, projectId: UUID, managed: Boolean!, sshKeys: [UUID!], bootDisk: BootDiskInput, additional: InstanceAdditionalInput): W1InstanceResponse
   deleteInstance(id: UUID!, projectId: UUID!): Response
+  createLoadBalancer(projectId: UUID!, name: String!, description: String, floatingIPId: UUID, ports: [Int!], members: [LoadBalancerMemberInput!], healthCheck: LoadBalancerHealthCheckInput): LoadBalancerResponse
+  deleteLoadBalancer(id: UUID!, projectId: UUID!): Response
+  addVmsToLoadBalancerBackend(projectId: UUID!, loadBalancerBackendId: UUID!, vms: [UUID!]!): Response
+  removeVmsFromLoadBalancerBackend(projectId: UUID!, loadBalancerBackendId: UUID!, vms: [UUID!]!): Response
+  createLoadBalancerHealthCheck(projectId: UUID!, loadBalancerBackendId: UUID!, protocol: HealthCheckProtocol!, port: Int!, path: String, expect: Int, intervalMs: Int, timeoutMs: Int, rise: Int, fall: Int): LoadBalancerHealthCheckResponse
+  updateLoadBalancerHealthCheck(id: UUID!, projectId: UUID!, protocol: HealthCheckProtocol!, port: Int!, path: String, expect: Int, intervalMs: Int, timeoutMs: Int, rise: Int, fall: Int): LoadBalancerHealthCheckResponse
+  updateLoadBalancerBackendMember(projectId: UUID!, loadBalancerBackendId: UUID!, vmId: UUID!, weight: Int, disabled: Boolean): LoadBalancerBackendMemberResponse
+  createLoadBalancerRule(projectId: UUID!, loadBalancerFrontendIPId: UUID!, loadBalancerBackendId: UUID!, frontendPort: Int!, backendPort: Int, algorithm: AlgorithmType): LoadBalancerRuleResponse
+  deleteLoadBalancerRule(id: UUID!, projectId: UUID!): Response
   deleteFloatingIP(id: UUID!, projectId: UUID!): Response
   createFloatingGroup(id: UUID!, projectId: UUID!, vms: [FloatingGroupVmInput], natToVmsPrivateIp: Boolean, attach: Boolean): FloatingGroupResponse
   deleteFloatingGroupByFloatingIpIdAndInstanceId(projectId: UUID!, floatingIpId: UUID!, instanceId: UUID!): Response
@@ -194,6 +280,7 @@ type Query {
   getFloatingIPAttachment(id: UUID!, projectId: UUID!): FloatingIPAttachmentResponse
   getDomainZone(projectId: UUID!, id: UUID!): DnsZoneResponse
   getDomainZoneRecords(projectId: UUID!, zoneId: UUID!): DnsRecordListResponse
+  getLoadBalancer(projectId: UUID!, id: UUID!): LoadBalancerResponse
 }
 type Response {
   code: Int!
