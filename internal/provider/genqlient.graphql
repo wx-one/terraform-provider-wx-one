@@ -131,18 +131,26 @@ mutation createNetwork(
   $availabilityZone: AvailabilityZone
   $projectId: UUID
   $subnets: [SubnetInput]!
+  $ipv6: Boolean
+  $ipv6Inbound: Boolean
+  $strictSources: Boolean
 ) {
   createNetwork(
     projectId: $projectId
     name: $name
     availabilityZone: $availabilityZone
     subnets: $subnets
+    ipv6: $ipv6
+    ipv6Inbound: $ipv6Inbound
+    strictSources: $strictSources
   ) {
     code
     err
     msg {
       id
       name
+      ipv6Inbound
+      strictSources
       subnets {
         id
         name
@@ -161,12 +169,60 @@ query getNetwork($id: UUID!, $projectId: UUID!) {
       id
       name
       availabilityZone
+      ipv6Inbound
+      strictSources
       subnets {
         id
         name
         ipVersion
         cidr
       }
+    }
+  }
+}
+
+mutation addIPv6ToNetwork($networkId: UUID!, $projectId: UUID!) {
+  addIPv6ToNetwork(networkId: $networkId, projectId: $projectId) {
+    code
+    err
+    msg {
+      id
+    }
+  }
+}
+
+mutation setNetworkIPv6Inbound(
+  $networkId: UUID!
+  $projectId: UUID!
+  $allow: Boolean!
+) {
+  setNetworkIPv6Inbound(
+    networkId: $networkId
+    projectId: $projectId
+    allow: $allow
+  ) {
+    code
+    err
+    msg {
+      id
+    }
+  }
+}
+
+mutation setNetworkStrictSources(
+  $networkId: UUID!
+  $projectId: UUID!
+  $strict: Boolean!
+) {
+  setNetworkStrictSources(
+    networkId: $networkId
+    projectId: $projectId
+    strict: $strict
+  ) {
+    code
+    err
+    msg {
+      id
     }
   }
 }

@@ -367,7 +367,7 @@ func TestOrderSubnets(t *testing.T) {
 		{Name: types.StringValue("a"), CIDR: types.StringValue("10.0.0.0/24")},
 		{ID: types.StringValue("2"), Name: types.StringValue("b"), CIDR: types.StringValue("10.0.1.0/24")},
 	}
-	v4 := "IPv4"
+	v4 := IpVersionIpv4
 	got := ""
 	for _, s := range orderSubnets(known, []subnetModel{
 		newSubnetModel("9", "a-v6", nil, "2001:db8::/64"),

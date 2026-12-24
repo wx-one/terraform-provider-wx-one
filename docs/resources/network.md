@@ -26,6 +26,17 @@ resource "wxone_network" "example" {
       cidr       = "10.0.0.0/24"
     }
   ]
+
+  # The platform assigns the IPv6 prefix. IPv6 can be added to an existing
+  # network, but not removed again.
+  ipv6 = true
+
+  # true lets IPv6 connections from outside reach the network
+  ipv6_inbound = false
+}
+
+output "ipv6_cidr" {
+  value = wxone_network.example.ipv6_cidr
 }
 ```
 
@@ -37,11 +48,18 @@ resource "wxone_network" "example" {
 - `availability_zone` (String) Availability zone of the network.
 - `name` (String) Name of the network.
 - `project_id` (String) Project id of the network.
-- `subnets` (Attributes List) (see [below for nested schema](#nestedatt--subnets))
+- `subnets` (Attributes List) The IPv4 subnets of the network. (see [below for nested schema](#nestedatt--subnets))
+
+### Optional
+
+- `ipv6` (Boolean) Whether the network has an IPv6 subnet next to the configured ones. The platform assigns its prefix, see ipv6_cidr. It can be added to an existing network, but not removed again. A new network has none by default; without a value an existing network stays as it is.
+- `ipv6_inbound` (Boolean) Whether IPv6 connections from outside reach the network, needs ipv6. Off for a new network by default; without a value an existing network stays as it is.
+- `strict_sources` (Boolean) Whether instances may send only from their own addresses to other instances of the network too. Toward the gateway this is always checked. Leave it off if instances route inside the network, as Kubernetes nodes do. Off for a new network by default; without a value an existing network stays as it is.
 
 ### Read-Only
 
 - `id` (String) ID of the network in UUID format.
+- `ipv6_cidr` (String) CIDR of the IPv6 subnet the platform assigned, null without ipv6.
 
 <a id="nestedatt--subnets"></a>
 ### Nested Schema for `subnets`

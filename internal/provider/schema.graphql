@@ -1,2437 +1,279 @@
-"JSON String"
-scalar JSON
-
-"Version 4 UUID"
-scalar UUID
-
-"E-Mail Address"
-scalar Email
-
-"Pagination Info"
-type PaginationInfo {
-  nextCursor: String
-  prevCursor: String
-  hasNext: Boolean!
-  hasPrev: Boolean!
-  totalCount: Int
+enum AvailabilityZone {
+  wx_dus_1
+  wx_dus_2
+  wx_dus_3
+  wx_dus
 }
-
-"Pagination Input"
+input BootDiskInput {
+  id: UUID!
+  reprovision: Boolean!
+}
+scalar Email
+enum EtherType {
+  IPv4
+  IPv6
+}
+type Flavor {
+  id: UUID!
+}
+type FlavorResponse {
+  code: Int!
+  err: String
+  msg: Flavor
+}
+type FloatingGroupMember {
+  id: UUID!
+  vmId: UUID!
+}
+type FloatingGroupResponse {
+  code: Int!
+  err: String
+  msg: [FloatingGroupMember]
+}
+input FloatingGroupVmInput {
+  priority: Int!
+  vm: UUID!
+}
+union FloatingIPAttachment = FloatingIPInstanceAttachment | LoadBalancerFrontendIP
+type FloatingIPAttachmentResponse {
+  code: Int!
+  err: String
+  msg: FloatingIPAttachment
+}
+type FloatingIPInstance {
+  id: UUID!
+  vmId: UUID!
+  priority: Int!
+}
+type FloatingIPInstanceAttachment {
+  natToVmsPrivateIp: Boolean
+  vms: [FloatingIPInstance]
+}
+type FloatingIPResponse {
+  code: Int!
+  err: String
+  msg: W1FloatingIP
+}
+input InstanceAdditionalInput {
+  vTPM: Boolean
+  uefi: Boolean
+  sevType: W1SevType
+  sevOptions: SevOptionsInput
+  userData: UserDataInput
+}
+enum InstanceStatus {
+  RUNNING
+  BUILD
+  STOPPED
+  DELETED
+  ERROR
+  REBOOT
+  REBUILD
+  SHUTOFF
+  SUSPENDED
+  UPDATING
+  UNKNOWN
+}
+enum IpVersion {
+  IPv4
+  IPv6
+}
+scalar JSON
+type LoadBalancerFrontendIP {
+  id: UUID!
+}
+type Mutation {
+  createFloatingIP(projectId: UUID!): FloatingIPResponse
+  createNetwork(name: String!, availabilityZone: AvailabilityZone, projectId: UUID, subnets: [SubnetInput]!, ipv6: Boolean, ipv6Inbound: Boolean, strictSources: Boolean): W1NetworkResponse
+  addIPv6ToNetwork(networkId: UUID!, projectId: UUID!): W1NetworkResponse
+  setNetworkIPv6Inbound(networkId: UUID!, projectId: UUID!, allow: Boolean!): W1NetworkResponse
+  setNetworkStrictSources(networkId: UUID!, projectId: UUID!, strict: Boolean!): W1NetworkResponse
+  updateNetwork(id: UUID!, projectId: UUID, name: String!): W1NetworkResponse
+  deleteNetwork(id: UUID!, projectId: UUID!): Response
+  createKey(name: String!, projectId: UUID, publicKey: String, projectWide: Boolean = false): W1KeyResponse
+  updateKey(id: UUID!, projectId: UUID, name: String!): W1KeyResponse
+  deleteKey(id: UUID!, projectId: UUID): Response
+  setSecurityGroup(id: UUID!, name: String!, description: String, projectId: UUID!, rules: [W1SecurityGroupRuleInput]): W1SecurityGroupResponse
+  createSecurityGroup(name: String!, description: String, projectId: UUID!, rules: [W1SecurityGroupRuleInput]): W1SecurityGroupResponse
+  deleteSecurityGroup(id: UUID!, projectId: UUID!): Response
+  createSecurityGroupAssociation(projectId: UUID!, securityGroupId: UUID!, vmId: UUID, subnetId: UUID): W1SecurityGroupAssociationResponse
+  deleteSecurityGroupAssociation(id: UUID!, projectId: UUID!): Response
+  createInstance(name: String!, image: UUID!, flavor: UUID!, zone: AvailabilityZone!, networks: [UUID!]!, projectId: UUID, managed: Boolean!, sshKeys: [UUID!], bootDisk: BootDiskInput, additional: InstanceAdditionalInput): W1InstanceResponse
+  deleteInstance(id: UUID!, projectId: UUID!): Response
+  deleteFloatingIP(id: UUID!, projectId: UUID!): Response
+  createFloatingGroup(id: UUID!, projectId: UUID!, vms: [FloatingGroupVmInput], natToVmsPrivateIp: Boolean, attach: Boolean): FloatingGroupResponse
+  deleteFloatingGroupByFloatingIpIdAndInstanceId(projectId: UUID!, floatingIpId: UUID!, instanceId: UUID!): Response
+}
 input PaginationInput {
   cursor: String
   direction: String
   pageSize: Int
 }
-
-"Software Categories"
-enum SoftwareCategory {
-  "all"
-  all
-  "messaging"
-  messaging
-}
-
-"Status of software"
-enum SoftwareStatus {
-  "Software is active"
-  ACTIVE
-  "Software is in delivery"
-  DELIVERY
-  "Request is beeing reviewed"
-  REVIEW
-}
-
-"Project"
 type Project {
-  "ID"
   id: UUID!
-  "Name"
   name: String
 }
-
-"ProjectResponse"
 type ProjectResponse {
-  "Return Code"
   code: Int!
-  "Error Message"
   err: String
-  "Success Message"
   msg: Project
 }
-
-"ProjectListResponse"
-type ProjectListResponse {
-  "Return Code"
-  code: Int!
-  "Error Message"
-  err: String
-  "Success Message"
-  msg: [Project]
-}
-
-"Availability Zone"
-enum AvailabilityZone {
-  "Internal zone for customer workloads"
-  wx_dus_1
-  "Internal zone for customer workloads"
-  wx_dus_2
-  "Internal zone for customer workloads"
-  wx_dus_3
-  "Public zone"
-  wx_dus
-  "Unknown zone"
-  UNKNOWN
-}
-
-"Subnet"
-type Subnet {
-  "ID"
-  id: String!
-  "Name"
-  name: String!
-  "CIDR"
-  cidr: String!
-  "IP Version"
-  ipVersion: String
-}
-
-"Subnet Input"
-input SubnetInput {
-  "Name"
-  name: String!
-  "IP Version"
-  ipVersion: String!
-  "CIDR"
-  cidr: String
-}
-
-"Network"
-type W1Network {
-  "ID"
-  id: UUID!
-  "Name"
-  name: String!
-  "Availability Zone"
-  availabilityZone: AvailabilityZone
-  "Project"
-  project: Project
-  "Subnets"
-  subnets: [Subnet]!
-}
-
-"Network Response"
-type W1NetworkResponse {
-  "Return Code"
-  code: Int!
-  "Error Message"
-  err: String
-  "Success Message"
-  msg: W1Network
-}
-
-"Network List Response"
-type W1NetworkListResponse {
-  "Return Code"
-  code: Int!
-  "Error Message"
-  err: String
-  "Success Message"
-  msg: [W1Network]
-  "Pagination Info"
-  pagination: PaginationInfo
-}
-
-"User"
-type User {
-  "ID"
-  id: UUID!
-  "Name"
-  username: Email!
-  "Role"
-  role: Int
-  "Organization Role"
-  organizationRole: Int
-  "Project Role"
-  projectRole: Int
-}
-
-"User List Response"
-type UserListResponse {
-  "Return Code"
-  code: Int!
-  "Error Message"
-  err: String
-  "Success Message"
-  msg: [User]
-  "Pagination"
-  pagination: PaginationInfo
-}
-
-"Image Type"
-enum W1ImageType {
-  "Default"
-  default
-  "Custom"
-  custom
-}
-
-"Image"
-type W1Image {
-  "ID"
-  id: UUID!
-  "Name"
-  name: String
-  "Type (Custom / Default)"
-  type: W1ImageType
-  "Source (Default Image only)"
-  source: String
-  "Username (Default Image only)"
-  username: String
-  "Operating System (Custom Image only)"
-  os: String
-  "Storage ID (Custom Image only)"
-  storageId: UUID
-  "Filename (Custom Image only)"
-  filename: String
-  "Status of image"
-  status: ImageStatus
-}
-
-"Image Response"
-type W1ImageResponse {
-  "Return Code"
-  code: Int!
-  "Error Message"
-  err: String
-  "Success Message"
-  msg: W1Image
-}
-
-"Image List Response"
-type W1ImageListResponse {
-  "Return Code"
-  code: Int!
-  "Error Message"
-  err: String
-  "Success Message"
-  msg: [W1Image]
-  "Pagination"
-  pagination: PaginationInfo
-}
-
-"Response"
-type Response {
-  "Return Code"
-  code: Int!
-  "Error Message"
-  err: String
-  "Success Message"
-  msg: String
-}
-
-"Flavor Type"
-enum FlavorType {
-  "TBD"
-  vs1
-  "TBD"
-  dd1
-  "TBD"
-  dd2
-  "TBD"
-  ha1
-  "Unknown flavor type"
-  UNKNOWN
-}
-
-"Flavor"
-type Flavor {
-  "ID"
-  id: UUID!
-  "Name"
-  name: String!
-  "The flavor type"
-  type: String!
-  "Description of Flavor"
-  description: String
-  "Is this flavor disabled?"
-  disabled: Boolean
-  "Does this flavor use ephemeral storage?"
-  ephemeral: Int
-  "Properties of the flavor"
-  properties: JSON
-  "RAM in Bytes"
-  ram: Int
-  "TBD"
-  disk: Int
-  "TBD"
-  isPublic: Boolean
-  "TBD"
-  rxtxFactor: Float
-  "TBD"
-  swap: String
-  "Number of VCPUs"
-  vcpus: Int
-}
-
-"Flavor Response"
-type FlavorResponse {
-  "Return Code"
-  code: Int!
-  "Error Message"
-  err: String
-  "Success Message"
-  msg: Flavor
-}
-
-"Flavor List Response"
-type FlavorListResponse {
-  "Return Code"
-  code: Int!
-  "Error Message"
-  err: String
-  "Success Message"
-  msg: [Flavor]
-}
-
-"Quota Type"
-enum QuotaType {
-  "Instance"
-  instance
-  "Volume"
-  volume
-  "Floating IP"
-  floating_ip
-  "Network"
-  network
-  "Custom Image"
-  custom_image
-}
-
-"Quota"
-type Quota {
-  "ID"
-  id: UUID!
-  "ID of project"
-  projectId: String!
-  "Type of quota"
-  type: QuotaType!
-  "Name of quota"
-  name: String!
-  "Count for quota"
-  count: Int!
-  "Availability Zone"
-  availabilityZone: AvailabilityZone
-  "Flavor Type"
-  flavorType: FlavorType
-  "volumeType"
-  volumeType: W1VolumeType
-}
-
-"Boot Disk"
-input BootDiskInput {
-  "ID of Volume"
-  id: UUID!
-  "Should volume be reprovisioned"
-  reprovision: Boolean!
-}
-
-"Volume Type"
-enum W1SevType {
-  "SEV"
-  sev
-  "SEV ES"
-  sev_es
-  "SEV SNP"
-  sev_snp
-  "SEV SNP with ephemeral SVSM vTPM, can be combined with a normal vTPM"
-  sev_snp_vtpm
-}
-
-"Sev Options Input"
-input SevOptionsInput {
-  "dhCert must be set together with session"
-  dhCert: String
-  "session"
-  session: String
-  "kernelHashes"
-  kernelHashes: String
-}
-
-"UserDataInput"
-input UserDataInput {
-  "content"
-  content: JSON!
-  "mode, either deepmerge (default) or override"
-  mode: W1UserDataMode
-}
-
-"Instance Additional Options"
-input InstanceAdditionalInput {
-  "provision VM with vTPM, ignored if not supported by VM type"
-  vTPM: Boolean
-  "use uefi bios, ignored if not supported by VM type"
-  uefi: Boolean
-  "specify the SEV type, ignored if not supported by VM type"
-  sevType: W1SevType
-  "sevOptions"
-  sevOptions: SevOptionsInput
-  "userData"
-  userData: UserDataInput
-}
-
-"Quota Input"
-input QuotaInput {
-  "Type of quota"
-  type: QuotaType!
-  "Name of quota"
-  name: String!
-  "Count for quota"
-  count: Int!
-  "Availability Zone"
-  availabilityZone: AvailabilityZone
-  "Flavor Type"
-  flavorType: FlavorType
-  "volumeType"
-  volumeType: W1VolumeType
-}
-
-"Quotas Check Response"
-type QuotasCheckResponse {
-  "Return Code"
-  code: Int!
-  "Error Message"
-  err: String
-  "Success Message"
-  msg: [String]
-}
-
-"Quota List Response"
-type QuotaListResponse {
-  "Return Code"
-  code: Int!
-  "Error Message"
-  err: String
-  "Success Message"
-  msg: [Quota]
-  "Pagination"
-  pagination: PaginationInfo
-}
-
-"Quota Response"
-type QuotaResponse {
-  "Return Code"
-  code: Int!
-  "Error Message"
-  err: String
-  "Success Message"
-  msg: Quota
-}
-
-"UserDataMode"
-enum W1UserDataMode {
-  "deepmerge"
-  deepmerge
-  "override"
-  override
-}
-
-"Volume Type"
-enum W1VolumeType {
-  "SSD"
-  ssd
-  "NVMe SSD"
-  nvme_ssd
-  "Super Disk"
-  super_disk
-}
-
-"Billing Resource"
-type BillingResource {
-  "ID"
-  resourceId: UUID
-  "Type"
-  resourceType: String
-  "Created At"
-  createdAt: String
-  "Deleted At"
-  deletedAt: String
-}
-
-"SoftwareMode"
-type SoftwareMode {
-  "ID"
-  id: UUID
-  "Name"
-  name: String
-  "Description"
-  description: String
-  "html template"
-  htmlTemplate: String
-  "Parameters of this mode"
-  params: JSON
-  "Pricing details of this mode"
-  pricing: JSON
-  "is configurable"
-  isConfigurable: Boolean
-  "config html template"
-  configHtmlTemplate: String
-  "config js template"
-  configJsTemplate: String
-}
-
-"Software"
-type Software {
-  "ID"
-  id: UUID
-  "Name"
-  name: String
-  "Description"
-  description: String
-  "The image id for referencing the logo in the frontend"
-  imageId: String
-  "Software modes"
-  modes: [SoftwareMode]
-}
-
-"Installed Software"
-type InstalledSoftware {
-  "ID"
-  id: UUID
-  "Project"
-  projectId: UUID
-  "Name"
-  name: String
-  "Description"
-  description: String
-  "Status"
-  status: SoftwareStatus
-  "Software"
-  software: Software
-  "Mode"
-  mode: SoftwareMode
-  "Chosen params of the installed software"
-  params: JSON
-  "Amount EU per month for the current configuration"
-  amountEu: Float
-}
-
-"Software Response"
-type SoftwareResponse {
-  "Return Code"
-  code: Int!
-  "Error Message"
-  err: String
-  "Success Message"
-  msg: Software
-}
-
-"Software List Response"
-type SoftwareListResponse {
-  "Return Code"
-  code: Int!
-  "Error Message"
-  err: String
-  "Success Message"
-  msg: [Software]
-}
-
-"SoftwareMode Response"
-type SoftwareModeResponse {
-  "Return Code"
-  code: Int!
-  "Error Message"
-  err: String
-  "Success Message"
-  msg: SoftwareMode
-}
-
-"InstalledSoftware Response"
-type InstalledSoftwareResponse {
-  "Return Code"
-  code: Int!
-  "Error Message"
-  err: String
-  "Success Message"
-  msg: InstalledSoftware
-}
-
-"InstalledSoftware List Response"
-type InstalledSoftwareListResponse {
-  "Return Code"
-  code: Int!
-  "Error Message"
-  err: String
-  "Success Message"
-  msg: [InstalledSoftware]
-  "Pagination"
-  pagination: PaginationInfo
-}
-
-"Software Configuration Response"
-type SoftwareConfigurationResponse {
-  "Return Code"
-  code: Int!
-  "Error Message"
-  err: String
-  "Success Message"
-  msg: JSON
-}
-
-"Revolut Order State"
-enum RevolutOrderState {
-  "PENDING"
-  PENDING
-  "PROCESSING"
-  PROCESSING
-  "AUTHORISED"
-  AUTHORISED
-  "COMPLETED"
-  COMPLETED
-  "CANCELLED"
-  CANCELLED
-  "FAILED"
-  FAILED
-}
-
-"Revolut Order Type"
-enum RevolutOrderType {
-  "PAYMENT"
-  PAYMENT
-  "REFUND"
-  REFUND
-  "CHARGEBACK"
-  CHARGEBACK
-}
-
-"Revolut Order"
-type RevolutOrder {
-  "ID"
-  id: String
-  "Reference Number"
-  referenceNumber: String
-  "Type"
-  type: RevolutOrderType
-  "Token"
-  token: String
-  "Description"
-  description: String
-  "State"
-  state: RevolutOrderState
-  "Amount"
-  amount: Float
-  "Currency"
-  currency: String
-  "Created At"
-  createdAt: String
-}
-
-"Revolut Order Response"
-type RevolutOrderResponse {
-  "Return Code"
-  code: Int!
-  "Error Message"
-  err: String
-  "Success Message"
-  msg: RevolutOrder
-}
-
-"Revolut Order List Response"
-type RevolutOrderListResponse {
-  "Return Code"
-  code: Int!
-  "Error Message"
-  err: String
-  "Success Message"
-  msg: [RevolutOrder]
-}
-
-"Revolut Card"
-type RevolutCard {
-  "ID"
-  id: String
-  "last 4 digits"
-  last4: String
-  "expiry month"
-  expiryMonth: Int
-  "expiry year"
-  expiryYear: Int
-  "Cardholder name"
-  cardholderName: String
-  "Brand"
-  brand: String
-}
-
-"Revolut Card Response"
-type RevolutCardResponse {
-  "Return Code"
-  code: Int!
-  "Error Message"
-  err: String
-  "Success Message"
-  msg: RevolutCard
-}
-
-"Revolut Customer"
-type RevolutCustomer {
-  "Revolut ID"
-  id: String!
-  "E-Mail"
-  email: String
-  "WX-ONE Organization ID"
-  organizationId: UUID
-  "WX-ONE User ID"
-  userId: UUID
-}
-
-"Revolut Customer List Response"
-type RevolutCustomerListResponse {
-  "Return Code"
-  code: Int!
-  "Error Message"
-  err: String
-  "Success Message"
-  msg: [RevolutCustomer]
-}
-
-"Api Key"
-type ApiKey {
-  "ID"
-  id: UUID!
-  "Username"
-  username: String!
-  "Description"
-  description: String
-  "Password"
-  password: String
-  "Created At"
-  createdAt: String
-  "Expire At"
-  expireAt: String
-}
-
-"Api Key List Response"
-type ApiKeyListResponse {
-  "Return Code"
-  code: Int!
-  "Error Message"
-  err: String
-  "Success Message"
-  msg: [ApiKey]
-  "Pagination"
-  pagination: PaginationInfo
-}
-
-"Api Key Response"
-type ApiKeyResponse {
-  "Return Code"
-  code: Int!
-  "Error Message"
-  err: String
-  "Success Message"
-  msg: ApiKey
-}
-
-"Sev Options"
-type SevOptions {
-  "dhCert must be set together with session"
-  dhCert: String
-  "session"
-  session: String
-  "kernelHashes"
-  kernelHashes: String
-}
-
-"UserData"
-type UserData {
-  "content"
-  content: JSON!
-  "mode, either deepmerge (default) or override"
-  mode: W1UserDataMode
-}
-
-"Instance Additional Options"
-type InstanceAdditional {
-  "provision VM with vTPM, ignored if not supported by VM type"
-  vTPM: Boolean
-  "use uefi bios, ignored if not supported by VM type"
-  uefi: Boolean
-  "specify the SEV type, ignored if not supported by VM type"
-  sevType: W1SevType
-  "sevOptions"
-  sevOptions: SevOptions
-  "userData"
-  userData: UserData
-}
-
-"Instance"
-type W1Instance {
-  "ID"
-  id: UUID!
-  "Name"
-  name: String!
-  "Status of Instance"
-  status: InstanceStatus!
-  "Availability Zone"
-  availabilityZone: AvailabilityZone
-  "Additional Properties of Instance"
-  properties: JSON
-  "ID of flavor"
-  flavorId: UUID
-  "Internal IP addresses"
-  addresses: [String]
-  "ProjectId of resource"
-  projectId: JSON
-  "Attached Volumes"
-  volumes: [W1Volume]
-  "Attached FloatingIPs"
-  floatingIPs: [InstanceFloatingIPAttachment]
-  "Addtional Instance Options"
-  additional: InstanceAdditional
-}
-
-"Instance Response"
-type W1InstanceResponse {
-  "Return Code"
-  code: Int!
-  "Error Message"
-  err: String
-  "Success Message"
-  msg: W1Instance
-}
-
-"Instance List Response"
-type W1InstanceListResponse {
-  "Return Code"
-  code: Int!
-  "Error Message"
-  err: String
-  "Success Message"
-  msg: [W1Instance]
-  "Pagination Info"
-  pagination: PaginationInfo
-}
-
-"Instance Paginated List Response"
-type W1InstancePaginatedListResponse {
-  "Return Code"
-  code: Int!
-  "Error Message"
-  err: String
-  "Success Message"
-  msg: [W1Instance]
-}
-
-"Instance Volume Attachment"
-type W1InstanceVolumeAttachmentsResponse {
-  "Return Code"
-  code: Int!
-  "Error Message"
-  err: String
-  "Success Message"
-  msg: [W1Volume]
-}
-
-"Instance Floating Attachment Response"
-type W1InstanceFloatingIPAttachmentsResponse {
-  "Return Code"
-  code: Int!
-  "Error Message"
-  err: String
-  "Success Message"
-  msg: [InstanceFloatingIPAttachment]
-}
-
-"Instance Floating IP Attachment"
-type InstanceFloatingIPAttachment {
-  "ID"
-  id: UUID!
-  "name"
-  ip: String!
-  "Nat to VMs private IP"
-  natToVmsPrivateIp: Boolean
-}
-
-"Volume List Response"
-type W1VolumeListResponse {
-  "Return Code"
-  code: Int!
-  "Error Message"
-  err: String
-  "Success Message"
-  msg: [W1Volume]
-  "Pagination Info"
-  pagination: PaginationInfo
-}
-
-"Volume Attachment Response"
-type W1VolumeAttachmentResponse {
-  "Return Code"
-  code: Int!
-  "Error Message"
-  err: String
-  "Success Message"
-  msg: W1Instance
-}
-
-"Volume"
-type W1Volume {
-  "ID"
-  id: UUID!
-  "Name"
-  name: String!
-  "Size in GB"
-  size: Int!
-  "Volume Type"
-  volumeType: W1VolumeType!
-  "attachedTo"
-  attachedTo: W1Instance
-  "device"
-  device: String
-}
-
-"Volume Response"
-type W1VolumeResponse {
-  "Return Code"
-  code: Int!
-  "Error Message"
-  err: String
-  "Success Message"
-  msg: W1Volume
-}
-
-"Status of an image"
-enum ImageStatus {
-  "Instance is ready"
-  READY
-  "Image is waiting to be prepared"
-  PENDING
-  "error on preparing image"
-  ERROR
-}
-
-"Status of an instance"
-enum InstanceStatus {
-  "Instance is running"
-  RUNNING
-  "Instance is created"
-  BUILD
-  "Instance is stopped"
-  STOPPED
-  "Instance was deleted"
-  DELETED
-  "Instance has an error state"
-  ERROR
-  "Instance is rebooting"
-  REBOOT
-  "Instance is getting rebuilded"
-  REBUILD
-  "Instance is shut off"
-  SHUTOFF
-  "Instance is suspended"
-  SUSPENDED
-  "Instance status is updating"
-  UPDATING
-  "Instance status is not known"
-  UNKNOWN
-}
-
-"Floating IP"
-type W1FloatingIP {
-  "ID"
-  id: UUID!
-  "Public IP"
-  ip: String!
-  "Attachment"
-  attachedTo: FloatingIPAttachment
-}
-
-"Floating IP Response"
-type FloatingIPResponse {
-  "Return Code"
-  code: Int!
-  "Error Message"
-  err: String
-  "Success Message"
-  msg: W1FloatingIP
-}
-
-"Floating IP List Response"
-type FloatingIPListResponse {
-  "Return Code"
-  code: Int!
-  "Error Message"
-  err: String
-  "Success Message"
-  msg: [W1FloatingIP]
-  "Pagination"
-  pagination: PaginationInfo
-}
-
-type FloatingIPInstance {
-  "ID"
-  id: UUID!
-  vmId: UUID!
-  "name"
-  name: String!
-  "Priority of vm (will be relevant later)"
-  priority: Int!
-}
-
-"Floating IP Instance Attachment"
-type FloatingIPInstanceAttachment {
-  "Nat to VMs private IP"
-  natToVmsPrivateIp: Boolean
-  vms: [FloatingIPInstance]
-}
-
-"Floating IP Attachment can be either an vm or loadbalancer frontend ip"
-union FloatingIPAttachment =
-    FloatingIPInstanceAttachment
-  | LoadBalancerFrontendIP
-
-"Floating IP Attachment Response"
-type FloatingIPAttachmentResponse {
-  "Return Code"
-  code: Int!
-  "Error Message"
-  err: String
-  "Success Message"
-  msg: FloatingIPAttachment
-}
-
-"Floating Group Vm Input"
-input FloatingGroupVmInput {
-  "Priority of vm (will be relevant later)"
-  priority: Int!
-  "Id of vm"
-  vm: UUID!
-}
-
-"Floating Group"
-type FloatingGroupMember {
-  "ID"
-  id: UUID!
-  "ID of vm"
-  vmId: UUID!
-  "ID of floating ip"
-  floatingIPId: UUID!
-  "priority"
-  priority: Int
-  "Nat to VMs private ip"
-  natToVmsPrivateIp: Boolean
-}
-
-"Floating Group Response"
-type FloatingGroupResponse {
-  "Return Code"
-  code: Int!
-  "Error Message"
-  err: String
-  "Success Message"
-  msg: [FloatingGroupMember]
-}
-
-"SSH Key"
-type W1Key {
-  "ID"
-  id: UUID!
-  "Name"
-  name: String!
-  "Private Key"
-  privateKey: String
-  "Public Key"
-  publicKey: String!
-  "Project id when project wide, user id when only valid for user"
-  targetId: String!
-  "Can this key be used for the complete project or only the user"
-  projectWide: Boolean!
-}
-
-"Key List Response"
-type W1KeyListResponse {
-  "Return Code"
-  code: Int!
-  "Error Message"
-  err: String
-  "Success Message"
-  msg: [W1Key]
-  "Pagination"
-  pagination: PaginationInfo
-}
-
-"Key Response"
-type W1KeyResponse {
-  "Return Code"
-  code: Int!
-  "Error Message"
-  err: String
-  "Success Message"
-  msg: W1Key
-}
-
-"Security Group Rule Direction"
-enum SecurityGroupRuleDirection {
-  "Ingress Traffic"
-  ingress
-  "Egress Traffic"
-  egress
-}
-
-"Security Group Rule Action"
-enum SecurityGroupRuleAction {
-  "accept"
-  accept
-  "drop"
-  drop
-  "reject"
-  reject
-}
-
-"Ethernet Type"
-enum EtherType {
-  "IP version 4"
-  IPv4
-  "IP version 6"
-  IPv6
-}
-
-"Protocol"
 enum Protocol {
-  "TCP"
   tcp
-  "UDP"
   udp
-  "ICMP"
   icmp
-  "use protocol int"
   int
-  "any"
   any
 }
-
-"Health Check Protocol"
-enum HealthCheckProtocol {
-  "HTTP"
-  http
-  "TCP"
-  tcp
-  "UDP"
-  udp
+type Query {
+  me: UserInformation
+  getFlavorByName(name: String!): FlavorResponse
+  getInstance(id: UUID, name: String, projectId: UUID!): W1InstanceResponse
+  getNetwork(id: UUID!, projectId: UUID!): W1NetworkResponse
+  getImageList(projectId: UUID!, pagination: PaginationInput, ready: Boolean): W1ImageListResponse
+  getKey(id: UUID, projectId: UUID, name: String, projectWide: Boolean): W1KeyResponse
+  getDefaultProject: ProjectResponse
+  getFloatingIP(id: UUID!, projectId: UUID!): FloatingIPResponse
+  getFloatingIPAttachment(id: UUID!, projectId: UUID!): FloatingIPAttachmentResponse
 }
-
-"Security Group"
-type W1SecurityGroup {
-  "ID"
-  id: UUID!
-  "Name"
+type Response {
+  code: Int!
+  err: String
+  msg: String
+}
+enum SecurityGroupRuleAction {
+  accept
+  drop
+  reject
+}
+enum SecurityGroupRuleDirection {
+  ingress
+  egress
+}
+input SevOptionsInput {
+  dhCert: String
+  session: String
+  kernelHashes: String
+}
+type Subnet {
+  id: String!
   name: String!
-  "Description"
-  description: String
-  "Rules for Security Group"
-  rules: [W1SecurityGroupRule]
-}
-
-"Security Group Rule"
-type W1SecurityGroupRule {
-  "ID"
-  id: UUID!
-  "Name"
-  name: String
-  "Description"
-  description: String
-  "ID of Security Group"
-  securityGroupId: UUID!
-  "Direction (Ingress/Egress)"
-  direction: SecurityGroupRuleDirection!
-  "Ethernet Type"
-  etherType: EtherType!
-  "Priority"
-  priority: Int!
-  "Port List, either single, all, comma separated or a range 1:256"
-  ports: String!
-  "Protocol"
-  protocol: Protocol!
-  "protocol Integer alternative"
-  protocolInt: Int
-  "IP/CIDR"
   cidr: String!
-  "action"
-  action: SecurityGroupRuleAction
+  ipVersion: IpVersion
 }
-
-"Security Group Association"
-type W1SecurityGroupAssociation {
-  "ID"
-  id: UUID!
-  "ID of instance"
-  vmId: UUID!
-  "ID of subnet"
-  subnetId: UUID!
-}
-
-"Security Group Input"
-input W1SecurityGroupRuleInput {
-  "Name"
+input SubnetInput {
   name: String!
-  "Description"
-  description: String!
-  "Direction (Ingress/Egress)"
-  direction: SecurityGroupRuleDirection!
-  "Ethernet Type"
-  etherType: EtherType!
-  "Priority"
-  priority: Int!
-  "Port List, either single, all, comma separated or a range 1:256"
-  ports: String!
-  "Protocol"
-  protocol: Protocol!
-  "protocol Integer alternative"
-  protocolInt: Int
-  "IP/CIDR"
-  cidr: String!
-  "action"
-  action: SecurityGroupRuleAction
+  ipVersion: String!
+  cidr: String
 }
-
-"Security Group Response"
-type W1SecurityGroupResponse {
-  "Return Code"
-  code: Int!
-  "Error Message"
-  err: String
-  "Success Message"
-  msg: W1SecurityGroup
+scalar UUID
+input UserDataInput {
+  content: JSON!
+  mode: W1UserDataMode
 }
-
-"Security Group Rule Response"
-type W1SecurityGroupRuleResponse {
-  "Return Code"
-  code: Int!
-  "Error Message"
-  err: String
-  "Success Message"
-  msg: W1SecurityGroupRule
-}
-
-"Security Group List Response"
-type W1SecurityGroupListResponse {
-  "Return Code"
-  code: Int!
-  "Error Message"
-  err: String
-  "Success Message"
-  msg: [W1SecurityGroup]
-}
-
-"Security Group Association Response"
-type W1SecurityGroupAssociationResponse {
-  "Return Code"
-  code: Int!
-  "Error Message"
-  err: String
-  "Success Message"
-  msg: W1SecurityGroupAssociation
-}
-
-"Algorithm Type"
-enum AlgorithmType {
-  "Round Robin"
-  ROUND_ROBIN
-  "Least Connections"
-  LEAST_CONNECTIONS
-  "IP Hash"
-  IP_HASH
-}
-
-"Loadbalancer Frontend IP Input"
-input LoadBalancerFrontendIPInput {
-  "Name"
-  name: String!
-  "ID of Floating IP"
-  floatingIPId: UUID
-}
-
-"Loadbalancer Frontend IP"
-type LoadBalancerFrontendIP {
-  "ID"
+type UserInformation {
   id: UUID!
-  "Name"
-  name: String!
-  "Loadbalancer ID"
-  loadBalancerId: UUID!
-  "Floating IP Id"
-  floatingIPId: UUID
-}
-
-"Loadbalancer Frontend IP Response"
-type LoadBalancerFrontendIPResponse {
-  "Return Code"
-  code: Int!
-  "Error Message"
-  err: String
-  "Success Message"
-  msg: LoadBalancerFrontendIP
-}
-
-"Loadbalancer Health Check Input"
-input LoadBalancerHealthCheckInput {
-  "Protocol"
-  protocol: HealthCheckProtocol!
-  "Port"
-  port: Int!
-  "Path (Protocol http only)"
-  path: String
-}
-
-"Loadbalancer Health Check"
-type LoadBalancerHealthCheck {
-  "ID"
-  id: UUID!
-  "ID of Loadbalancer Backend"
-  loadBalancerBackendId: UUID!
-  "Protocol"
-  protocol: HealthCheckProtocol!
-  "Port"
-  port: Int!
-  "Path (Protocol http only)"
-  path: String
-}
-
-"Loadbalancer Health Check Response"
-type LoadBalancerHealthCheckResponse {
-  "Return Code"
-  code: Int!
-  "Error Message"
-  err: String
-  "Success Message"
-  msg: LoadBalancerHealthCheck
-}
-
-"Loadbalancer Backend Input"
-input LoadBalancerBackendInput {
-  "Name"
-  name: String!
-  "IDs of Instances"
-  vms: [UUID!]
-  "Health Check"
-  healthCheck: LoadBalancerHealthCheckInput
-}
-
-"Loadbalancer Backend"
-type LoadBalancerBackend {
-  "ID"
-  id: UUID!
-  "Name"
-  name: String!
-  "IDs of Instances"
-  vms: [UUID!]
-  "Health Check"
-  healthCheck: LoadBalancerHealthCheck
-}
-
-"Loadbalancer Backend Response"
-type LoadBalancerBackendResponse {
-  "Return Code"
-  code: Int!
-  "Error Message"
-  err: String
-  "Success Message"
-  msg: LoadBalancerBackend
-}
-
-"Loadbalancer Rule Input"
-input LoadBalancerRuleInput {
-  "ID of Frontend IP"
-  frontendIPId: UUID!
-  "ID of Backend"
-  backend: UUID!
-  "Protocol"
-  protocol: Protocol!
-  "Frontend Port"
-  frontendPort: Int!
-  "Backend Port"
-  backendPort: Int!
-  "Algorithm Type"
-  algorithm: AlgorithmType!
-}
-
-"Loadbalancer Rule"
-type LoadBalancerRule {
-  "ID"
-  id: UUID!
-  "ID of Frontend IP"
-  frontendIPId: UUID!
-  "ID of Backend"
-  backend: UUID!
-  "Protocol"
-  protocol: Protocol!
-  "Frontend Port"
-  frontendPort: Int!
-  "Backend Port"
-  backendPort: Int!
-  "Algorithm Type"
-  algorithm: AlgorithmType!
-}
-
-"Loadbalancer Rule Response"
-type LoadBalancerRuleResponse {
-  "Return Code"
-  code: Int!
-  "Error Message"
-  err: String
-  "Success Message"
-  msg: LoadBalancerRule
-}
-
-"Loadbalancer"
-type LoadBalancer {
-  "ID"
-  id: UUID!
-  "Name"
-  name: String!
-  "Description"
-  description: String
-  "ID of project"
-  projectId: UUID!
-  "Frontend IPs"
-  frontendIPs: [LoadBalancerFrontendIP!]
-  "Backends"
-  backends: [LoadBalancerBackend!]
-  "Rules"
-  rules: [LoadBalancerRule!]
-}
-
-"Loadbalancer Response"
-type LoadBalancerResponse {
-  "Return Code"
-  code: Int!
-  "Error Message"
-  err: String
-  "Success Message"
-  msg: LoadBalancer
-}
-
-"File"
-type File {
-  "ID"
-  id: UUID!
-  "Name"
-  name: String
-}
-
-"File Response"
-type FileResponse {
-  "Return Code"
-  code: Int!
-  "Error Message"
-  err: String
-  "Success Message"
-  msg: File
-}
-
-"Operating System"
-type OperatingSystem {
-  "Name"
-  name: String
-}
-
-"Operating System List Response"
-type OperatingSystemListResponse {
-  "Return Code"
-  code: Int!
-  "Error Message"
-  err: String
-  "Success Message"
-  msg: [OperatingSystem]
-}
-
-"Billing Item"
-type BillingItem {
-  "ID"
-  id: UUID
-  "Start date"
-  startDate: String
-  "End date"
-  endDate: String
-  "Resource"
-  resource: BillingResource
-  "Amount in Euro"
-  amountEu: Float
-}
-
-"Bill"
-type Bill {
-  "ID"
-  id: UUID
-  "Start date"
-  startDate: String
-  "End date"
-  endDate: String
-  "Billing number"
-  billingNumber: String
-  "Amount in Euro"
-  amountEu: Float
-  "Billing Items"
-  items: [BillingItem]
-  "Is bill payed"
-  payed: Boolean
-}
-
-"Bill List Response"
-type BillListResponse {
-  "Return Code"
-  code: Int!
-  "Error Message"
-  err: String
-  "Success Message"
-  msg: [Bill]
-  "Pagination"
-  pagination: PaginationInfo
-}
-
-"Profile"
-type Profile {
-  "Newsletter OptIn"
-  newsletterOptIn: Boolean
-}
-
-"Profile Response"
-type ProfileResponse {
-  "Return Code"
-  code: Int!
-  "Error Message"
-  err: String
-  "Success Message"
-  msg: Profile
-}
-
-"Organization Change Request"
-type OrganizationChangeRequest {
-  "Bank Owner Name"
-  bankOwnerName: String
-  "IBAN"
-  iban: String
-  "BIC"
-  bic: String
-  "Bank Name"
-  bankName: String
-  "Bank Account Number"
-  bankAccountNumber: String
-  "IFSC Code"
-  ifscCode: String
-  "SWIFT Code"
-  swiftCode: String
-  "Commercial Register Number"
-  commercialRegisterNumber: String
-  "Register Court"
-  registerCourt: String
-  "VAT Number"
-  vatNumber: String
-}
-
-"Organization"
-type Organization {
-  "id"
-  id: UUID
-  "Name"
-  name: String
-  "Address line 1"
-  addressLine1: String
-  "Address line 2"
-  addressLine2: String
-  "City"
-  city: String
-  "State / Province / Region"
-  stateProvinceRegion: String
-  "Zip Code"
-  zipCode: String
-  "Country"
-  country: String
-  "VAT Number"
-  vatNumber: String
-  "Commercial Register Number"
-  commercialRegisterNumber: String
-  "Register Court"
-  registerCourt: String
-  "GSTIN"
-  gstin: String
-  "CIN"
-  cin: String
-  "Bank Owner Name"
-  bankOwnerName: String
-  "IBAN"
-  iban: String
-  "BIC"
-  bic: String
-  "Bank Name"
-  bankName: String
-  "Bank Account Number"
-  bankAccountNumber: String
-  "IFSC Code"
-  ifscCode: String
-  "Swift Code"
-  swiftCode: String
-  "Aggree to sepa"
-  agreeSEPA: Boolean
-  "Existing Change Request"
-  changeRequest: OrganizationChangeRequest
-  "External Mandate"
-  extMandate: String
-  "Revolut Customer ID"
-  revolutCustomerId: String
-  "Revolut Customer Card"
-  revolutCustomerCard: RevolutCard
-}
-
-"Organization Response"
-type OrganizationResponse {
-  "Return Code"
-  code: Int!
-  "Error Message"
-  err: String
-  "Success Message"
-  msg: Organization
-}
-
-"Project Access"
-type ProjectAccess {
-  canCreateApiKeys: Boolean
-  canDeleteAPIKeys: Boolean
-  canCreateFloatingIPs: Boolean
-  canAttachFloatingIPs: Boolean
-  canDetachFloatingIPs: Boolean
-  canDeleteFloatingIPs: Boolean
-  canDeleteCustomImages: Boolean
-  canConnectToVNC: Boolean
-  canCreateInstances: Boolean
-  canStartInstance: Boolean
-  canRebootInstance: Boolean
-  canStopInstance: Boolean
-  canAttachVolumes: Boolean
-  canDetachVolumes: Boolean
-  canDeleteVolumes: Boolean
-  canHardRebootInstance: Boolean
-  canForceShutdownInstance: Boolean
-  canDeleteInstance: Boolean
-  canCreateNetworks: Boolean
-  canDeleteNetworks: Boolean
-  canInstallSoftware: Boolean
-  canEditInstalledSoftware: Boolean
-  canUninstallSoftware: Boolean
-  canCreateImages: Boolean
-  canAddVolumes: Boolean
-  canInviteUsers: Boolean
-}
-
-"Project Access Response"
-type ProjectAccessResponse {
-  "Return Code"
-  code: Int!
-  "Error Message"
-  err: String
-  "Success Message"
-  msg: JSON
-}
-
-"Organization Access"
-type OrganizationAccess {
-  "Role"
+  username: Email!
   role: Int
 }
-
-"Organization Access Response"
-type OrganizationAccessResponse {
-  "Return Code"
+type W1FloatingIP {
+  id: UUID!
+  ip: String!
+}
+type W1Image {
+  id: UUID!
+  name: String
+}
+type W1ImageListResponse {
   code: Int!
-  "Error Message"
   err: String
-  "Success Message"
-  msg: JSON
+  msg: [W1Image]
 }
-
-"Pricing List Response"
-type PricingListResponse {
-  "Return Code"
-  code: Int!
-  "Error Message"
-  err: String
-  "Success Message"
-  msg: JSON
-}
-
-enum PolicyEffect {
-  ALLOW
-  DENY
-}
-
-"Policy Document Input"
-input PolicyDocumentInput {
+type W1Instance {
+  id: UUID!
   name: String!
+  status: InstanceStatus!
+  availabilityZone: AvailabilityZone
+  properties: JSON
+  flavorId: UUID
+}
+type W1InstanceResponse {
+  code: Int!
+  err: String
+  msg: W1Instance
+}
+type W1Key {
+  id: UUID!
+  name: String!
+  publicKey: String!
+  projectWide: Boolean!
+}
+type W1KeyResponse {
+  code: Int!
+  err: String
+  msg: W1Key
+}
+type W1Network {
+  id: UUID!
+  name: String!
+  availabilityZone: AvailabilityZone
+  subnets: [Subnet]!
+  ipv6Inbound: Boolean
+  strictSources: Boolean
+}
+type W1NetworkResponse {
+  code: Int!
+  err: String
+  msg: W1Network
+}
+type W1SecurityGroup {
+  id: UUID!
+  name: String!
+  rules: [W1SecurityGroupRule]
+}
+type W1SecurityGroupAssociation {
+  id: UUID!
+}
+type W1SecurityGroupAssociationResponse {
+  code: Int!
+  err: String
+  msg: W1SecurityGroupAssociation
+}
+type W1SecurityGroupResponse {
+  code: Int!
+  err: String
+  msg: W1SecurityGroup
+}
+type W1SecurityGroupRule {
+  id: UUID!
+  name: String
   description: String
-  effect: PolicyEffect!
-  actions: [String!]!
-  notActions: [String!] = []
-  resources: [String!]!
-  notResources: [String!] = []
-  conditions: JSON = {}
-  principals: [String!]!
+  direction: SecurityGroupRuleDirection!
+  etherType: EtherType!
+  priority: Int!
+  protocol: Protocol!
+  cidr: String!
+  action: SecurityGroupRuleAction
 }
-
-type Query {
-  "Get information about me"
-  me: User
-  "Get information about my project access to the current proejct"
-  getProjectAccess("ID of Project" projectId: UUID!): ProjectAccessResponse
-  "Get information about my organization access to my organization"
-  getOrganizationAccess: OrganizationAccessResponse
-  "Get profile information"
-  getProfile: ProfileResponse
-  "Get organization information"
-  getOrganization: OrganizationResponse
-  "Get Flavor List"
-  getFlavorList: FlavorListResponse
-  "Get Flavor By Name"
-  getFlavorByName("Name" name: String!): FlavorResponse
-  "Get Instance List"
-  getInstanceList(
-    "ID of Project"
-    projectId: UUID!
-    pagination: PaginationInput
-  ): W1InstanceListResponse
-  "Get Instance"
-  getInstance(
-    "ID"
-    id: UUID
-    "Name"
-    name: String
-    "ID of Project"
-    projectId: UUID!
-  ): W1InstanceResponse
-  "Get Network List"
-  getNetworkList(
-    "ID of Zone"
-    zoneId: UUID
-    "ID of Project"
-    projectId: UUID!
-    "Pagination"
-    pagination: PaginationInput
-  ): W1NetworkListResponse
-  "Get Network"
-  getNetwork(
-    "ID of Network"
-    id: UUID!
-    "ID of Project"
-    projectId: UUID!
-  ): W1NetworkResponse
-  # getSecurityGroupList(page: Int, limit: Int): SecurityGroupListResponse
-  "Get Volume"
-  getVolume(
-    "ID"
-    id: UUID
-    "name"
-    name: String
-    "ID of Project"
-    projectId: UUID!
-  ): W1VolumeResponse
-  "Get Volume List"
-  getVolumeList(
-    "ID of Project"
-    projectId: UUID!
-    "If true or false filter only for attached or non attached Volumes"
-    attached: Boolean
-    "Pagination"
-    pagination: PaginationInput
-  ): W1VolumeListResponse
-  "Get Volume Attachment"
-  getVolumeAttachment(
-    "ID"
-    id: UUID!
-    "ID of Project"
-    projectId: UUID!
-  ): W1VolumeAttachmentResponse
-  "Get Volume Attachments of an Instance"
-  getInstanceVolumeAttachments(
-    "ID"
-    id: UUID!
-    "ID of Project"
-    projectId: UUID!
-  ): W1InstanceVolumeAttachmentsResponse
-  "Get Floating IP Attachments of an Instance"
-  getInstanceFloatingIPAttachments(
-    "ID"
-    id: UUID!
-    "ID of Project"
-    projectId: UUID!
-  ): W1InstanceFloatingIPAttachmentsResponse
-  # getImageListOS(tenantId: String!): [Image]
-  "Get Image List"
-  getImageList(
-    "ID of Project"
-    projectId: UUID!
-    "Pagination"
-    pagination: PaginationInput
-    "If true or false filter only for ready Images"
-    ready: Boolean
-  ): W1ImageListResponse
-  "Get Key List"
-  getKeyList(
-    "ID of Project"
-    projectId: UUID
-    pagination: PaginationInput
-  ): W1KeyListResponse
-  "Get Key"
-  getKey(
-    "ID"
-    id: UUID
-    "ID of Project"
-    projectId: UUID
-    "Name"
-    name: String
-    "Project Wide"
-    projectWide: Boolean
-  ): W1KeyResponse
-  "Get Default Project"
-  getDefaultProject: ProjectResponse
-  "Get Projects"
-  getProjectList: ProjectListResponse
-  "Get File by its Name"
-  getFileByName(
-    "ID of Storage where file is stored"
-    storageId: UUID!
-    "Name"
-    name: String!
-  ): FileResponse
-  "Get Operating System List"
-  getOperatingSystemList: OperatingSystemListResponse
-  "Get Floating IP List"
-  getFloatingIPList(
-    "ID of Project"
-    projectId: UUID!
-    "If true or false filter only for attached or non attached Floating IPs"
-    attached: Boolean
-    "Pagination"
-    pagination: PaginationInput
-  ): FloatingIPListResponse
-  getFloatingIP(
-    "ID"
-    id: UUID!
-    "ID of Project"
-    projectId: UUID!
-  ): FloatingIPResponse
-  "Get Floating IP Attachment"
-  getFloatingIPAttachment(
-    "ID"
-    id: UUID!
-    "ID of Project"
-    projectId: UUID!
-  ): FloatingIPAttachmentResponse
-  "Get Quota List"
-  getQuotaList(
-    "ID of Project"
-    projectId: UUID!
-    pagination: PaginationInput
-  ): QuotaListResponse
-  "Get Quota"
-  getQuota(
-    "ID of Quota"
-    id: UUID!
-    "Project ID"
-    projectId: UUID!
-  ): QuotaResponse
-  "Get Forecast Billing"
-  getForecastBilling(
-    "projectId"
-    projectId: UUID!
-    atDate: String
-  ): BillListResponse
-  "Get Actual Billing"
-  getActualBilling(
-    "projectId"
-    projectId: UUID!
-    "pagination"
-    pagination: PaginationInput
-  ): BillListResponse
-  "Get Project Access List"
-  getProjectAccessUserList(
-    "projectId"
-    projectId: UUID!
-    "pagination"
-    pagination: PaginationInput
-  ): UserListResponse
-  "Get Software List"
-  getSoftwareList(
-    "category"
-    category: SoftwareCategory
-    "searchText"
-    searchText: String
-  ): SoftwareListResponse
-  "Get Software Mode List"
-  getSoftware("Id of software" id: UUID!): SoftwareResponse
-  "Get Installed Software"
-  getInstalledSoftwareList(
-    "Project ID"
-    projectId: UUID!
-    "Pagination"
-    pagination: PaginationInput
-  ): InstalledSoftwareListResponse
-  getInstalledSoftware(
-    "ID"
-    id: UUID!
-    "Project ID"
-    projectId: UUID!
-  ): InstalledSoftwareResponse
-  "Get pricing list"
-  getPricingList: PricingListResponse
-  "List api keys of a user"
-  getApiKeyList(pagination: PaginationInput): ApiKeyListResponse
-  "Get Software Configuration"
-  getSoftwareConfiguration(
-    "ID"
-    id: UUID!
-    "Project ID"
-    projectId: UUID!
-  ): SoftwareConfigurationResponse
-  "Retrieve revolut order list"
-  getRevolutOrderList: RevolutOrderListResponse
-  "Get revolut customer card"
-  getRevolutCustomerCard: RevolutCardResponse
+input W1SecurityGroupRuleInput {
+  name: String!
+  description: String!
+  direction: SecurityGroupRuleDirection!
+  etherType: EtherType!
+  priority: Int!
+  ports: String!
+  protocol: Protocol!
+  protocolInt: Int
+  cidr: String!
+  action: SecurityGroupRuleAction
 }
-
-type Mutation {
-  "Create Custom Image"
-  createCustomImage(
-    "ID of Project"
-    projectId: UUID!
-    "Name"
-    name: String!
-    "Operating System"
-    os: String!
-    "Filename"
-    filename: String!
-  ): W1ImageResponse
-  "Delete Custom Image"
-  deleteCustomImage("ID" id: UUID!, "ID of Project" projectId: UUID!): Response
-  "Update User"
-  updateUser("Username" username: Email!): Boolean
-  "TBD"
-  twoFactor("TBD" auth: UUID!, "TBD" payload: JSON): Boolean
-  "Update Instance Status"
-  updateInstanceStatus("ID" id: UUID!, "TBD" update: JSON!): Response
-  "Create Floating IP"
-  createFloatingIP("ID of Project" projectId: UUID!): FloatingIPResponse
-  "Create Network"
-  createNetwork(
-    "Name"
-    name: String!
-    "Availability Zone"
-    availabilityZone: AvailabilityZone
-    "ID of Project"
-    projectId: UUID
-    "Subnets"
-    subnets: [SubnetInput]!
-  ): W1NetworkResponse
-  "Update Network"
-  updateNetwork(
-    "ID"
-    id: UUID!
-    "ID of Project"
-    projectId: UUID
-    "Name"
-    name: String!
-  ): W1NetworkResponse
-  "Delete Network"
-  deleteNetwork("ID" id: UUID!, "ID of Project" projectId: UUID!): Response
-  "Create Key"
-  createKey(
-    "Name"
-    name: String!
-    "ID of Project"
-    projectId: UUID
-    "Public Key"
-    publicKey: String
-    "Shoule the key be valid for the complete project or only the user"
-    projectWide: Boolean = false
-  ): W1KeyResponse
-  "Update Key"
-  updateKey(
-    "ID"
-    id: UUID!
-    "ID of Project"
-    projectId: UUID
-    "Name"
-    name: String!
-  ): W1KeyResponse
-  "Delete Key"
-  deleteKey("ID" id: UUID!, "ID of Project" projectId: UUID): Response
-  "Create Volume"
-  createVolume(
-    "Name"
-    name: String!
-    "ID of Project"
-    projectId: UUID!
-    "Size in GB"
-    size: Int!
-    "Volume Type"
-    volumeType: W1VolumeType!
-  ): W1VolumeResponse
-  "Delete Volume"
-  deleteVolume("ID" id: UUID!, "ID of Project" projectId: UUID!): Response
-  "Extend Volume"
-  extendVolume(
-    "ID"
-    id: UUID
-    "ID of Project"
-    projectId: UUID!
-    "Size"
-    size: Int!
-  ): W1VolumeResponse
-  "Attach Volume To Instance"
-  attachVolumeToInstance(
-    "ID"
-    id: UUID!
-    "ID of Project"
-    projectId: UUID!
-    "ID of Instance"
-    instanceId: UUID!
-    "Target device name i.e. sdx"
-    device: String!
-  ): Response
-  "Detach Volume From Instance"
-  detachVolumeFromInstance(
-    "ID"
-    id: UUID!
-    "ID of Project"
-    projectId: UUID!
-    "ID of Instance"
-    instanceId: UUID!
-  ): Response
-  "Update a Security Group"
-  setSecurityGroup(
-    "id"
-    id: UUID!
-    "Name"
-    name: String!
-    "Description"
-    description: String
-    "ID of Proejct"
-    projectId: UUID!
-    "Rules"
-    rules: [W1SecurityGroupRuleInput]
-  ): W1SecurityGroupResponse
-
-  "Create Security Group"
-  createSecurityGroup(
-    "Name"
-    name: String!
-    "Description"
-    description: String
-    "ID of Proejct"
-    projectId: UUID!
-    "Rules"
-    rules: [W1SecurityGroupRuleInput]
-  ): W1SecurityGroupResponse
-  "Delete Security Group"
-  deleteSecurityGroup(
-    "ID"
-    id: UUID!
-    "ID of Project"
-    projectId: UUID!
-  ): Response
-  "Create Security Group Association"
-  createSecurityGroupAssociation(
-    "ID of Project"
-    projectId: UUID!
-    "ID of Security Group"
-    securityGroupId: UUID!
-    "ID of VM"
-    vmId: UUID
-    "ID of Subnet"
-    subnetId: UUID
-  ): W1SecurityGroupAssociationResponse
-  "Delete Security Group Association"
-  deleteSecurityGroupAssociation(
-    "ID"
-    id: UUID!
-    "ID of Project"
-    projectId: UUID!
-  ): Response
-  "Create Security Group Rule"
-  createSecurityGroupRule(
-    "ID of Project"
-    projectId: UUID!
-    "ID of Security Group"
-    securityGroupId: UUID!
-    "Name"
-    name: String!
-    "Description"
-    description: String!
-    "Direction"
-    direction: SecurityGroupRuleDirection!
-    "Ethernet Type"
-    etherType: EtherType!
-    "Priority"
-    priority: Int!
-    "Minimum port in range"
-    portRangeMin: Int!
-    "Maximum port in range"
-    portRangeMax: Int!
-    "Protocol"
-    protocol: Protocol!
-    "Source IP/CIDR"
-    source: String!
-    "Destination IP/CIDR"
-    destination: String!
-  ): W1SecurityGroupRuleResponse
-  "Update Security Group Rule"
-  updateSecurityGroupRule(
-    "ID"
-    id: UUID!
-    "ID of Project"
-    projectId: UUID!
-    "ID of Security Group"
-    securityGroupId: UUID!
-    "Name"
-    name: String!
-    "Description"
-    description: String!
-    "Direction"
-    direction: SecurityGroupRuleDirection!
-    "Ethernet Type"
-    etherType: EtherType!
-    "Priority"
-    priority: Int!
-    "Minimum port in range"
-    portRangeMin: Int!
-    "Maximum port in range"
-    portRangeMax: Int!
-    "Protocol"
-    protocol: Protocol!
-    "Source IP/CIDR"
-    source: String!
-    "Destination IP/CIDR"
-    destination: String!
-  ): W1SecurityGroupRuleResponse
-  "Delete Security Group Rule"
-  deleteSecurityGroupRule(
-    "ID"
-    id: UUID!
-    "ID of Project"
-    projectId: UUID!
-  ): Response
-  "Create Project"
-  createProject("Name" name: String!, "Parent" parent: UUID): UUID
-  "Create Instance"
-  createInstance(
-    "Name"
-    name: String!
-    "Image"
-    image: UUID!
-    "Flavor"
-    flavor: UUID!
-    "Zone"
-    zone: AvailabilityZone!
-    "Networks"
-    networks: [UUID!]!
-    "ID of Project"
-    projectId: UUID
-    "Should the instance be managed?"
-    managed: Boolean!
-    "SSH Keys"
-    sshKeys: [UUID!]
-    "Make the boot disk an external one"
-    bootDisk: BootDiskInput
-    "Additional Options"
-    additional: InstanceAdditionalInput
-  ): W1InstanceResponse
-  "Start Instance"
-  startInstance(
-    "ID"
-    id: UUID!
-    "ID of Project"
-    projectId: UUID!
-  ): W1InstanceResponse
-  "Shut down Instance"
-  shutDownInstance(
-    "ID"
-    id: UUID!
-    "ID of Project"
-    projectId: UUID!
-  ): W1InstanceResponse
-  "Delete Instance"
-  deleteInstance("ID" id: UUID!, "ID of Project" projectId: UUID!): Response
-  rebootInstance(
-    "ID"
-    id: UUID!
-    "ID of Project"
-    projectId: UUID!
-  ): W1InstanceResponse
-  hardRebootInstance(
-    "ID"
-    id: UUID!
-    "ID of Project"
-    projectId: UUID!
-  ): W1InstanceResponse
-  forceShutDownInstance(
-    "ID"
-    id: UUID!
-    "ID of Project"
-    projectId: UUID!
-  ): W1InstanceResponse
-  "Refresh status of one Instance or all Instances of a project"
-  refreshInstanceStatus(
-    "ID"
-    id: UUID
-    "ID of Project"
-    projectId: UUID!
-  ): W1InstanceListResponse
-  "Create Loadbalancer"
-  createLoadBalancer(
-    "ID of Project"
-    projectId: UUID!
-    "Name"
-    name: String!
-    "Description"
-    description: String
-  ): LoadBalancerResponse
-  "Delete Loadbalancer"
-  deleteLoadBalancer("ID" id: UUID!, "ID of Project" projectId: UUID!): Response
-  "Create Loadbalancer Frontend IP"
-  createLoadBalancerFrontendIP(
-    "ID of Project"
-    projectId: UUID!
-    "Name"
-    name: String!
-    "ID of Loadbalancer"
-    loadBalancerId: UUID!
-    "ID of Floating IP"
-    floatingIPId: UUID!
-  ): LoadBalancerFrontendIPResponse
-  "Delete Loadbalancer Frontend IP"
-  deleteLoadBalancerFrontendIP(
-    "ID"
-    id: UUID!
-    "ID of Project"
-    projectId: UUID!
-  ): Response
-  "Create Loadbalancer Backend"
-  createLoadBalancerBackend(
-    "ID of Project"
-    projectId: UUID!
-    "Name"
-    name: String!
-    "ID of Loadbalancer"
-    loadBalancerId: UUID!
-    "Instances"
-    vms: [UUID!]
-    "Health Check"
-    healthCheck: LoadBalancerHealthCheckInput
-  ): LoadBalancerBackendResponse
-  "Add Instances To Loadbalancer Backend"
-  addVmsToLoadBalancerBackend(
-    "ID of Project"
-    projectId: UUID!
-    "ID of Loadbalancer Backend"
-    loadBalancerBackendId: UUID!
-    "Instances"
-    vms: [UUID!]!
-  ): Response
-  "Remove Instances From Loadbalancer Backend"
-  removeVmsFromLoadBalancerBackend(
-    "ID of Project"
-    projectId: UUID!
-    "ID of Loadbalancer Backend"
-    loadBalancerBackendId: UUID!
-    "Instances"
-    vms: [UUID!]!
-  ): Response
-  "Create Loadbalancer Health Check"
-  createLoadBalancerHealthCheck(
-    "ID of Project"
-    projectId: UUID!
-    "ID of Loadbalancer Backend"
-    loadBalancerBackendId: UUID!
-    "Protocol"
-    protocol: HealthCheckProtocol!
-    "Port"
-    port: Int!
-    "Path"
-    path: String
-  ): LoadBalancerHealthCheckResponse
-  "Delete Loadbalancer Health Check"
-  deleteLoadBalancerHealthCheck(
-    "ID"
-    id: UUID!
-    "ID of Project"
-    projectId: UUID!
-  ): Response
-  "Create Loadbalancer Rule"
-  createLoadBalancerRule(
-    "ID of Project"
-    projectId: UUID!
-    "ID of Loadbalancer Frontend"
-    loadBalancerFrontendIPId: UUID!
-    "ID of Loadbalancer Backend"
-    loadBalancerBackendId: UUID!
-    "Frontend Port"
-    frontendPort: Int!
-    "Backend Port"
-    backendPort: Int!
-    "Algorithm"
-    algorithm: AlgorithmType!
-  ): LoadBalancerRuleResponse
-  "Delete Loadbalancer Rule"
-  deleteLoadBalancerRule(
-    "ID"
-    id: UUID!
-    "ID of Project"
-    projectId: UUID!
-  ): Response
-  "Delete Floating IP"
-  deleteFloatingIP("ID" id: UUID!, "ID of Project" projectId: UUID!): Response
-  "Create Floating Group"
-  createFloatingGroup(
-    "ID"
-    id: UUID!
-    "ID of Project"
-    projectId: UUID!
-    "Instances for Floating Group"
-    vms: [FloatingGroupVmInput]
-    "Nat to VMs private IP"
-    natToVmsPrivateIp: Boolean
-  ): FloatingGroupResponse
-  "Delete Floating Group"
-  deleteFloatingGroupById(
-    "ID"
-    id: UUID
-    "ID of Project"
-    projectId: UUID!
-  ): Response
-  "Delete Floating Group by Ip and Instance ID"
-  deleteFloatingGroupByFloatingIpIdAndInstanceId(
-    "ID of Project"
-    projectId: UUID!
-    "ID of FloatingIP"
-    floatingIpId: UUID!
-    "ID of Instance"
-    instanceId: UUID!
-  ): Response
-  "Update Profile"
-  updateProfile(
-    "Newsletter OptIn"
-    newsletterOptIn: Boolean
-    "Old Password"
-    oldPassword: String
-    "Password"
-    password: String
-    "Salt for password hashing"
-    salt: String
-    "Algorithm for password hashing"
-    algo: Int
-    "Cost for password hashing"
-    cost: Int
-  ): ProfileResponse
-  "Update Organization"
-  updateOrganization(
-    "Bank Owner Name"
-    bankOwnerName: String
-    "IBAN"
-    iban: String
-    "BIC"
-    bic: String
-    "Bank Name"
-    bankName: String
-    "Bank Account Number"
-    bankAccountNumber: String
-    "IFSC Code"
-    ifscCode: String
-    "SWIFT Code"
-    swiftCode: String
-    "Commercial Register Number"
-    commercialRegisterNumber: String
-    "Register Court"
-    registerCourt: String
-    "Vat Number"
-    vatNumber: String
-    "Agree SEPA"
-    agreeSEPA: Boolean
-  ): OrganizationResponse
-  "Invite User"
-  inviteUser(
-    "E-Mail"
-    email: String!
-    "Project ID"
-    projectId: UUID!
-    "Project Role"
-    projectRole: Int!
-  ): Response
-  "Install Demo"
-  installDemo("app" app: String!): Response
-  "Install Software"
-  installSoftware(
-    "Name"
-    name: String!
-    "Description"
-    description: String!
-    "Project ID"
-    projectId: UUID!
-    "Software ID"
-    softwareId: UUID!
-    "modeId"
-    modeId: UUID!
-    "params"
-    params: JSON
-  ): InstalledSoftwareResponse
-  uninstallSoftware("ID" id: UUID, "ID of Project" projectId: UUID!): Response
-  "Create API Key"
-  createApiKey(
-    "Description"
-    description: String
-    "Expire at"
-    expireAt: String
-  ): ApiKeyResponse
-  "Delete API Key"
-  deleteApiKey("id" id: UUID!): Response
-  "Delete Profile"
-  deleteProfile: Response
-  "Cancel Organization Change Request"
-  cancelOrganizationChangeRequest: Response
-  "Configure Software"
-  configureSoftware(
-    "ID"
-    id: UUID!
-    "Project ID"
-    projectId: UUID!
-    "params"
-    params: JSON
-  ): Response
-  "Prepare revolut customer card setup"
-  prepareRevolutCustomerCardSetup: RevolutOrderResponse
-  "Delete revolut customer card"
-  deleteRevolutCustomerCard: Response
-  "Request Quota"
-  requestQuota(
-    "ID of Quota"
-    id: UUID!
-    "Project ID"
-    projectId: UUID!
-    "Count"
-    count: Int!
-  ): Response
-  "Create Policy"
-  createPolicy(
-    "Name"
-    name: String
-    "Description"
-    description: String
-    policy: PolicyDocumentInput!
-  ): Response
-  "Create Policies"
-  createPolicies(policies: [PolicyDocumentInput!]!): Response
-  "Delete Policy"
-  deletePolicy("id" id: UUID!): Response
+enum W1SevType {
+  sev
+  sev_es
+  sev_snp
+  sev_snp_vtpm
 }
-
-schema {
-  query: Query
-  mutation: Mutation
+enum W1UserDataMode {
+  deepmerge
+  override
 }
